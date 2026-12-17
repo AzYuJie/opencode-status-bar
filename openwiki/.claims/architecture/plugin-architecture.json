@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a58a3bdee368cdb3baa1026cbdf91e7821bed0bbb99a18bc728cfbfd4d3fe0cc",
+  "claims": [
+    {
+      "id": "claim_6e2e6384bb714edcbe345a7dd0574eda",
+      "statement": "The package defines two Plugin.define entries: '.' resolves to src/server.ts, a stub with an empty setup() that only registers the plugin on the server-side host, while './tui' resolves to src/index.tsx, the real TUI-side implementation.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L7-L16",
+          "version": "repo-lines-v1:sha256:35e76973c5bf2576da72b1dcb1ae1045a0d301b1135d5736c1122fd7ab449364:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMDViYjlmNGE4Yjk4NDUxMGY4MTVhNWZjNDA3OGQ3N2M1YTIwZTkzZjMzNzNkYzVkZGU0YTM0MWQxYjQwYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5Y2VmMjYyZjg5ZTY1YjVlOGY0NjNjMGYxMTU1ZmJlZjA1MzE0NDdkOWQ1NTMwYjY4NjU1NzY5ODEzMzMzMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5YjBmNTFkMjkyMGNiYmZkZTg4YmIyZGI3ZjQ3MmRhZWJhNjdmZjY0NzE5OTY0MGM2NGIwM2FjODRjYTVlNDgifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L916-L932",
+          "version": "repo-lines-v1:sha256:2f285871cc54fffc7f283bd1f8f4c32f7d8e5a39fcce9af4c8aa2d6d1e4ddc78:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMDMyNDJhNGQ5MWU5YmZmODcyMmE3ZTU2NWJmYjRjMmI1MzYxMjdkNGE5ODcyMWRjNDBkNmI1MWZjMDY1N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YTIyNGMyNDRlNTIzZGJjOWVmMWY2MjIzMGYzZmQ5MTFlZTQzNjE5MDA4ZmM2OTMwM2JmODc3MGFlOGJkYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwYTkzOGMyYjY3ZDJjNjJhOTQ2MGE4MDhjNDk5ZDU3YjEwZjhlNDRiYjUwM2Y2ZWM5OGQ3YTI5ZDIxM2ZhZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/server.ts#L1-L6",
+          "version": "repo-lines-v1:sha256:20b3d69e184c10b290acf2b98b6fb2125fd5c857f9ad47a2fe59ad4f438d244e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDliYjc3YWE4YjZlMzc2NjQ3ZjJiMmRkMGRlNTUxYWNmOTk2MWI2YjQ0MTIxMGJlMzk2NGM1ODgwOTVjYWYwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4MGI3NjUxOGRhZTk3OWZhZWJkMDIzNjdhMjkyOTJhNTBkOTc2MDkyMjUxYTM4YTZjZTMwODgwYmE0MjgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6988a13224504a3599c48bd89731659b",
+      "statement": "TUI plugin setup creates two persistent host storage stores — 'panel' (collapse state, initially open) and 'subagent' (session-bucketed SubEntry records) — and returns a ctx.ui.slot appended to the host's sidebar.content slot rendering the StatusBarPanel component.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L916-L932",
+          "version": "repo-lines-v1:sha256:2f285871cc54fffc7f283bd1f8f4c32f7d8e5a39fcce9af4c8aa2d6d1e4ddc78:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMDMyNDJhNGQ5MWU5YmZmODcyMmE3ZTU2NWJmYjRjMmI1MzYxMjdkNGE5ODcyMWRjNDBkNmI1MWZjMDY1N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YTIyNGMyNDRlNTIzZGJjOWVmMWY2MjIzMGYzZmQ5MTFlZTQzNjE5MDA4ZmM2OTMwM2JmODc3MGFlOGJkYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwYTkzOGMyYjY3ZDJjNjJhOTQ2MGE4MDhjNDk5ZDU3YjEwZjhlNDRiYjUwM2Y2ZWM5OGQ3YTI5ZDIxM2ZhZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_763c9d6091d047e5a8038c31d8f6a0c7",
+      "statement": "The plugin consumes five host Context surfaces: ctx.ui.slot (panel injection), ctx.ui.dialog.show/set/clear (modal hosting), ctx.ui.router (session-view detection and navigation), ctx.storage.store (disk persistence), and ctx.data (in-memory session/message/status getters, the event bus, and model pricing lists).",
+      "evidence": [
+        {
+          "resource": "repo://src/cache.ts#L49-L115",
+          "version": "repo-lines-v1:sha256:1a5ccc93bc52e2180a36aab686334b3ff161c885bf82fd9cc8830c02ddf15be1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NzQxMjlhNzUzMjdjMzM1Nzg3YzhkNzljY2E2OWRiNjljZDZkNzJjZWMwYTc5M2E5ZTBmYzVjNmU0NWQ3MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNzM3MWUxM2ZlNGQwNDVjMmViYzJlMTYwMjM4ZWExNDVhOWY3Nzc2MDk1NzAxOGJlZTQzODUzZGU1Mjc0NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyZjNjNTc5N2MyNWIwNDY1YTZjNTI2MjI0MDVjZGVjMWNhYThiM2U5Njk5Mzc4YWI2MDgyOTViOWQ2ZDVhYWIifQ"
+        },
+        {
+          "resource": "repo://src/dialogs.tsx#L270-L276",
+          "version": "repo-lines-v1:sha256:f6c80e1e8fc73f4f182d29371dd167c235c4f80d2cf235dd9d1f5162252caf17:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM0ZGExZDg5NDg5MTJiNGFkYzY0YmFkN2E0ZjVmMWVkZjA0YzgyYzc1MzZhZWI0MGQxYjM2YzFiYzdkYWI1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGUyNzQ5NDg2OGU0ZWUwMjUwNzYzZTQxZTQxN2E3M2ZjZjUzM2Y4ZjQ0MGQzYzFkZWVlMzkwNmJjYzZlNTRmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU3ZWNiYjg1ZmQ4ODhiOWM5Y2NiNzY5M2RlNmJjNmQwMzY0MzNiNmE4ZGJlMDg0MzAyMDdiZTMzODU2YTMzOSJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L483-L503",
+          "version": "repo-lines-v1:sha256:16a85347985c9961e71bddd0152cc41949879bce2c53c6cbea1446d5334e31bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMDFhZTJlMjNkMmNlYTk1MzhjZTllMGQxNGVhOTIxZjJiM2M3MDY2MWZiNTYzNWIzMWE0NGJkOTc4NDMwZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjY3OTM1ZmM2MzM0NjVkODQ4YjQwYTRlZDY5NjdlN2I3YTMyM2Y4MWNkNTNjMTEwYWUyMTAyOTY4N2FhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNmVjYWJlMGU3YzdiYzIyNmZhODg1ZWY2OTkyNTY1NGIyMjU3MzllMzYwNzVhYWM2NDU3ZDcyYTk4YzdjNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NmI0NTRhMGUyNmFlM2NkN2I5NTIyODUyNjNjNDdlMDU3ODE2MmIwNDJhMTNjYzZmOTg0OTlmNzcxZWQ0NjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ee0c1c386d24569a1d3ced9a21ee42f",
+      "statement": "The subagent dialog sets its size to xlarge only after ctx.ui.dialog.show because the host's show() resets dialog size back to medium; ordering is deliberate.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L558-L576",
+          "version": "repo-lines-v1:sha256:255c13a5d9ad394d1c835d4047529bbedff3b6f9184e492e5ec54cd9d2447f26:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1YzAzOTc3NWJjM2U1MTI5MzFiMTBhYTVhMWEyNDU3OTM2Zjk4MzUzMmY0NDNhZDUyNDBhZmFiYjBhOTBhNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyZWZhY2RlNTZjNzg5NzFjMTllMWUwYzNkYTQ3NzViMjgyOWY2YjQ5NWJmZGFjOGM4NTMwZTY3NjczNDNiYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9622996758cf49be959545a06759ef9e",
+      "statement": "cache.ts computes statistics from the host's in-memory data cache and requires ctx, while usage.ts is deliberately ctx-free and queries the on-disk SQLite database directly; subagent.ts receives persistence as an injected { data, mutate } object instead of touching host storage itself.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L56-L60",
+          "version": "repo-lines-v1:sha256:a2c08bea855ad2c9c342fae19304703d226fb4b918baa2af054a06ab7eb6883f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTUzMzRjY2ZlNTg5YzI4YjAyNGExMDBkMjhlMDdlN2NkYTEzMDVjYjMzOWM2MWY3ZGI5OWY1NGViNzkxMGU2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjVhZGMxM2U4YzFlZWNmMTg4N2MxMGZjMWM0YTFjZTFhNTQ0ZjY2NTQzMmNhMDI5ODk2Y2MxOTVlMTQ3M2FkYyJ9"
+        },
+        {
+          "resource": "repo://src/usage.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:1812b8c9fa4efb896f632e61f0c18a6fd3e26b7d6316c40a0d13791df6e6a370:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NTU3NDA2YjAxNjlhNzJmOTgxZGZlOWJkNzE0NDYxZDg0OGUyODk5NDllOGVhYTk5NjFkMTAxNTA0N2QzZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b44fb9ce5b794f8f9c3cd0c47fed1a12",
+      "statement": "CacheDialog and SubagentDialog receive reactive accessors so they re-render live as parent tick signals change, while UsageDialog owns its window state and calls collectUsageStats directly with a dbPath.",
+      "evidence": [
+        {
+          "resource": "repo://src/dialogs.tsx#L228-L232",
+          "version": "repo-lines-v1:sha256:1c2615b405140d11b73b3d7506fbc086d90e58cf7b024aaf2c1871eebf71d794:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWUxYTViNjc1ZjdmN2UwNmU1ZDVlNzM1MjRjOTA2ZmJiZmFmYzEyOTY3YmVkYmU0MmRhNGU5NDk4YmNmNTM5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMxODkyMzdlNmQ1ZTE4NTk1MjE5ZGQ0MTM2MmYwZDMwNmI4YTE0ODgxODVkNjY4M2Q5NDRlZWY5ZTQwMjZmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFkNjFiOTk1MzlhNjU4ZDlkZDk1MmQ0MzIwYjM2NmY0MzNjOTkxZDU4OWNhOTkwMWVjNTE2MThiNzU0ZmNjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzEyOTdkZTJiOGZjMTczMTc4MTNmZDMxZjFkMDA4MWY2M2Q1MGM3Njk1YmFiOGJiMWMyMWU0MWJiNDBiMWY0YSJ9"
+        },
+        {
+          "resource": "repo://src/dialogs.tsx#L633-L641",
+          "version": "repo-lines-v1:sha256:0797b4e3866edc055db7d09bdb9b728d2eb6b6d70eb3541d36dd46ea41d396f3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVkYmM0ZmIwYmUxMjJhYzA5NzcxMzNiZDEwNmIzMWYyOWQ1NTNmYjFlZmY0NjMxOTI2NGIzZTU1MjI2YzVmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIzNTI1ODljMzRkM2M2MDY4NTkzMWI2ZWNjNGQ1MDk5MWE3YzU2YzhmYmEyODk0MTE0NjU3NjkwMjcyY2FjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM4MTBiMDU3NWNhODkxZmM2YWQyYmJjMWFlMzhlN2VjNDg4MWM2OWY1MDI1YzNlMGM5Njg1OWIyODc1ZjFmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTM4ZTlkYzQ4N2ZhNWQ3YTkyY2RiN2JkZmY2NzliZmE3OTU4OTY1ZTBhYWMwYmRjZDI0YjI0ZDhlMzliNjJkYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_98a6e6b97101420cbe3125140cc06cff",
+      "statement": "The panel render loop is driven by tick signals recomputed in createMemo: a 1s clock timer, battery polling every 5s (15s on win32 due to PowerShell startup cost), configurable animation timers (alert 600ms, charging 1200ms, clock 2000ms), event bumps on session.step.ended/session.usage.updated/session.idle for cache stats, a 1.5s trailing-edge debounced session.idle refresh for balances and usage, and tracker.onChange for the subagent row.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L589-L650",
+          "version": "repo-lines-v1:sha256:54cf25bfd33cecc69b83fea78a19ee4fdda04f610dd5a3c03370de7688fd1fa3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZjVmYTE1OTFmN2RiOTQ2YjVhMjQ4NmYwY2NjNTY2NmY4MDM5YThlMjJhNDc2NjQ1MDUzYzY3NjNjYmFkZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzUyNTg5YzM0ZDNjNjA2ODU5MzFiNmVjYzRkNTA5OTFhN2M1NmM4ZmJhMjg5NDExNDY1NzY5MDI3MmNhYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiN2M3MTVmODA1YjQ1NWEyYjUyMGZkMTMzZjIxMTVkN2IzZTZmYjYzNWE3ZjEzM2Y2NTQ0MjU1YWQ3MTM2N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNTBkYjZhZTQ4ZTJkMzZmZjE5NjA5MzE5OTg3NTcwZGZkZjRkYWM3NWM1ZjkxN2M5M2I3ODQxN2NjOGY1YWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3cf447aafd264d95a49d5146d733ae84",
+      "statement": "Balance queries fire once immediately on mount and are never polled; refreshes are debounced off session.idle after each reply completes, guarded by a module-level refreshing flag against concurrent refreshes.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L514-L556",
+          "version": "repo-lines-v1:sha256:1ec49a292f6e55290691413976783e0a24da0edcb12c064a719a09fb6fee1d03:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MzZhNTkyMWVmODM4ZTg4YjJiYWU0NDc1MWIwMmM4YTk5N2NlMTE5NzcxMmMxMzQ5NzQwNTI3YmZiMmM3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzZGU3NjYwMjE0MWY0NWFiZjZiODIyMjU0NmE4ZDcyNDIxZDVlNDA1OWFkZGIyMDk5YmZlYjllYWNkOTljOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZDE3N2FmNGI4YjU4YjA2YjZlZWVjM2I5MmI4OGQ2YjYwMDllZTdkNzNhNjY1NWZjYTM4YWE4ZTBjMzA4NTQifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L627-L636",
+          "version": "repo-lines-v1:sha256:2fddbd77e203dc7eab074797d0afd87be3443aa11e2f6d6e6da2174728e511f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMzA3ODk3YWM2MmQzYTU2NDA1YWQ4YTk3NmIwMzc5ZTcyMmEzMWRjMzY2NmRhMDI5ODc5Mzc2MDE2NjVhZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2Q0MTNmZjIyMjkyYzBhYWIxMDRlZmVhMWVkZDU5NmUzYTFkNjFiNjMwYzE3YTA2ZmU0ZDcxNGY5OTk0NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzYWRkYTM1MjkwYjMyZDNlMjA4NmE5YjQ5ZmU0NjE1ZGVlY2VhZmYxNzY4NGZhZmQ1MmEzYjliZDJmNmFkYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkNzY2NTZjYWM3YWRkZjNkMWQyMzg3NmM5YjA3Nzc4ZGMyZmM5YWQxZDE1Y2YyMGY3Y2QwNTM5ZjNhOGQ3ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a2b33e7723448ee840975c639c25338",
+      "statement": "OpenTUI reconciler constraints are load-bearing: text nodes may only nest strings and spans (nesting text/box inside text crashes with a TextNodeRenderable.add type rejection), and Show fallbacks must render an empty box rather than an empty string, which becomes an orphan text node under universal Solid compilation.",
+      "evidence": [
+        {
+          "resource": "repo://src/dialogs.tsx#L308-L308",
+          "version": "repo-lines-v1:sha256:4db16d848a9dbbcd5893e429b60367ac70d729a727a18c0fd2a9ddc9cd9f4592:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRiMTZkODQ4YTlkYmJjZDU4OTNlNDI5YjYwMzY3YWM3MGQ3MjlhNzI3YTE4YzBmZDJhOWRkYzljZDlmNDU5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRiMTZkODQ4YTlkYmJjZDU4OTNlNDI5YjYwMzY3YWM3MGQ3MjlhNzI3YTE4YzBmZDJhOWRkYzljZDlmNDU5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVjMjJmMTQ4ZjJjMGZhNTdlZGNhYTk3MWRlYjM3NzVhM2RlOWIwNGRjNzI1NWRhNjAxMmRiOTU2NTI0OWIxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UwODljNzA2NGUzY2Q2MDJmOGZhNWU5YTE4NTFhZTU1MzQxNzMzMDNjZmIzYWY3Mjk1YzM1ZTRlMjVhM2FkMSJ9"
+        },
+        {
+          "resource": "repo://src/dialogs.tsx#L318-L320",
+          "version": "repo-lines-v1:sha256:96702e8ced84be1e281f54ada1f0548f0a8ae6ba1f1d02c7fedac1f043bb0f6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFjZDBkMDk0OTQzMjhkN2M5Yjg4NjY0NTY5YzQyNjY0MDA1M2RkZTg4ODlhMzgwMDQzMThkZTM2ZWZjZTczMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JiMmU4N2NkNmI2ZDU0ODExNDUxY2QwZGUxYWViZTU0ZjVkOTcyYzNiOTc5NTIwMDQxZWFmM2FjNGIwM2ZiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJmMzlhODcyMzY3MGViMGExYWZiYTEzNmExOTBhMzcyNzM3NmMyYmZkMDExZjBmZWEyMTM1NzU1YjRmOGQ2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2JjY2ViYzFjM2Q3Y2Q1ZWMzODdjYzM5ZWFiNzhkOTA3ZTNlMTkzYTlmMzdjNzBjZjQ4NTE1Mzg2NmM0ZGE5MSJ9"
+        },
+        {
+          "resource": "repo://src/dialogs.tsx#L426-L426",
+          "version": "repo-lines-v1:sha256:1d233f1d237cce8c2580d03bcd37c8ab5dd4f982e8183b23f306b2f8cf716d67:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQyMzNmMWQyMzdjY2U4YzI1ODBkMDNiY2QzN2M4YWI1ZGQ0Zjk4MmU4MTgzYjIzZjMwNmIyZjhjZjcxNmQ2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQyMzNmMWQyMzdjY2U4YzI1ODBkMDNiY2QzN2M4YWI1ZGQ0Zjk4MmU4MTgzYjIzZjMwNmIyZjhjZjcxNmQ2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQzNmNjMWUzMzc2MmUyN2NmOGIzOTkyMWQwZTZmN2RhZmUxZDhmYTAwODJmODJlZTMyOTJlOWM3ZDM1MDVmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2FlZGMwNDNjODI3ZDM5YWI3OWE0NWVlM2VhNWNiODNjOWRmNzI5M2UxMmQwOGY4M2Y5ZjQyMWU2YWMwZDgyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_17f2395072e94eb8aa958ed4534d6f45",
+      "statement": "Panel teardown in onCleanup clears all timers, unsubscribes all event handlers, and calls tracker.dispose(), which flushes pending persistence before stopping the poll timer and unsubscribing session-end handlers.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L641-L649",
+          "version": "repo-lines-v1:sha256:ee1580680eb8e37fe0bcc4792cd03701a7d5d97088f4cecf122b436bef62635c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM5NDk2M2MwNmU4ZTYzYTA5ZjBjZDk3NDBjNTA1OGUzODBhYzkyZjdmNjJlZmM1MTI3OTdmYjM1ZDFlMzI5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQ3NWU5NGE5MDRhYzQ5YjMxNTRkNDY3MmE2NmU4NjI5Yjg2ZGFjNzRlM2UyOTM3YmU2OTI3YWUzZGExMWM1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDA3NGY1MTVmODc0MzYwZGNlYzk4MzQ2MmEyMzI0OWRmMGM1NjkxZTUyMTE0MDlmOGM3M2I3OTIxY2Y4MDY2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFhNWIyZDFiZTMzNjFlN2VhNzk4NTllNWMwMDdhNTQ5YjhkZTA4ZmIxNWRiYzEzNWRkYzA2Njc4ODI4YjIzMiJ9"
+        },
+        {
+          "resource": "repo://src/subagent.ts#L603-L611",
+          "version": "repo-lines-v1:sha256:875b83102c9e1094e3dd92bb43a6cc739ea522389654626e062ecf0b977eaa3e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNhYzE0NzJhNGJhODYzNWMwZjBmMWYyZDc4N2Y0NjU3MzBlMWQ4NDcwMzc5MTg1YTIwZjNjZDA1NTE3NjkxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg4OTg2YWVjMDZlMzcyYjhmNTcxMGM4M2UzNzI4NzQ0ZGQ0ZGFiOTVjNzI2MDU4NWZhMDVmYWM1OThiMDUxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.6.0",
+    "at": "2026-09-28T11:14:57.805Z"
+  }
+}

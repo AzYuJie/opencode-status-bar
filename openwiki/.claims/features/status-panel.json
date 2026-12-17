@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9695ac795173c4920de0b5ff97f99e76c8f3336ab801bd471b105bbaab08abfe",
+  "claims": [
+    {
+      "id": "claim_4021ad39f0304d1db2d3aea7c28d3f1a",
+      "statement": "The panel renders collapsed and expanded layouts as mutually exclusive branches of a single Show/fallback, which fixed a bug where the collapsed state showed a duplicate clock and arrow; the expanded title row is split into three mouse zones (collapse toggle, passive battery cluster, cache dialog trigger).",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L655-L714",
+          "version": "repo-lines-v1:sha256:cf46c082bf82af2bd42995048bf834bdabb880a309fdf3f8f0eb4de1814b72d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZmFiNTdiMjQzMDk5ZDc1M2VhM2ViNDA1MDhkYjc1NWQ0NGFiNzkzZGJhZjNhNzBjMDhhNGQ3NWM2NmUwMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjBmMWFiNmI1NTM5OGIwY2IyYTQyYzQ3NTgxZmJmNzZlNTAxMmI3YWQ3NDcxY2FiMzYwMTZkM2ViZjA1NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyY2VhM2M5OGIxYjBiN2FlYmI0MzM2ODExNjgzMDMzZWI4YzNjMGQ2MmRmNDdlNGQ1OTgxNWJkOTMyYzBjNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0ODlhYjRkZjJhNmU1Y2NjY2E5NWM2MDFmYmQ1NjNkYzY3M2Q5YmVkM2YwNjYzZGYwNTFiNjcxMjc5OWE5MGUifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L665-L665",
+          "version": "repo-lines-v1:sha256:de371769ebb684d5d0aae98e4d613117079c0969b0c4c51374911fb2c2adedd1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUzNzE3NjllYmI2ODRkNWQwYWFlOThlNGQ2MTMxMTcwNzljMDk2OWIwYzRjNTEzNzQ5MTFmYjJjMmFkZWRkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUzNzE3NjllYmI2ODRkNWQwYWFlOThlNGQ2MTMxMTcwNzljMDk2OWIwYzRjNTEzNzQ5MTFmYjJjMmFkZWRkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjAyMDExZGE2YzZkODBkZDI2M2MzNWY1NTA3ZWQ3NDgyYTcxMWU5ZjI4OTFlMTNkOWU5NzczOTczZjk3MjAwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY2MTdkYWRkMDEwYjI1ODNkZGE0Yzg0ZWI0MDMzMzExYmM0ZTM3YTI0NWM1YTIwNGNlNDMzODk0Y2UzYzcxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_be60308ad86a4994a5ba4675d9d97dbd",
+      "statement": "Panel collapse state persists across restarts through the host plugin storage 'panel' store, mutated via the store's mutate function on toggle.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L655-L658",
+          "version": "repo-lines-v1:sha256:58b6c5f4ad62b8f723ffdd3d86337f2dd900ece248fcc6dc3ef9c632851e558d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RmYWI1N2IyNDMwOTlkNzUzZWEzZWI0MDUwOGRiNzU1ZDQ0YWI3OTNkYmFmM2E3MGMwOGE0ZDc1YzY2ZTAwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTJjZWEzYzk4YjFiMGI3YWViYjQzMzY4MTE2ODMwMzNlYjhjM2MwZDYyZGY0N2U0ZDU5ODE1YmQ5MzJjMGM3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRmMWQzNTM5ZTc3ZGYzZGY5MTE2Mzg1ZDg5ODk2MzMwYmFmNjg1OTRiZGFmZmI3YzQ5NzM5MjYzNjQ1OTlmYyJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L922-L922",
+          "version": "repo-lines-v1:sha256:0999b05550b4b4692b2df9931be32b3083710cb6cafebcc9145aebec3bcb92ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk5OWIwNTU1MGI0YjQ2OTJiMmRmOTkzMWJlMzJiMzA4MzcxMGNiNmNhZmViY2M5MTQ1YWViZWMzYmNiOTJlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk5OWIwNTU1MGI0YjQ2OTJiMmRmOTkzMWJlMzJiMzA4MzcxMGNiNmNhZmViY2M5MTQ1YWViZWMzYmNiOTJlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNkOGVjNjViNjQwMGI0OTJmNzdiZjJiNDU1ZDFiNzNmMWVmZjQ5MzcxNGU4YmYzY2EyMmU0NzIxOTY2ZDM0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNhNjI5Nzc0ZGQ4ZTk2M2QzY2Y0ZmY5YjI2NWQwYTdlNWRmZmVlMjhmNTcyYTU1ZGQ2ZmFlOGMzODU5ZTdlMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_09628ebf7f0e4571b7bf7cad1b86e839",
+      "statement": "All panel colors come from the host theme tokens passed through desaturateTo with a maximum saturation of 0.28, binary-searching a luma-directed blend so the panel stays visually quiet under saturated themes; unparsable tokens fall back to a built-in muted palette.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L52-L135",
+          "version": "repo-lines-v1:sha256:3b55bf3a6fc39bc55f914e20aee313262d37709e996e89eb8fd3e17ae47d474e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyOWJiYTFhYjc5YzYyY2M2ZmJmYzllMzVjNWRiMWMxMmVlYmI5MTA2M2RjZDBhMTc3MzU1YjJjNjQzNGM2NDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyODdmMjhmZDg1Zjc4MTU5OGNhZDY4NTY0NDU1ZDU1MjI5NDhmYWUxMTRhYjYyOTU0NDVlZjI0ODdiYjUxYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhMGM0YjU3ZGQyZjVhMzkyOTRlZTkwOWJhN2E2NDFmOGFkMjlmOWQ4NDdhODgwMGYwYTgwMTI3MzZhMDJkMGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1688d358ab99451c903d064150d90c56",
+      "statement": "Text layout uses CJK-aware visual width (Unicode-range column classification with 2-column CJK/emoji/fullwidth ranges), 14-column head-preserving truncation for provider names, and the dialogs duplicate a minimal copy of the width logic to avoid a circular dependency.",
+      "evidence": [
+        {
+          "resource": "repo://src/dialogs.tsx#L588-L621",
+          "version": "repo-lines-v1:sha256:0ac8dab7721187886638d9b58a562b793579a6d5dbe847321256775b9ac13c81:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NWM1NjhiNTFlYmQ1NDZiZGM5YjA3NzYwMzY1ZmExOTgwY2M4ZTNkZjExNzFhZjE5NjgxZGQzODNmNmExYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljNDI2ZDViMDBiMDgwZWNmY2RmMWRjMmM0YWZkMmFkM2Q0ZjA1YjFjOGM1Y2MyNmJiY2MwNTk1NjlkZTU3OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1ZjljYTk5MjNhODE1NTZkZTJlZTI4M2Q5MDFjNWI1MDhmM2VkODU5MmEyZmZhM2FhYTYwMTYzNzgxZGFiZTMifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L29-L50",
+          "version": "repo-lines-v1:sha256:7e2e7eb978f81dd374fe996c24acc065873d27e2b7ef25a7db1820a51f36a6a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkOWJmY2QwMzk0OTVlODM4ZWE3ZWRkMzg0YTNkODYyOTYyNjM5YTA3NDYyMzg3YmE4YTMwNDc3YzllNWY3ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmNGQxNjRiMzBmNzQwNjhjNzgwNjBiMTU0NDAwNTJjN2IwZTVmNDU3NDc1MWIxOGU2YjdiYjIxMTA0Njg0YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0NDdhYzA4ZTVjMWRjZTY1MWY0ZTk0YjBjNWRhNWNmMjc2NThjMTNiMDIzZDcwODIwZjI5YjJjOThiNzUwODEifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L794-L808",
+          "version": "repo-lines-v1:sha256:5eccf71efadf31b7444fda16fd09a661f9f90c2cfc6b21da35c1875ecce52855:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMmY3ZGZkNjM1MWMxM2I3YTZlOTkxMzg1NGQ3MmYzMjYxNzZjYzMwYTAyNTZiYzgxYTkzZDNjM2QzODE4NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhODA4YzA1YjI0N2E0Njc5ZmQxNzEyNGQ1ZTEyNWYyNzQ3YTY2NmVkZmE0NmJmMDkyMTQzNDViNmM4OGQ1NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1YjA5OTU1OWE4NjJkZWUwOTg4OTZlMGNjZmVlOTlkOGNiOTNjNTZjMGJjODQ0MDI5MDE2MTk0M2I5YTY0YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYzlkMjQ5NDMyMDNiZjcxNDVkNjlhNmM4YWE4YmY5YTliZDdjMjhhOTgwMGVhMjM1ODRjMjdjODQ3ZGZlYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_adf2f2af9cb8400c90745918bac877a4",
+      "statement": "Battery reading is cross-platform with layered fallbacks — macOS ioreg primary with pmset fallback, Linux sysfs, Windows Get-CimInstance — and charging is defined as plugged-in: macOS uses ExternalConnected to cover optimized-charging hold states where IsCharging reads No, and Windows treats any non-discharging BatteryStatus as plugged-in.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L158-L236",
+          "version": "repo-lines-v1:sha256:9ab0cc7af51cf721bf3fc9b734db2c12fa29d5cc9bbe20a3d8e69e44f7c1d607:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YzQ0N2I1MDcyODNiMzcwNThmODNlOTVkYTc0YjNiZTVhOGEyMWVlMTNkNDg0OTEwNjVkNTVjYjZhMjYyZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMTE4YjM2YzZlOWI0ZmI5ZDgzZTE3YjY5ZGRiMzA3ZjMyOTNjNzYzZjgzODcwNjg2ZTlmMWRiNThmZDkzNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZTkwOWI4ZDZhYmU3Zjk3Yjk4Y2ZjNDBiNDJhOTdiMDFjYjFmZGNlNzA5N2MxZmUwMTNmMDY0OGM2MzM0MzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa916db70034473891c08555bc6e585e",
+      "statement": "Every battery command carries a 5-second timeout and failures degrade to percent null rendered as '--' without affecting the rest of the panel; polling is 5s (15s on win32 where PowerShell startup is expensive).",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L174-L178",
+          "version": "repo-lines-v1:sha256:f161fd625924d3b227b73177e96f95130c04d536ab436e0c2e6909bce33f1283:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM4MjFkNGEzZDQ4NzRjMTUxNjczMjgxOWE2MmEyOThiNGM5NTU3YmI2NDM1NDFiNDE3M2M4NTE1NWRlZjliZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQ2NDAwMDU4YzczNzZiOTA5MjBjOTRhNmFmYTQ3YjI0YjI2ZTZiZjg2NWRlODExNDFjYzNmNDJjOGNkMjIxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmY0MmFiODIyNDdlOTYxNTVhYzdmODlhZWM2MjMxYTBmNzI4NjU5YzRiZWM0MmQxOGZhMTcxZjkzNjA1NjliNiJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L600-L604",
+          "version": "repo-lines-v1:sha256:2b2328572c4164f8d881cd43e9549b0bf2598fd96311abdc723cacfb3bde3416:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI1MWQ3MGNiYjE4ZjM1MzMxZjMwY2E3YjhlZGIxNjg2NmQ1NmE0MTJhNDcyMjlkNTM3MzgxMzZlNjBhOTM2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcxZjdlYzc1Yjk2ODM2Y2JjYzQ1YWZhMzFjMjAwYzI1YTFhODJmODYwNDhlOGQ5ZWFkZDJiMTdlY2IyNTBlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJmZTNiOTY2MmFjNWYxNTA0NGFhZDlkMzI4MzgxYjA1Nzc4YWFhNzc2MTgxN2UzNGRlNTNiZGZkMTUzMzcyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY5NjRjM2UyMThjZThiZGNlMGUzODgzOWIyODVjZjUxMWIwZGFiYTM2NjViNTM1OTFkOTY3MTNlMmU2OTYxNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bc13d9c3b504b63836ec4ee424787f8",
+      "statement": "Battery color grades as charging/>=50% green, 20-49% yellow, <20% red; while charging, the meter bar itself blinks between its graded color and accent blue while the percentage stays lit.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L452-L460",
+          "version": "repo-lines-v1:sha256:d5c593fd6e6622c6011f1899e4833fdda224f0307307e04fff13370f728b7784:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2EyNWNhMTY2N2I2YmQxYzBmOTEyMDFhNjQ3Y2U3YmZmOGU5ZDY2MjRhMDNkYzg1MmM0NmEwYjljZTUyMjZlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIzNTI1ODljMzRkM2M2MDY4NTkzMWI2ZWNjNGQ1MDk5MWE3YzU2YzhmYmEyODk0MTE0NjU3NjkwMjcyY2FjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmUwZTVhMDA3MTU1NjMzMDE1OWE2ODFiZWQ0MDk3MDQ3NTVkMWQ3ZGM5Y2Q0YTMwZGI3YTUzMDM1ZjRiNzhjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzIxYzc5YjEyMjQwZmQ5ZjE2ZGZhNjkyODAwZTE2ODYwOTIyYTViNzc0MDYzYTVmZGMwMTE5ZjczOTcwZjUyMSJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L692-L704",
+          "version": "repo-lines-v1:sha256:8d24f1c66bb367963b5e230a8f1c24249d75136ee82adbfb895e61ca94f5e3e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZWI0NDgwM2IyMzAwY2M4Y2QzNGRhMDBiYzRhMTUyMGE1ODI1ZjdjMWRiY2VjNzM5NjdmNjA5MzgwM2RiNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ZTkyZTc0OWNmN2U2NzYzNGJiOWE1MTBiNDY1YWRiODRlZDFhMjFlZThmMzgyZjljMmM3NjAwYzg3MGI2ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1MTU2MTFjOWU4MzIxMjcyNTAwMGNkMzRhMjU2NjRkZmJjYjYxMzMzOTc4YjNkZTE5MWQ4ODg1MWMwYmM4ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxYTI4N2ZhNDA4ZTA0MzMyNDFmOWJjNTgyY2FhNWY2NjhmN2Y1OTYxMmNlNjk0NTE0MzA5NjRlNTAxMDZmYmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff917f292b33400dafc8e0cdb638d2f8",
+      "statement": "Four animation channels (alert breathing 600ms, charging blink 1200ms, clock colon pulse 2000ms, refresh spinner 80ms over 10 braille frames) each flip a small phase signal, are individually gated by config, and are all cleared in onCleanup.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L606-L618",
+          "version": "repo-lines-v1:sha256:7f611ba7fe2f3be40959f764bf388088aea9763ef81f2882325b4fce3f54df15:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5N2I0NDg5YjJiMjQ1MThjMDRjZDA5YjdjM2FkZGQzYTI1ZmViZDk3MjgyNzI1YmM2ZWUxZmNhNGRlNjE0ZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3MGI2NThjMTlkZGRkNjI5NjAxM2RiYzk1NGI1MmIzZDE5NWU1M2M1MTMwMWI0ZjZhOGVmZTkxMGU1ZmFiNmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkNzY2MjFiZjg5YzIyZjI2MzczMDM3ZDUwOWE1YmM0ODFlOTI2OTBhNTJlNWNhM2FmYWU0MDczMTU0ZDBhYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzYjFiNTRkY2Y1NGEwNTZlMjhlZDBmZTcwY2JkOTIxZTFiZTU2MzI3NjIxNzlkNmRlZGIxOTQyODVmM2Y0NjQifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L641-L649",
+          "version": "repo-lines-v1:sha256:ee1580680eb8e37fe0bcc4792cd03701a7d5d97088f4cecf122b436bef62635c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM5NDk2M2MwNmU4ZTYzYTA5ZjBjZDk3NDBjNTA1OGUzODBhYzkyZjdmNjJlZmM1MTI3OTdmYjM1ZDFlMzI5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQ3NWU5NGE5MDRhYzQ5YjMxNTRkNDY3MmE2NmU4NjI5Yjg2ZGFjNzRlM2UyOTM3YmU2OTI3YWUzZGExMWM1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDA3NGY1MTVmODc0MzYwZGNlYzk4MzQ2MmEyMzI0OWRmMGM1NjkxZTUyMTE0MDlmOGM3M2I3OTIxY2Y4MDY2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFhNWIyZDFiZTMzNjFlN2VhNzk4NTllNWMwMDdhNTQ5YjhkZTA4ZmIxNWRiYzEzNWRkYzA2Njc4ODI4YjIzMiJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L825-L836",
+          "version": "repo-lines-v1:sha256:db1f916c88c47eef7f5abe7f11055a853745e2b4ed948155bd70789a14161b0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MzA1MGU2N2E3NzU2NDMzODdjZWQyYWIxYTJlMTFjOTgwOWQ4MTZiYTk5MWM0ZWNhODZiYzdkODc5YjVkZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2M2VjM2M1ZDg0YWRkZjIwZGRhMGYxZWVjNDU3YzUyYTU0NTM0ODk0ZjU4NTBjNTQ5YjQwNjQ0NWMyZmRiZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzNDQzYjVkYTI5YWI4Zjc3Yjc2YTgxOTNjN2ViY2ZjOWI5OGQ4OGEzNzVmMDI3Yzg4NDExZWUwNTM0ZTEzOGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e4ab5645a4d452dbc9271d5c0ae2436",
+      "statement": "Balance value text degrades through a strictly ordered chain — 5-cell meters, 3-cell meters, percentages only, multi-window drop-first-window, then left-trimming with ellipsis — so numeric values are never lost at narrow widths; the countdown suffix survives every stage.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L261-L271",
+          "version": "repo-lines-v1:sha256:f01dc0b40d35a7941cb1d768554a50147b8f0fc699bf1f84eaa6be9ee00ed3b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNzkyOTY0ZDRjYzVkY2M0NmFmMWI2ZWM2OGQ4ZjYxNjg4MDdkOTZhZjgwMDkxZTBlMTUwODE1NGZmYWUzN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxMWEyMTVlNTRiYWM2YzkwNzY1NTZkMDcyM2VjOTY0MWVmYTNjNDRjODE1ZTUxMGUxNzc2NTE4YmI4ZGVhNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0NjRkNDg4ZmRkY2EyNGU5MTk1NzFkNmU0MGZhYTliOGNhYjlhODI0NjcxNjQ0YmVjZmYwZmFjMTQ3YTQwYTkifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L843-L888",
+          "version": "repo-lines-v1:sha256:89b331aadba1489ecc72b3702e4e0441c612a745bb3eb8b0296efabc63540485:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZjljM2U3ZTY3NmQ5YjZhYTAwMTRiOGYwYWU5MDU4YzlkOTc2YTY3OTZlNDg1NWJhZmJjZGJhMzdiOWU5ZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNDMxMGRkNzNmZDhlYmM1MDU2NjczMjgyOGQwMGQxNWZkYzhmZDRmZGI0ODliZjU5ZGIwMTM4NGNlZWZjYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzZWM0YjAzMTY2MWI4NGI3ZWIwZjFlZWI5ODU3ODY3OGE4NjE5ZTVjYWQ2ZmExZDFkZmIwMGY3YjM3OGNhYTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ca8cbc578cf4d88aa36970dde281ef9",
+      "statement": "The subagent row appears only when entries exist and uses a fixed neon icon grammar (cyan diamond for running, sky-blue dot for done, yellow cross for error) whose total width is computed with the same visual-width math to right-align the icon group.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L731-L760",
+          "version": "repo-lines-v1:sha256:4a7cb4285e927c92de3ae982c4a9485078beaf909d723e899e1775246972e44d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNzZkODFjY2Y4MzBlMjIxMTJmNTM5ZTU4NDRmNzUyMTc0MWI4YTA5NzBkMDJhNzU1NGNjN2I4ZDhkOThiMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNDNkMjc4ZDBhMzJlODVjMjUyNjU3ZjZiN2RmMzZlODE3YTljZGQwNjQyY2ExOTk1MzJlMDVjYmNhN2Q0MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0NDYzMWMzNTYyZTcxMTJhZWFkMWE4MzdmZjJlMzhhZjBkOTQ3ODA2YzI2NDY5NjJiMzA3NmM5YmRlZDE0OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4YWM3NzIyNDE5MjdjZDQyNDFmYTM4NjZmYWNiNWVjZDBmYWJkNmFiMzg0MTY5Nzg4ZDg0ZGUzZDcxNzliNTYifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L772-L788",
+          "version": "repo-lines-v1:sha256:38f60279c41d06c84926df0f86f87e4555f6e50d5f152849b33836767a180d0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YjdlZTUyODQ1NmU1NDlmOWU1ODQzNWM3MTk5YmZmMDY5MThhYWQ4ZDg0MWViNmY5OWZjYjc1NGE5NTI2ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwZDE3ZmU3YWFlMjc3NjhiN2RhMTM5OTg5NTM5MTdhMGJmMzE0YjUyMTNjMTc3YTFkZThjOTI3YmE3OWZmYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhOWY1MTJlMjE0Yzc4MTYwZTNiN2QzNWE2MmI5NjVkYjFlNjBlOTNmODA1Y2M3YTFjYjc4YjA5Yzc5NzkxZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_141ee9485fa448e38d65b2acd0945be5",
+      "statement": "The panel measures its rendered box width with a 20-column minimum and 26-column default, re-measuring on size change events.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L417-L419",
+          "version": "repo-lines-v1:sha256:91e88b7f88d2fbf0d3a9800a0346bbb4d509895aab0d4bca7b7829ba7166fc57:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg1ZDZiOWNlZWUyN2U4MmYxZGJiZDdlYTY5OWJlZjk4ZmYzYzUwZmExZWY4MWM5MmZjYzllNDc2YjZiMTJmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdlNjg0MWVlYzk4YWI5MmFmZjEzMmNjYmM0YmJjZmRhYTU0MjFhM2FkOGU4MDRiN2RlMzE3ZDkxNDI3ZDY0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODU5NzlkZTRjNTQ3NjVlMTg2YjUxZWY3OWNkNzcyODY4OTc5YjA3YzZhMGMyODllMjI5NDVmZjM3YWUyODk3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmIxMjllNTg5MDkyYjUyNDEzNGJlZDc1NTdiZjJkNzMwMmY0YTAwMjA3ZDBlMjg1Yzc0NmQ5MDg1ZDgyOGE1ZSJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L661-L664",
+          "version": "repo-lines-v1:sha256:4e3c5a3378a1c99a99f66f079f5c63dc445269ea6dd02b3f35817aaf73de6653:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWU2YmI5MDg5OTJjM2JiMGQ2YzY5NTgyNGY3YzZiNDMyYWI4MWVmZTUyZjJmNWY3YzU0MmQzMWI4YWJiYTE0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWYwNzA2MTI4N2YwNWUyMDVlZTJlZWM5NmUwNjJkZTlkYzIwNjlhOTg1NDU5ZThjNzUxZWI4MWE5YTUxZmFhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMzMDJmYjk0MTFjNTg0ZWUwZTAwMDcwOWE3NjMwNjM1OTQzZGY4YTFjMzgyNjMwYWQ2MjUzOThhMDI0YmM5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTVkZTMyYWM5NmIyMzA2NjE4OWFhNTQ1MDE5MjFkNTQ1OGFlZGE3N2ZmMGM1NTc3MTExYmI0MDExNDVhODMyZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.6.0",
+    "at": "2026-09-28T11:14:57.805Z"
+  }
+}

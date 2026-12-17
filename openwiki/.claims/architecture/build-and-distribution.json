@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:dba6f67fcd3fa3b86a4b0d09612344c856b11aa6c0d1629c5acd6a05ca27df53",
+  "claims": [
+    {
+      "id": "claim_15730c6fcbdf42a2adbee03e78744d58",
+      "statement": "npm run build chains tsc and the esbuild TUI bundle (node build.tui.mjs), while prepublishOnly runs tsc only.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L27-L33",
+          "version": "repo-lines-v1:sha256:530cf1f7400b8d6ff3594df0de93ce7d41b730e87cf233037a97222a261bdae6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjE0NjI3YzYyMTE0YjJmMzc1NGE4Njk4MzRlNGE5ZmYwNDMxMDcwYTczZTVjZjA3YTNkYjc4NWUzZTgzMGUxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBmMGViNTVhMTVlZGY3YzQ4ZGUzMTc0OTQzNTRkODMwMTRkMDcyYjk2MjE0NDQwYWI1ZDZiMjA5OWVkODg0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed101c780479453ea82ce576496ee14d",
+      "statement": "tsc compiles the entire src/ tree into dist/ with declaration files under strict ESNext settings, producing dist/server.js and the type declarations backing the package's types fields.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L7-L16",
+          "version": "repo-lines-v1:sha256:35e76973c5bf2576da72b1dcb1ae1045a0d301b1135d5736c1122fd7ab449364:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMDViYjlmNGE4Yjk4NDUxMGY4MTVhNWZjNDA3OGQ3N2M1YTIwZTkzZjMzNzNkYzVkZGU0YTM0MWQxYjQwYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5Y2VmMjYyZjg5ZTY1YjVlOGY0NjNjMGYxMTU1ZmJlZjA1MzE0NDdkOWQ1NTMwYjY4NjU1NzY5ODEzMzMzMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5YjBmNTFkMjkyMGNiYmZkZTg4YmIyZGI3ZjQ3MmRhZWJhNjdmZjY0NzE5OTY0MGM2NGIwM2FjODRjYTVlNDgifQ"
+        },
+        {
+          "resource": "repo://tsconfig.json#L1-L18",
+          "version": "repo-lines-v1:sha256:8cea8bf0ea8a7d340a801d8089fd80651a299202cade14012f0623deedee94f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de0903954fbc48628b50676fcf1b4517",
+      "statement": "build.tui.mjs bundles src/index.tsx into a single dist/tui.js (ESM, node platform) with esbuild-plugin-solid targeting @opentui/solid universal generation, and marks @opencode/*, @opentui/*, solid-js, and node:* external so host-provided module versions are used at runtime.",
+      "evidence": [
+        {
+          "resource": "repo://build.tui.mjs#L12-L20",
+          "version": "repo-lines-v1:sha256:6bbe828bee303ea002950f338531baaff507b663feb1114cb7d495b56f33d23c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJiNzQ5MTdlNjdlMjM0ODNiODhmOWJjMGU4OTJlMjU5YjRkODY1MjQ0MDViMGJjYjk2ODE3ZTI2YThiYzNjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4MGI3NjUxOGRhZTk3OWZhZWJkMDIzNjdhMjkyOTJhNTBkOTc2MDkyMjUxYTM4YTZjZTMwODgwYmE0MjgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI5MDlmZTYxMTBjZjJmMjRiZTc3MTQyM2IyMWI0YzAyYjU4MTNjYjFiMWIyM2YxNDI3OGFjMTI3NjdiNDJkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_de7cfd712d0d4fc1906500b75278664f",
+      "statement": "The package exports two entries: '.' resolves to dist/server.js (an empty server-side Plugin.define stub) and './tui' resolves to dist/tui.js (the TUI panel implementation).",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L7-L16",
+          "version": "repo-lines-v1:sha256:35e76973c5bf2576da72b1dcb1ae1045a0d301b1135d5736c1122fd7ab449364:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMDViYjlmNGE4Yjk4NDUxMGY4MTVhNWZjNDA3OGQ3N2M1YTIwZTkzZjMzNzNkYzVkZGU0YTM0MWQxYjQwYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5Y2VmMjYyZjg5ZTY1YjVlOGY0NjNjMGYxMTU1ZmJlZjA1MzE0NDdkOWQ1NTMwYjY4NjU1NzY5ODEzMzMzMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5YjBmNTFkMjkyMGNiYmZkZTg4YmIyZGI3ZjQ3MmRhZWJhNjdmZjY0NzE5OTY0MGM2NGIwM2FjODRjYTVlNDgifQ"
+        },
+        {
+          "resource": "repo://src/server.ts#L1-L6",
+          "version": "repo-lines-v1:sha256:20b3d69e184c10b290acf2b98b6fb2125fd5c857f9ad47a2fe59ad4f438d244e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDliYjc3YWE4YjZlMzc2NjQ3ZjJiMmRkMGRlNTUxYWNmOTk2MWI2YjQ0MTIxMGJlMzk2NGM1ODgwOTVjYWYwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4MGI3NjUxOGRhZTk3OWZhZWJkMDIzNjdhMjkyOTJhNTBkOTc2MDkyMjUxYTM4YTZjZTMwODgwYmE0MjgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_31ff67dee3a74cb3970846c505d30d3e",
+      "statement": "The root-level tui.js is a one-line re-export shim of dist/tui.js shipped in the published files, letting consumers resolve the TUI plugin from the package root.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L17-L23",
+          "version": "repo-lines-v1:sha256:db61a746171ef6953c35c638ad1b51249ff5c67b94acee3d11f7a2efe0be4376:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0NmMwYmYwMzk1MjgxYzBjZGI2YjhhZThiZTVjNGYwNjhlN2Q5NTk3MDlkMDhmNjRlZTA4NTgwZjA5OGRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJiM2I1ZDcxMWRiMWM5M2MzNTA2ZmQ1YTMxNWE1OTI2MDZlNGNkZmJiOWQ4MzFiYzE5ZGIyOWRlMDFhNGRkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjE0NjI3YzYyMTE0YjJmMzc1NGE4Njk4MzRlNGE5ZmYwNDMxMDcwYTczZTVjZjA3YTNkYjc4NWUzZTgzMGUxOCJ9"
+        },
+        {
+          "resource": "repo://tui.js#L1-L1",
+          "version": "repo-lines-v1:sha256:d835e4b163b718523fdaa9768a359f4342302379a7a43c27224593290f635531:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDgzNWU0YjE2M2I3MTg1MjNmZGFhOTc2OGEzNTlmNDM0MjMwMjM3OWE3YTQzYzI3MjI0NTkzMjkwZjYzNTUzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDgzNWU0YjE2M2I3MTg1MjNmZGFhOTc2OGEzNTlmNDM0MjMwMjM3OWE3YTQzYzI3MjI0NTkzMjkwZjYzNTUzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5ec7d62eb87463a994710654b781eaa",
+      "statement": "build.tui.mjs regenerates src/_version.ts from package.json when the file is missing, so fresh clones can build without running npm run version first.",
+      "evidence": [
+        {
+          "resource": "repo://build.tui.mjs#L6-L10",
+          "version": "repo-lines-v1:sha256:22926b7914ed2b4d1fb4801bb83ba1b74555a9e6f834be502ffde9a588539b9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk5ZmI1NTdkODU3MzViMzUxZTM0ZjgxOGU2NjQ4MmQzYjBlZjVlMTAxNzZkM2E1MWQ4NTUyN2Q0MDU4NDdmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjU1ZTg3MDUzZGExZGQxOGQzZTdiYmRhZWU3YmQ4NmYzMjg3ZTI1MzdmOThiYzkyNDRiYzVlNTlhNmM4YTUwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTk0MGM3ODUxODJkMTcwOTI2MjJjMjM0OGJjYjQyZTU1NzRjNTM0YWYzMWYwMTc1MjQ4YWU3NTI5ODNkZDA0YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_878780d49ede4012991f43dac73ef891",
+      "statement": "install.mjs (bin command opencode-status-bar) merges the plugin spec into the plugin array of ~/.config/opencode/tui.jsonc, creating the file with a $schema when absent and deduplicating by spec string across string and [spec, options] entries; it appends to opencode.jsonc's plugins array only when that file already exists.",
+      "evidence": [
+        {
+          "resource": "repo://install.mjs#L60-L103",
+          "version": "repo-lines-v1:sha256:21ceb3ef6f721262c9dcf1f584bdd716dd7eeb58522f4f3909f0747c33a11e09:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlODIwMGViZDE3MDliNmE2NzViZWNiM2JlOWYzOWU1M2JiYWMwMmNjOTI3MjM0NjJjMDU0NjhlYjBkYTZhMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYjdkNzhkZGM0M2U5YTAwYmMzNzUwZTIxYjAzOTVmYTA4NzRiZDUwYzVjZTJjM2M3Nzc4NjIzZDRjZmY3ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0N2M2ZjJkOTBiOGIxNTVlYWMxNDRkMTRkM2Y4OGNhY2I2MjNiZjdiN2RiM2IwZGM1ZTNkMDFiNTk0Zjg0YjcifQ"
+        },
+        {
+          "resource": "repo://package.json#L24-L26",
+          "version": "repo-lines-v1:sha256:614627c62114b2f3754a869834e4a9ff0431070a73e5cf07a3db785e3e830e18:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZjMTQ3NTdiOGUxZTlkNmE3ZGVlOTkwMmU5MDQwN2FkOGNmNjczYjNlOGQ3NjNlMjc5NTBkMTlkMDY3OGQ2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJlYWQ0YjQxNWU2YjM2ZTJhODY4YjRlNjA2NDJhZWJhZjMzZTY3MTE2ODY2NWRlYzg2MTUxOGQ5ZjMyOWM3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODRjMzhhNzQ0NTk5YTkzNGIyYzhiODM3MDJjZDUzNjRiMjE2OWUzNGZlNTI3MGVlZmZkNDMzNzdkYjMwYTEzNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5b130946fa149eb908246cf9ad45011",
+      "statement": "The installer strips // line comments via regex before JSON.parse and rewrites config files wholesale with two-space JSON.stringify rather than splicing text.",
+      "evidence": [
+        {
+          "resource": "repo://install.mjs#L30-L48",
+          "version": "repo-lines-v1:sha256:c26bba948a1370dba99f4dc05a04b80ad69bcb34d12fb64f7d511ff58ce64085:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4M2VlZTU5OTEzZWNjNDlmZDNmZjRmMTQxODRhOGQ1MjNiYjM5ZWM1M2FjOTAyYmI2YzYyNGMxYThiNzlkMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZWNhMTk3ZGQ1ZTRmYzMyYjI2MTc2MjQ0N2I0OWEzOTFhZWViOTVjNWUxZWE5ZTEwOTYyYTI4NWMyNDliZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4YWRhMDFkYWZlY2I2NTQ1ZGU4OWRkODE0ZTdjZTBlYTM3NDkxMzczMDJjMzY5OGIzYmY5OWIyMTJiNjA2MzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_55d563f1df6e4fc1851acf579aafff83",
+      "statement": "opencode caches installed plugins under ~/.cache/opencode/packages/<name>@<range>/ and keeps loading the cached copy, so global npm updates never reach the TUI plugin until the cache directory is removed and opencode is restarted.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L39-L45",
+          "version": "repo-lines-v1:sha256:ccc530a2f9c0c50d84be2917ab602b4a6f7be29e6b84487dd50a22b8162da2c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwYWM1YjQyNzRjM2RhZWE4YTEwYWViNDlkNjhmZTBjOTc2NGM1ZGYxOTE1NjU3NzYyNGE1MDAyZGI0YTE2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYxYTRmOWZhNDlmNjg4MGIxZDIxNTQ5NWU1ODU3MTU4NGU2MWQ2N2YxNzEyOTJkMzZjZDUzNjYyOWZkMzAxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzODhmYzQxNDllYTIxZDk2MmVjZjc2YWU1MTUwYTdlMTZiMDFjNjExMTc5YThkNzMwMjY0NzEwMWM4ZDEzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIxYmM1YmM0YTIzN2Y1NzhlNmFmNGE0MTVkMDY0N2Y5OTEwYjAzYjM2NGUxZTI3YzFmMWRiYWE3NDNkMDNiYSJ9"
+        },
+        {
+          "resource": "repo://README.md#L47-L56",
+          "version": "repo-lines-v1:sha256:fa900f6ce0369b0890929f783ebb93972753024cb4db245a7899b92ed9032468:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNTM1MzgwYjBiNjk4NWE4NjQwYmY3MWQ0ZTk0NTAyMWEwZWMyOGRjMWQ1NTg3Y2ZmMTljOTg3MGU0NGEwYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MDkxOGFjNjQzMDcwNDAzMDA0MzI3OGFiYjE2NzAwMWM2ODM0M2ZjNWEzYWRmN2Y4MmI2MTY5NTI5Yjg0YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiZDQ2MzI0NGU1MjJlMTIxZjQ1ZTBlMTM0YjZkNzhmMjc0YzNhNjAwNWRhMWUxNTU5OTI2MzA3NTVkMDdhODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f6320a5f99443f6bb8fabd31c91f9dd",
+      "statement": "Repository rules mandate a semver version bump with every code change, regeneration of src/_version.ts only via npm run version (never hand-edited), and same-commit delivery of package.json, src/_version.ts, and the code change.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L7-L37",
+          "version": "repo-lines-v1:sha256:1b3eb05567241496fea781b87d9fa5c5f0555b99b00deb3b30c9636f0c45ad07:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhOGJiMDI5NDYzODM0NzY1OGEyNGI0YmQ5ZGFjMjRmMzI2NDBhZTU0ODNiODkzMDcxZTVmNmQyYjBkMmIyZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzMDBkYzNlY2JlMmU0OTAyOTVkNDQ2NjlmNGMxYjg5YjBiNTQwOWM4NDc2YzNmNGI1OWYwN2QwZTA2Y2ZhMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYjI3YjEwOTY4ZGU2MGQzN2M3ZWFjN2VhMzZmMWZjOWIxOWUwOTViMWJlNTRlYjBmNDc3YmMxNzFkMmFhOTEifQ"
+        },
+        {
+          "resource": "repo://package.json#L31-L31",
+          "version": "repo-lines-v1:sha256:2634aa59465d6c0f41572f32d5313be1ce414211a4e705cb4fc7c7f5878da572:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYzNGFhNTk0NjVkNmMwZjQxNTcyZjMyZDUzMTNiZTFjZTQxNDIxMWE0ZTcwNWNiNGZjN2M3ZjU4NzhkYTU3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYzNGFhNTk0NjVkNmMwZjQxNTcyZjMyZDUzMTNiZTFjZTQxNDIxMWE0ZTcwNWNiNGZjN2M3ZjU4NzhkYTU3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE4YzYxMjA2NDFiMGMyMzdhZjdmMWY5NjFiYzA0OGZmODZiZDM2NDY0ZmM4MTJiZjYyNjQ5OTllMDRkMmM5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY1ZTI4ZThkYmQ2ZDlhMGE2Mjc3Y2M3YTBhYmE3ZDdmNGJlYzdmNTFjNDJkMzViZTYzMjU1NWI3YmQ1ODAxYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2511020ffaf140d3861d5a97705618aa",
+      "statement": "The TUI module imports PLUGIN_VERSION from the generated src/_version.ts, so each bundle carries the version constant at runtime.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L11-L11",
+          "version": "repo-lines-v1:sha256:9cd40f29fa7a2aa170f062388b2b8cd519cc320c10c1f714db2906c952b5d252:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNkNDBmMjlmYTdhMmFhMTcwZjA2MjM4OGIyYjhjZDUxOWNjMzIwYzEwYzFmNzE0ZGIyOTA2Yzk1MmI1ZDI1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNkNDBmMjlmYTdhMmFhMTcwZjA2MjM4OGIyYjhjZDUxOWNjMzIwYzEwYzFmNzE0ZGIyOTA2Yzk1MmI1ZDI1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDc3YzU3YWMzNGRkZWI0NmNiYjAwYzc0MGNiMDRjY2ZmNDA5MGYyODVlNzMzNTI0ZDY1NGY4OGI4OTBiZDQ3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGVjZWIzN2JiZDYxNjE1YjM2YzA0ZjUxZGQwMWUzNzk2NzE4MTc4MDQzYmY4MTg3OTg4YWI4YzllOTZhYTMxNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bcb76213c0c4d689257c4fcc2487377",
+      "statement": "The mandatory pre-commit verification gate is npm run typecheck (tsc --noEmit) followed by npm run build; both steps are required because tsc proves types while esbuild proves the Solid JSX pipeline still bundles.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L39-L45",
+          "version": "repo-lines-v1:sha256:ccc530a2f9c0c50d84be2917ab602b4a6f7be29e6b84487dd50a22b8162da2c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwYWM1YjQyNzRjM2RhZWE4YTEwYWViNDlkNjhmZTBjOTc2NGM1ZGYxOTE1NjU3NzYyNGE1MDAyZGI0YTE2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYxYTRmOWZhNDlmNjg4MGIxZDIxNTQ5NWU1ODU3MTU4NGU2MWQ2N2YxNzEyOTJkMzZjZDUzNjYyOWZkMzAxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzODhmYzQxNDllYTIxZDk2MmVjZjc2YWU1MTUwYTdlMTZiMDFjNjExMTc5YThkNzMwMjY0NzEwMWM4ZDEzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIxYmM1YmM0YTIzN2Y1NzhlNmFmNGE0MTVkMDY0N2Y5OTEwYjAzYjM2NGUxZTI3YzFmMWRiYWE3NDNkMDNiYSJ9"
+        },
+        {
+          "resource": "repo://package.json#L27-L33",
+          "version": "repo-lines-v1:sha256:530cf1f7400b8d6ff3594df0de93ce7d41b730e87cf233037a97222a261bdae6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjE0NjI3YzYyMTE0YjJmMzc1NGE4Njk4MzRlNGE5ZmYwNDMxMDcwYTczZTVjZjA3YTNkYjc4NWUzZTgzMGUxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBmMGViNTVhMTVlZGY3YzQ4ZGUzMTc0OTQzNTRkODMwMTRkMDcyYjk2MjE0NDQwYWI1ZDZiMjA5OWVkODg0YSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.6.0",
+    "at": "2026-09-28T11:14:57.805Z"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a008ca96761014aaed52faee54d4aea5dc3bf2480763003f64db7681e013c879",
+  "claims": [
+    {
+      "id": "claim_186b75c6dfe84bc6a99dbaca79df608d",
+      "statement": "The repository has no automated test suite; verification is a mandatory compile gate (npm run typecheck then npm run build) plus the debug log and manual TUI inspection after restart.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L39-L45",
+          "version": "repo-lines-v1:sha256:ccc530a2f9c0c50d84be2917ab602b4a6f7be29e6b84487dd50a22b8162da2c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwYWM1YjQyNzRjM2RhZWE4YTEwYWViNDlkNjhmZTBjOTc2NGM1ZGYxOTE1NjU3NzYyNGE1MDAyZGI0YTE2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYxYTRmOWZhNDlmNjg4MGIxZDIxNTQ5NWU1ODU3MTU4NGU2MWQ2N2YxNzEyOTJkMzZjZDUzNjYyOWZkMzAxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzODhmYzQxNDllYTIxZDk2MmVjZjc2YWU1MTUwYTdlMTZiMDFjNjExMTc5YThkNzMwMjY0NzEwMWM4ZDEzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIxYmM1YmM0YTIzN2Y1NzhlNmFmNGE0MTVkMDY0N2Y5OTEwYjAzYjM2NGUxZTI3YzFmMWRiYWE3NDNkMDNiYSJ9"
+        },
+        {
+          "resource": "repo://package.json#L27-L33",
+          "version": "repo-lines-v1:sha256:530cf1f7400b8d6ff3594df0de93ce7d41b730e87cf233037a97222a261bdae6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjE0NjI3YzYyMTE0YjJmMzc1NGE4Njk4MzRlNGE5ZmYwNDMxMDcwYTczZTVjZjA3YTNkYjc4NWUzZTgzMGUxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBmMGViNTVhMTVlZGY3YzQ4ZGUzMTc0OTQzNTRkODMwMTRkMDcyYjk2MjE0NDQwYWI1ZDZiMjA5OWVkODg0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7286c46b35534ce0a21523cc8b5425ba",
+      "statement": "tsc --noEmit and the esbuild bundle prove different things — tsc validates types but not the Solid universal JSX compilation — so both steps of the gate are required.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L39-L45",
+          "version": "repo-lines-v1:sha256:ccc530a2f9c0c50d84be2917ab602b4a6f7be29e6b84487dd50a22b8162da2c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwYWM1YjQyNzRjM2RhZWE4YTEwYWViNDlkNjhmZTBjOTc2NGM1ZGYxOTE1NjU3NzYyNGE1MDAyZGI0YTE2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYxYTRmOWZhNDlmNjg4MGIxZDIxNTQ5NWU1ODU3MTU4NGU2MWQ2N2YxNzEyOTJkMzZjZDUzNjYyOWZkMzAxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzODhmYzQxNDllYTIxZDk2MmVjZjc2YWU1MTUwYTdlMTZiMDFjNjExMTc5YThkNzMwMjY0NzEwMWM4ZDEzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIxYmM1YmM0YTIzN2Y1NzhlNmFmNGE0MTVkMDY0N2Y5OTEwYjAzYjM2NGUxZTI3YzFmMWRiYWE3NDNkMDNiYSJ9"
+        },
+        {
+          "resource": "repo://package.json#L27-L33",
+          "version": "repo-lines-v1:sha256:530cf1f7400b8d6ff3594df0de93ce7d41b730e87cf233037a97222a261bdae6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjE0NjI3YzYyMTE0YjJmMzc1NGE4Njk4MzRlNGE5ZmYwNDMxMDcwYTczZTVjZjA3YTNkYjc4NWUzZTgzMGUxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBmMGViNTVhMTVlZGY3YzQ4ZGUzMTc0OTQzNTRkODMwMTRkMDcyYjk2MjE0NDQwYWI1ZDZiMjA5OWVkODg0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3acad9cb26a4fab9064b7ed8180acde",
+      "statement": "/tmp/opencode-status-bar-debug.log is the primary runtime observability surface, receiving plugin-load confirmation, balance config parse errors, per-provider balance query errors, and [subagent]-prefixed tracker lifecycle tracing.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L364-L372",
+          "version": "repo-lines-v1:sha256:2cc778cf70c36355fb6ffc77e42982637fc1a78300203766e8f43574f26e3120:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM4MTIxMmY2Y2ZiNGI1YTViYzM3NzAwNjAyZjc1MTU2YWY1YTY5MWYzNmFjNGI2ZWYzNjRhNzNhOTUzZDQ0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWMxYmU0OWQwOTYxMDQ1Y2Y0ZDJhMzM2OTY1OTk4MDhkNjU3OTY5YWUzYzIxMTNhYTk4ZjM5Y2UxNTMxMGI4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVkODFmOTM0NTkyNGExOTBmYWI2ZmI4MDE2MTliMDU1NDU1ZDMwOTA3YmIyZTQwMmZhNWIzNDNhODE2NzVkZiJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L526-L528",
+          "version": "repo-lines-v1:sha256:12a279b313438df7d04c253f53cb0837a5f42bedbc7677f9aa1513a89da4c326:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFhOWI1NmM2YzgyNjZhYTE0NTM2YjIyN2ZmZGRhNDk3YzMwNTg0N2UxZTRkZDE0YzFiMTBkNDEwMzBkNTQ0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY5ZDczODYwYjgwYjQ2ODI5NDRmMDA4ZTA4ZWRkNzE1ZTdmMmY1YjM3ZDMxM2E4ZmVhYzdmMDk5N2Y4OTczZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ2OWY0MGQzZTgzNjVlYjEzNDI2NmI0MDhlZmNkMmZjNTU0NDhhMjBhZTg0OGQ3YTE3YTU2Yjk0NGRhNDQ4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzc3YTg5ZTU1MmVlYTc1YTZkODQ4OGRlYjcyOTU5NGQyMDM3NTE3NmU4OGFkZWIxMTRhN2I1OTBkOTJlOTE0NyJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L919-L920",
+          "version": "repo-lines-v1:sha256:96c34b62d6c9a4843dcbe2c4407701651c486991aa7ecb1a0e0aa0d99a1ad6c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U4ODgxNTNlNGY0ZjQzZGMyZjA5OGViNDQ5Njg5ZjkyMjFiYjBlZDhjODM1OGRkMmNkNWQ1ZDliNDQ1YzRiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTczZjYxOTI1ZjRmMzdlZjAxODc4OGQ2ODk0ZmVkM2E5M2Y3NDRjNTQzYjVkMDgxYWU1ZTA2YmQzYzE4ZjMwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRkMDJhMzZkMGVjYjMzNTE1YmI1ZTA1MDQ2OWE0MGRjOGE0OTE4YTQxNjM3OGQ4NzQxZmUzODQyNzMwNDM5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2YzYmRkOGY0YTkzZWJiZmUzYzA1NjQ5Mjc5ZDVhNjk1N2UxNTgyYmFlMTg3YjUyNGNhMjQ0MGE1ZTRhNWQ2ZCJ9"
+        },
+        {
+          "resource": "repo://src/subagent.ts#L62-L68",
+          "version": "repo-lines-v1:sha256:3ec64d9a0c1326828e40a523715de3b28de87e59ca6828889c4295049895f894:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVkNGM0MzdmMjE4YTY0MWUyNzRhZTM5NWZkZmQ0NGRhNTk5ODU4MDU0YjYzOGI4OTkzYTY5ZmVhOTI0MjBmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTVlN2IxMWI0MWM4ZTRmYzVjMDY4NzNiODRkNjBjNTU5NGRiYjIwMDg1NTA2ZWNjNzg2NmY3MzA5MWNmMjVhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTkyOGE2ZTI5ZDRkYTQxNWYyY2U5MTUzNDUxOGZmNDljMWUwNjllMmFjMmYzMzU0OGQ2NTZlZmMyMDE2MjY5ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ab7089394074716ad96d1808a24ad80",
+      "statement": "The subagent tracer excludes poll-source parsing lines from the debug log because the 500ms poll would otherwise flood it.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L331-L355",
+          "version": "repo-lines-v1:sha256:4f27293e6c179c44a5ca5a7924ec790ed132b29c4fc67b62de86c4fe692e342d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhYmMxOGFhM2Y2YWIzZGQ1YWJlYWQ3NjE0NjNlYmM1ZWQxMmFiYzM1MmMzMDEyYjVhZGM4ZTFhNzBjNGFlYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NDE2OTIxNjNhMWE4ODBlODZlOTIxZDFiMjdjNzYzZjhhNjc0M2EyNjU0OTg3ODhiMmQzNWUwMTkzZWNhNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYWExZWIzN2E1MDhkNzMzYmRiM2UzNWUwZmIyZWU3NGFmYjZjYmJkZjQwMWViMWU3MGUzZWNkMWJkMjI1YTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1YmEzOTgxY2RlNDlhMTI3YTg4MzkzYTJjMDdhN2ZlNTRmYzA4NTg2OGVlZWUzMzczYmE1Y2UzMDhiNDc1MjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f795e8915d184753bc2eae97d7baeeb0",
+      "statement": "The STATUS_BAR_LANG environment variable (zh or en) overrides locale-based language detection, enabling deterministic testing of language-dependent rendering on any machine.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L140-L152",
+          "version": "repo-lines-v1:sha256:180af392e3b9ef91a5fe1e59cef64a3d3fe1e0df25f76975e75ea7cf9f5fe96e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZDViMzc2YjRjYzQwNDNiMDllNmFmMjkzMzBkNmNjZDMyZmNmNDVhZDNkZGZkOGU3NjVkYzg2Mjg5NmZkOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MDRlMDg5NGFjNTQxM2JiZDUzMmIxZjY5ZGJlYjM1YzY0ZGY1MmRiOGM1NWUzOGI0NWU5ZTlhYjVmYTY3NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1OWFlYmYyMGUwZTE3YjkyOGJhMjM1M2Q2YjZjYWZiOWNkMzE5NmY0YjNiMzE0NjY3MmIzYjhhZjE5YzRkZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_705962915f354639bc5223c94b7f62ef",
+      "statement": "Observing a TUI change requires build, removing the cached plugin directory (~/.cache/opencode/packages/opencode-status-bar@latest), and restarting opencode; skipping the cache removal is the classic failure mode where the build succeeds but the TUI keeps the old bundle.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L39-L45",
+          "version": "repo-lines-v1:sha256:ccc530a2f9c0c50d84be2917ab602b4a6f7be29e6b84487dd50a22b8162da2c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwYWM1YjQyNzRjM2RhZWE4YTEwYWViNDlkNjhmZTBjOTc2NGM1ZGYxOTE1NjU3NzYyNGE1MDAyZGI0YTE2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYxYTRmOWZhNDlmNjg4MGIxZDIxNTQ5NWU1ODU3MTU4NGU2MWQ2N2YxNzEyOTJkMzZjZDUzNjYyOWZkMzAxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzODhmYzQxNDllYTIxZDk2MmVjZjc2YWU1MTUwYTdlMTZiMDFjNjExMTc5YThkNzMwMjY0NzEwMWM4ZDEzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIxYmM1YmM0YTIzN2Y1NzhlNmFmNGE0MTVkMDY0N2Y5OTEwYjAzYjM2NGUxZTI3YzFmMWRiYWE3NDNkMDNiYSJ9"
+        },
+        {
+          "resource": "repo://README.md#L47-L56",
+          "version": "repo-lines-v1:sha256:fa900f6ce0369b0890929f783ebb93972753024cb4db245a7899b92ed9032468:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNTM1MzgwYjBiNjk4NWE4NjQwYmY3MWQ0ZTk0NTAyMWEwZWMyOGRjMWQ1NTg3Y2ZmMTljOTg3MGU0NGEwYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MDkxOGFjNjQzMDcwNDAzMDA0MzI3OGFiYjE2NzAwMWM2ODM0M2ZjNWEzYWRmN2Y4MmI2MTY5NTI5Yjg0YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiZDQ2MzI0NGU1MjJlMTIxZjQ1ZTBlMTM0YjZkNzhmMjc0YzNhNjAwNWRhMWUxNTU5OTI2MzA3NTVkMDdhODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ed7a0b1c4664422aeb46ee3aa777355",
+      "statement": "The usage data layer is importable and testable without the TUI (collectUsageStats / readStatusBarConfig are pure modules), and its recorded performance budget — ~91ms for an uncached aggregation over 30k messages — makes a dramatically slower real-world query a signal that the mtime cache is being defeated.",
+      "evidence": [
+        {
+          "resource": "repo://src/usage.ts#L287-L290",
+          "version": "repo-lines-v1:sha256:207ed9c54dcb3b1fd0b7c1fe7910bbc381a2a2bce76bc661f46d953516b6d5d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdiMDM1M2IyMTg1ZjdkMTJiMzI5OWU1MTM1YmEyZGQwY2NkMjg3M2FjNGZmMmE5MjdhZjZmNTJjNDA2NTIzMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ea9ca13ef504145935b86c7f6afe6b9",
+      "statement": "Rendering, battery readers, and dialog interactions have no automated coverage and are validated via the debug log plus manual inspection, which is why repository rules insist on the restart before declaring a TUI change done.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L39-L45",
+          "version": "repo-lines-v1:sha256:ccc530a2f9c0c50d84be2917ab602b4a6f7be29e6b84487dd50a22b8162da2c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwYWM1YjQyNzRjM2RhZWE4YTEwYWViNDlkNjhmZTBjOTc2NGM1ZGYxOTE1NjU3NzYyNGE1MDAyZGI0YTE2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYxYTRmOWZhNDlmNjg4MGIxZDIxNTQ5NWU1ODU3MTU4NGU2MWQ2N2YxNzEyOTJkMzZjZDUzNjYyOWZkMzAxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzODhmYzQxNDllYTIxZDk2MmVjZjc2YWU1MTUwYTdlMTZiMDFjNjExMTc5YThkNzMwMjY0NzEwMWM4ZDEzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIxYmM1YmM0YTIzN2Y1NzhlNmFmNGE0MTVkMDY0N2Y5OTEwYjAzYjM2NGUxZTI3YzFmMWRiYWE3NDNkMDNiYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.6.0",
+    "at": "2026-09-28T11:14:57.805Z"
+  }
+}

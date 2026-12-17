@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ee7b87e259770e6ad74bb3498dc3beb7c8096606c95b582dc01930c319dabd6d",
+  "claims": [
+    {
+      "id": "claim_709cfe2812b7462da9ec591497f31517",
+      "statement": "Subagent spawns are detected by parsing assistant-message content for tool entries named task, subagent, delegate, or call_omo_agent; the child session id is read from ToolContent state metadata (session_id/sessionId) and is available as early as the running state; entry ids are tool:<contentId>.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L345-L394",
+          "version": "repo-lines-v1:sha256:f1c7986594ac3d536efbde5b18748cbb81032409a3554a372e9e639ffbf0e28e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMDJlNTk2MTBlOGM3ZjhjMTQ1NTM1Yjg2ZWMxMTU5Yjk2YmZiMGQxMDExN2NiNjcwYjJiNzBiOTQ5OGQwMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZjNiODU5MTRiMjZhZjlhNDg2ZjIxOWY4MmM0Y2U5MjZjMzY1NGVmMTU0NDY3ZmQzY2NlMGUxYTBjODExY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMzVmZDJkY2IxMzU1YmMxOGY5OGI1ODUzOWZiYjZiNzUwOWY4OTMxODA3MGRlM2Q0NmVlMDY4YmViNjFmODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMzgwZDY2ZTBmZWY5Y2NmYWIyYzI5ZjRmYWI4ZDA0MTRmMDU1NjY2NWQyOWQ5NWRjYjk5MDhlZmJjMmIzMjEifQ"
+        },
+        {
+          "resource": "repo://src/subagent.ts#L41-L41",
+          "version": "repo-lines-v1:sha256:53914a38d7e7005f80dc9e3e63222d5976d25d37eeca4078521ac6313ef417b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM5MTRhMzhkN2U3MDA1ZjgwZGM5ZTNlNjMyMjJkNTk3NmQyNWQzN2VlY2E0MDc4NTIxYWM2MzEzZWY0MTdiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM5MTRhMzhkN2U3MDA1ZjgwZGM5ZTNlNjMyMjJkNTk3NmQyNWQzN2VlY2E0MDc4NTIxYWM2MzEzZWY0MTdiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQ4OWVkZGQyMTU4YjliNjk3MzU2Njc0ZjA1ZDlkNTI5MGU2MTM2NGY0MTQ4YmI5NTlhNmFmNWUyMTBjMzM3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI1MjJhZGE4ODg4NTMyZTI4NTJkNTdiMTUwZjE4N2Y1ZmY3ZWIxMTFiNzMyNmQ4NDM2NGFiZWY3N2ViMjI0MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_004a0429144240ed8844975772dfd4ff",
+      "statement": "streaming/empty tool status means state unknown — event sources wait for the next update, while scan heuristically converges running entries stale over 30 minutes to done; error status only updates existing entries and never creates one; a completed background task with confirmed child session stays running until the child settles.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L357-L394",
+          "version": "repo-lines-v1:sha256:0bfd8468a8d4318b6413260f657d738b14c7c726e74f3df9a6b9970899dcab78:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkN2ViYTY0YTFmOGRlNzJkYjEyNTRlZTk2OWRhOGUxYmJkZjc1MTYwNDIwNTBmMGYxZGY1ZGJlMDI5MjUzNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZjNiODU5MTRiMjZhZjlhNDg2ZjIxOWY4MmM0Y2U5MjZjMzY1NGVmMTU0NDY3ZmQzY2NlMGUxYTBjODExY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzNGU5YzdiZGNlYmZhNjRhNjQ5OTM1NzZhNjVjNDIyNTU4OWMzY2ZmMDI0NWViMmQ2MTU2MmY2MDJjZGU4NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMzgwZDY2ZTBmZWY5Y2NmYWIyYzI5ZjRmYWI4ZDA0MTRmMDU1NjY2NWQyOWQ5NWRjYjk5MDhlZmJjMmIzMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25fe72ec3f9b41518081587d594afdd0",
+      "statement": "Entries are bucketed per owning session; events route by data.sessionID so background tasks update their owning session's bucket (module-level cache, KV fallback) without polluting the visible view.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L317-L327",
+          "version": "repo-lines-v1:sha256:29dd14c3c6d71154214d26c84f4402c4410a8e607fd692cf4edbf9d8bd1b2b5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYjcyNzRhNzczNmIxYzhlNTVkOGViOTdhMzdhYzZlOWMxZWExZDhkZjNiZDE1NDZiYmVmNmRkMTA3MjBjY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0M2U5MWY3MjI5ZjJiYjk5Y2E3ZDc1YjY4YjlkMGNjOGU4ZGFjOGQzZDEwMTc3NzY3ZTUzZWJiNTVkMzliNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhYWExZWIzN2E1MDhkNzMzYmRiM2UzNWUwZmIyZWU3NGFmYjZjYmJkZjQwMWViMWU3MGUzZWNkMWJkMjI1YTEifQ"
+        },
+        {
+          "resource": "repo://src/subagent.ts#L575-L588",
+          "version": "repo-lines-v1:sha256:f2b7ad89eedc4a45eb278cdbe5ae92c4174157e5a73d2fbda9618a6d01b613c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNGU0MjYyYzhhMmI4MDJhOGJiOGJiNjQzNjg5Mjk1MWI3NGIwNDU2ZDgxZjQzNjVlYzFkOWFiYzk2YzVhYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzUyNTg5YzM0ZDNjNjA2ODU5MzFiNmVjYzRkNTA5OTFhN2M1NmM4ZmJhMjg5NDExNDY1NzY5MDI3MmNhYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMDA4NmI5ZWNlYzE1NTEyZDJjODYzNGM1NjVkM2U1ZDRiYTQ5Y2QwN2NjYjdkMjdlZGI5N2M2YzYwOWFjOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwZGU4OTJhZGRkYzdjZTRiOTRjOWQ5NGJiMjVjZTJkZjAzZmNiYzExM2ZlZGU3MTE2M2I0YTBiZTZiZTIyOGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_967c5d9e362c41a787f4a2c13035de5c",
+      "statement": "Because the V2 real-time event stream has no part-level push (session.message.content.updated exists only on the persistence bus), new-entry discovery and running-data refresh are driven by a single 500ms polling interval.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L511-L515",
+          "version": "repo-lines-v1:sha256:a13266a4b9c8dd2060ddb205c121bd3ce1afbebd98927078432ddd24e72fba4b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlNzA5YzU2MzlhODZlNjEzMDkxZDE5ZTYzMGFkZDNmMTQ5MjQ0MDFlNGViZDIzMTM2MWJmNzZlMmFjZjVjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE1MjExMGVlNDIwMDA1MWIxMGQ0NjEwMTJjNWEwMDU1NDdiMTM2YjUyMjVmMjQ4NDkwMDAzNDFlZjI4OGZkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRiNGUxMGJiYmJmNjU4YjNiNzI1NWU0ZWUwMWI0ZjZkZWM3YjRiNmE5MjU5NGU0NTAyNTIxMzUwNDFlYTA2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjBiM2U4ZDM3YTdkNjYyNTc4NDUwMDA0MDE3YTFkYmY3MTdiYTc5MjJmZWM5MGFjZjhhZDJhOGIwNTNlZjcyNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_331f2999d7b94349b185603d40f75833",
+      "statement": "Scan rebuild on plugin load and session switch walks message history to recover entries missed by events; scan results are never persisted because they are heuristic, and bucket switches preload persisted entries so startedAt ordering stays faithful.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L294-L294",
+          "version": "repo-lines-v1:sha256:cf119d38a1328a71efe08979c2b30006cd79c35a5532ca3ab9f85bfb203e76d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YxMTlkMzhhMTMyOGE3MWVmZTA4OTc5YzJiMzAwMDZjZDc5YzM1YTU1MzJjYTNhYjlmODViZmIyMDNlNzZkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YxMTlkMzhhMTMyOGE3MWVmZTA4OTc5YzJiMzAwMDZjZDc5YzM1YTU1MzJjYTNhYjlmODViZmIyMDNlNzZkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQyNjEzYzE5OGRkN2FhOTlkZDA5Mzc1NzEzNGE3OTc1NDNkNmZkYTg2ZDI1NTA3MThlYzQxOTkxNGJkYmRjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWEyY2I2ZmNhNDEyYmE1ZWFmMDM2MjY1MjYwOGVhYjE4YWZiNmQzNTI4MDNhOGNkODVhY2FmZDIyNTgwYmQ4ZSJ9"
+        },
+        {
+          "resource": "repo://src/subagent.ts#L397-L412",
+          "version": "repo-lines-v1:sha256:92e29846fb0a4c34f1fc944a6aff77f373c242bc4d3aa748d964e579c413cb23:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOGJkMTZiMGU2OTUyYzhkYzZlNjRkNDQyN2RkOTJmODY3MDg1MDJlNWYyNzM4ZTk2OGRkZDNlZjhhMzQ5ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNWZlZTk1M2YzN2ZmM2M1NTkwNGQ0ZThmMmRhYWMyMjJkMDZkZDE3NjlmZTZiZTU0OWRlOGQxNGY0MTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhMjQxOGY4MmU1MjA5YmI2MmE0NzNiZWE5OGNiNWQ2YzYzMmFlYzA0OGYwZTg3Njk2NGQ0MWQwYzQ1ZGRhNjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f50b34672ec4a80bab9b33ba2484386",
+      "statement": "Zombie recycle force-closes running entries as done after 30 minutes when they have no sessionId or their child session no longer exists (the KV-restored-after-restart case).",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L533-L541",
+          "version": "repo-lines-v1:sha256:f65bf2f223134f1d50389840f8de078bc2e58ba4e188967d15044128048f86b5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M1MTg0ZDQwYmMzODlhNWI2Y2IzMzM0OTYyOTgwYWQzNzRmODZlNWNlZWNlNzkwOGViMzQyNmRmNmFkM2IzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ0MTU0NzIxNzhjMDVlNzk0OWIzMzFhYmY4YzdjZDQxMTZlNWI4NDJmOWIzODkxZTI5NjdiMzRkNDA4YmU0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM5Y2Q2NjVhYTBhMzJmMGQzZTQxZWIxZGY1YzlhMWMyNTU2ZTIzMzAzZGNhMGVhZWUwMmE0NzIxMjAwNmYzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQ5NmI4YzEzYzMzZjU5NmVmYTkxYzg0ZjdhM2MxYTA1NWU2MDljNzZkNTFlYjgzNTFlYWJiNWI4MTg1YmNlZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3cb9028ddfd4a8487a0a17fe56b3185",
+      "statement": "Startup self-heal runs for the first 30 seconds at 2s granularity: with no current session it bootstrap-preloads the most recently active bucket from KV, and if a scanned session shows an empty in-memory view while KV holds data it forces a re-preload.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L516-L530",
+          "version": "repo-lines-v1:sha256:53e7c578119ec3c5ebf6f2920e1b54f54302922f677247401025b93b3ec453de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZDhkMzE1OGQ3NDA2YWRjMTRmZGFlYTI4ZGRhOWEwODM2OWZmYmU3YTI5NmZkZjI5ZTA5N2NiNTMxOGRhOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlMzk0M2U5YzhiNTg0MzNjZTVmNWRmY2RjZWQ2NzhlZjBjZDQyMzdmY2JjMTMzMzUzYTdjY2YzYjI3Y2VjZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYjg2MDIzOGJhYzFjZjdlNzA4OTM1NjFlZTM4Y2RjZjRlNjlhYTU3MGZkOTg5NTkxMmMxMzU4MDNkMjI2ZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5329a9b26dc437a850d7cfa094aa04d",
+      "statement": "Settlement on child session end waits 150ms for state sync, then matches entries by exact sessionId, then normalized agent-name mutual containment, then the oldest sessionId-less running entry; the same settlement runs cross-bucket via the child's parentID for background tasks.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L445-L509",
+          "version": "repo-lines-v1:sha256:fb11d6be3320b5e662260e61668a1689002536040a2740de779cb4c991c5838f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZTc4NmYyODA1N2E1ZTIwY2VmM2I0MWNiYmE0MzU5NjZkMDM1Y2UyNWJkNGZiOWJlOTNiMzAxMWMxMTUxYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwOGQzNDI2MjZmOTgyOGZmNzhiZDUxZWM5ODFiYjVhZWIxMDE3MGUxNDI2NmU3ZTk0NjlhZGYzYmIwMWY0OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NTdiYTg3NTEzNmJjODE4NGYyYmE0NDczOTU3ODM0NzhjYTJkYzYwYjNlMjEwZDdkZDg3ZWJiYWI3ZTU1MWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4778b05428a547fd99965902cc84be19",
+      "statement": "mergeEntry stamps startedAt once at first creation and never overwrites it, stamps endedAt only on first transition to a terminal status, and a sameEntry shallow comparison short-circuits no-op upserts to avoid useless re-renders and disk writes.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L263-L292",
+          "version": "repo-lines-v1:sha256:e0dedca627fa718cf42b24803ebac1b565f0ab7be468ec7a9d5c900df456b3d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMDgyMDMyNzY2ODhlZTg4YTk4MTg1ZmViMDYwODY1M2NiNzQzY2IwZjRkMDg0N2QyNTI0YmIxZjg0OGQ3YzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhZTM4MTFiZmRlMTkzY2VmZmY5YzZhYjc2M2RhODAwYzJmNTU5MzZlMTVkN2Q4MDJmZWY3NDQ3OGZkZDYzMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1NTljZTRkMTU1NTc0ZGE0OTYzZmYyNTU2NjVmZWRlZjQyMWUyNjIxYTdkOTI4OGY3NmM1YTFlM2QwMjY3OTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d83350f5b6e4d4db79619ce2497d9e6",
+      "statement": "Persistence is two-layered: a module-level globalEntryCache that outlives tracker instances and is deliberately not cleared on dispose, plus the host storage store holding Record<sessionId, { ts, entries }> with running-to-terminal transitions flushed immediately and ordinary changes debounced 200ms.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L246-L260",
+          "version": "repo-lines-v1:sha256:1c7d403c381c6266c62a5033ae8144da550080b5c85a6488c964533722d060eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZTAwNDRjMWI5N2I2MDVhOWY3ODg4Y2U5NTgwNTQ5NjgxYjY3M2NlOTRkMjBiYWIxNDZiMWJhNTlmZGFhNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyNDdhMjBiN2UxMmYwMGRkY2Q0YjUyNmMzZTZhMzcyNWRlMjdkMmYwZDUyMzIzNjhlMjg2MDViMTlmYjYxMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NmJhM2VlZjM0ODY1MDYyMjc4ZjE3ZmE4YzM3ODI4MzE1OTFlYjE0NGYyMGMzN2ZjNzQ4YjAzNzcxNDk4ZjQifQ"
+        },
+        {
+          "resource": "repo://src/subagent.ts#L303-L315",
+          "version": "repo-lines-v1:sha256:73489d952909359498d22e4260cd5ba08653609adceccf320dd0f3d32d038972:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5YjAyYmY0ZTk2YjcxNDhjMWY0YzA0NmQzZTVjYjFjZDc1ZmVkMWFkNjM0YjJlMjFkYzMzYzkyYTcxZjdjNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2YjZlNTFlN2YxMDFhZmJjOTQyOTUzYTAxNjI1NmE0NGZhYTk3NTY2ODdjZTEyN2UxM2Y2MzA4MDE4NWU5MjcifQ"
+        },
+        {
+          "resource": "repo://src/subagent.ts#L43-L45",
+          "version": "repo-lines-v1:sha256:14b892141b659ce0d6f6fbeceaafac498ef0fad6caaa38b11a63d64c60d51fa3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU1ZDQ0NzVkNmQxZGJmMTBkNjM4NTAwMDUyZDdmODFhMjMxNjFhMmZkNGI2ODVlMWFhMzFhNDRhOTFlY2FmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDgzMTQ3MjQwMGE4NmM3ZDk4ZDhiNmYyZTZmZjMyMDhjOWE4NWQ0YWNmN2UyMTM5Y2UwOGVlZmU3ZTc4YzJkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVjNzkzNGExMGMyNzUxYzJkYTQwMzZhMzVhYjRlMmJlODAwMmFkMTliNDhmNDQyYjdmODhjM2UyZDU4MDYwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWYxYzU3OWFlYTBlYWFmZWQ3NDFmOWVjZTczZDVlNmYyZTAwOTE3ODQ2ODJiZDJjNGJiZmYyNzMzMGM5NmRjZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_174c0015fe4f415a9fceffb52d410475",
+      "statement": "Session records carry a ts refreshed on each access implementing TTL renewal; a cleanup at tracker creation deletes sessions untouched for subagent.ttlDays (default 3 days, 0 = forever).",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L229-L243",
+          "version": "repo-lines-v1:sha256:4dbf1363a8b7154f86b834720e1276b9c61ae0f82a267f79a8a371a309d75651:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZDIwMGQ5OGRlYTIyZjBhNmNiYzU1NWYyMzI5MmM3MzA4ZmY5ODI1ZWUzMmIzMDAzZjA0N2JkZTkzMTA2YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYWFhYWY3MTJkZTJmNjYwNGU4MDBjNzQ0YThiZDBjMzA1YzE0OWI4ODI4ZTM2NjRiYWNlNGU1ZGI0MWM0ZmMifQ"
+        },
+        {
+          "resource": "repo://src/subagent.ts#L400-L412",
+          "version": "repo-lines-v1:sha256:3cf3d3ac449cbd47807e6636b9c0609bc4560ac2093179a9ff463a9cbf603de8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMWI1YzIyYzAxMjY4NDQ0NTdiNjQ2MGZlZmYwMzc2MWQxODBlNTI1M2E0NDNhNWFjMGViOTIwNTMxNGJiODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZjEwOTYzNDFkZDZjNmRjZWE1OWE3MGQzN2JiZTYwZGE1MTE1MTgxZjhmNjg0ZDg0M2Q0ZjI2MmEwYzk5M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhMjQxOGY4MmU1MjA5YmI2MmE0NzNiZWE5OGNiNWQ2YzYzMmFlYzA0OGYwZTg3Njk2NGQ0MWQwYzQ1ZGRhNjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d40b23dcec204a82a4ebe3312c0d688a",
+      "statement": "entries() sorts running entries first, then by startedAt descending; the dialog splits running vs. history with history auto-collapsed above 6 entries, and supports row expansion, session-id copy, and direct navigation into the child session via the host router.",
+      "evidence": [
+        {
+          "resource": "repo://src/dialogs.tsx#L248-L255",
+          "version": "repo-lines-v1:sha256:0a856619dd4377b6d1e10492a831e061b0553fba188d971dee867853b2918488:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFmOGFiNDQxZWE0NjZmZTNhYmE5MjFlOWJlNzQyOWI3NjkwYjI4NjI1MDJjYjMxNDg5YWFmYzk5ZGZhYzM2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ZlM2ZmMDJlM2JiNjBjZGM3MzU4Y2Q1YzMyMzY3MmMyNzllYzE5YzBmODQxMzFjMjg2NDc2N2MyODdmMjMxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQ2OTU2ZmYxNDE0ZDkwYjAzMGM3ZjE4ZjNhY2E0ZWNkMmQxMGYwY2FjYzViMjc0NWJmMTgzOTYyNDNhZjVjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGFiMjgzNzk1MGQyNzIwYThiZjUyMDcwNmZlZmExNGZhY2UzMTZhMGY5M2UxOTY0NDFmMzcwNzUyNzVlNmUwNiJ9"
+        },
+        {
+          "resource": "repo://src/dialogs.tsx#L270-L276",
+          "version": "repo-lines-v1:sha256:f6c80e1e8fc73f4f182d29371dd167c235c4f80d2cf235dd9d1f5162252caf17:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM0ZGExZDg5NDg5MTJiNGFkYzY0YmFkN2E0ZjVmMWVkZjA0YzgyYzc1MzZhZWI0MGQxYjM2YzFiYzdkYWI1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGUyNzQ5NDg2OGU0ZWUwMjUwNzYzZTQxZTQxN2E3M2ZjZjUzM2Y4ZjQ0MGQzYzFkZWVlMzkwNmJjYzZlNTRmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU3ZWNiYjg1ZmQ4ODhiOWM5Y2NiNzY5M2RlNmJjNmQwMzY0MzNiNmE4ZGJlMDg0MzAyMDdiZTMzODU2YTMzOSJ9"
+        },
+        {
+          "resource": "repo://src/dialogs.tsx#L441-L441",
+          "version": "repo-lines-v1:sha256:5a6bc25e048bff906367fbd00211ead5be534c6f95505ba9d6323abf1e2e3161:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE2YmMyNWUwNDhiZmY5MDYzNjdmYmQwMDIxMWVhZDViZTUzNGM2Zjk1NTA1YmE5ZDYzMjNhYmYxZTJlMzE2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE2YmMyNWUwNDhiZmY5MDYzNjdmYmQwMDIxMWVhZDViZTUzNGM2Zjk1NTA1YmE5ZDYzMjNhYmYxZTJlMzE2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmNDRlZjMzNzhlMGVjMDlhODA2YWI5ZDI3NTNhNzEzYzlhMjBmNWUxNzVjODJjN2Y3N2U0ZWY0YWEyMmZmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE3YTUyZjUxN2NmZTA3NjlkMDYxZDcwM2VlOGEzYmU3OWQ3NGI3ZjgwZWNjNzY2ODcxZDcxYTcxOWNhNWRmYyJ9"
+        },
+        {
+          "resource": "repo://src/subagent.ts#L590-L597",
+          "version": "repo-lines-v1:sha256:41c0c0a31951fda3435fe6803a90906b1e0d0a111592d7a741611b68fe9b9fe6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk1ZmEwZjExMTdiNWVhNDA0MzQxNDBkZGUxYTM0MGM3MjBkZGJmMzI2MjEyZTE5MTgzOGQ0YjE1NmQzMTZiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY3N2QyZjAzMWU5OGI1ZTkxMWM1YWQ0ZmI5YjIxODZhOTMyNTIyZThmNDZlZTQwYmFiZmFlM2RhMDBmYzEyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjg4MDdkZmYzOGExZGVjMmM3YjA1MmEzMzU1OWEwZjUzYWMxN2FjYmJkYjY2N2JkODg4NWYwOTEyOGY2MWY1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZkYzc3OWFkMmU5NzY4MzQ0NjcxOGEwZjM1NTVhZDViNGU5YzI5MDY4MTkwY2ExOGQzYzA3Y2Y2MmIzNzBkNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a3c031681e34a6fa6ad9d637a7a8068",
+      "statement": "Debug tracing appends [subagent]-prefixed lines to /tmp/opencode-status-bar-debug.log, excluding poll-source parsing to keep the log readable at the 500ms cadence.",
+      "evidence": [
+        {
+          "resource": "repo://src/subagent.ts#L355-L355",
+          "version": "repo-lines-v1:sha256:5841692163a1a880e86e921d1b27c763f8a6743a265498788b2d35e0193eca4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg0MTY5MjE2M2ExYTg4MGU4NmU5MjFkMWIyN2M3NjNmOGE2NzQzYTI2NTQ5ODc4OGIyZDM1ZTAxOTNlY2E0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg0MTY5MjE2M2ExYTg4MGU4NmU5MjFkMWIyN2M3NjNmOGE2NzQzYTI2NTQ5ODc4OGIyZDM1ZTAxOTNlY2E0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjg3MDlkMTcyYzVkMDE0MDg2ZWFhNTAyNjYxMWFjMGFjMzY1NDczMDg0MGU2MWI0YWMzYmU4ZmM4YjBiMjBhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzViYTM5ODFjZGU0OWExMjdhODgzOTNhMmMwN2E3ZmU1NGZjMDg1ODY4ZWVlZTMzNzNiYTVjZTMwOGI0NzUyOSJ9"
+        },
+        {
+          "resource": "repo://src/subagent.ts#L62-L68",
+          "version": "repo-lines-v1:sha256:3ec64d9a0c1326828e40a523715de3b28de87e59ca6828889c4295049895f894:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVkNGM0MzdmMjE4YTY0MWUyNzRhZTM5NWZkZmQ0NGRhNTk5ODU4MDU0YjYzOGI4OTkzYTY5ZmVhOTI0MjBmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTVlN2IxMWI0MWM4ZTRmYzVjMDY4NzNiODRkNjBjNTU5NGRiYjIwMDg1NTA2ZWNjNzg2NmY3MzA5MWNmMjVhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTkyOGE2ZTI5ZDRkYTQxNWYyY2U5MTUzNDUxOGZmNDljMWUwNjllMmFjMmYzMzU0OGQ2NTZlZmMyMDE2MjY5ZSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.6.0",
+    "at": "2026-09-28T11:14:57.805Z"
+  }
+}

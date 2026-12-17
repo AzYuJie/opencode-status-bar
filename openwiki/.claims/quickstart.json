@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fa153f70fe321f013d8616d130ef1d8559943ca8412831e5d246ef7b97d15468",
+  "claims": [
+    {
+      "id": "claim_1a5696e40dec49e9a07999ac934ff43c",
+      "statement": "opencode-status-bar is an OpenCode TUI plugin appending a quota dashboard (clock, battery, cache hit rate, provider balances, subagent monitoring, usage statistics) to the sidebar in a borderless style matching native sidebar sections.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L27",
+          "version": "repo-lines-v1:sha256:7f389b7f7f3d1a37307ef73dbe1c65e32bf7979e854764e59b488f4cc197a776:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMTBlY2JiMWJiZDQ2OTRjZjNjNGIxZTIxZTlmMDQ1NWI1ZDYyY2UxYjdmOTQzNDMxYTlkNDNkNDZjNTNmZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYjc0YWM5MjQ0N2EwYzVjYTE3OTA0NWUyY2FkMjYyZTViMjUzMDJiMDYzZTczNmQxYjQxOWU3NzFmODViNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMWYzM2ZlNGExNWZlNzlhMzAxNWU0MGJmMjBkYTYzOWUzMDBiODRjNTUwOGVjNTZkZWYyMWNkNGQ0OWE3ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f981647c4b8e475cac3e3e706289d769",
+      "statement": "Installation registers the plugin in ~/.config/opencode/tui.jsonc's plugin array, either via the opencode plugin command, manual editing, or the npm bin script install.mjs, which also appends to an existing opencode.jsonc plugins array; opencode must be restarted afterwards.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L30-L45",
+          "version": "repo-lines-v1:sha256:61427a553d7e43f95cc7494faacefb5eb26d06fcaf3df3d50b6310c3128d4e09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNjFkNTU5YmJjM2M4MTcyOGZjZDQ2NGY1NjBmOTU4MGNkNjI4Y2E3MGVmZDcwYzQ1ODc4MmVmYmY0ZWJlZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0MmVlNTYxMzVlZjcyODM1YjdiNTAwM2MxN2NmMGY1Mjk0ZTVhNzQzOWIzM2M4OWZhZjNhNjFiN2UxNDI1MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkNjRmMmYzOThlNGI5M2VlZTM1MWZjZjZjZGMyNjgxNTIzMTE2MzNlMDQyZTg2NzQ0YzllZTAxOGE3YTMzMzUifQ"
+        },
+        {
+          "resource": "repo://install.mjs#L60-L103",
+          "version": "repo-lines-v1:sha256:21ceb3ef6f721262c9dcf1f584bdd716dd7eeb58522f4f3909f0747c33a11e09:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlODIwMGViZDE3MDliNmE2NzViZWNiM2JlOWYzOWU1M2JiYWMwMmNjOTI3MjM0NjJjMDU0NjhlYjBkYTZhMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYjdkNzhkZGM0M2U5YTAwYmMzNzUwZTIxYjAzOTVmYTA4NzRiZDUwYzVjZTJjM2M3Nzc4NjIzZDRjZmY3ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0N2M2ZjJkOTBiOGIxNTVlYWMxNDRkMTRkM2Y4OGNhY2I2MjNiZjdiN2RiM2IwZGM1ZTNkMDFiNTk0Zjg0YjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_398710d301244f36ba2261b97fb50e34",
+      "statement": "Updating requires removing the cached plugin directory ~/.cache/opencode/packages/opencode-status-bar@latest and restarting opencode, because opencode keeps loading the cached copy and global npm updates never reach the TUI.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L47-L56",
+          "version": "repo-lines-v1:sha256:fa900f6ce0369b0890929f783ebb93972753024cb4db245a7899b92ed9032468:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNTM1MzgwYjBiNjk4NWE4NjQwYmY3MWQ0ZTk0NTAyMWEwZWMyOGRjMWQ1NTg3Y2ZmMTljOTg3MGU0NGEwYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MDkxOGFjNjQzMDcwNDAzMDA0MzI3OGFiYjE2NzAwMWM2ODM0M2ZjNWEzYWRmN2Y4MmI2MTY5NTI5Yjg0YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiZDQ2MzI0NGU1MjJlMTIxZjQ1ZTBlMTM0YjZkNzhmMjc0YzNhNjAwNWRhMWUxNTU5OTI2MzA3NTVkMDdhODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ffbd02307f0430aa7b23ff907c4499f",
+      "statement": "Panel interactions: clicking the clock cluster collapses/expands (persisted), the cache chip opens the cache dialog, the usage row opens the usage dialog with today/7d/30d switching, the subagent row opens a list whose rows navigate into child sessions, and balance rows manually refresh their provider.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L58-L69",
+          "version": "repo-lines-v1:sha256:d626c12a7fb357691539089fe3111d827940675962396277a2d7d4bdf6b5c48d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4YjAxNTE0ZTY3ZWNlNzU5ZTYyMTg3MjVkMThkMTc2MGIyOWE0OTU2OWYxMzZkZWQ3MzczMTBiNjFlMDIxNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyZjU2NDI1N2JjZDUxN2Q1ZmQzMzM4MGY4NDcxOTdjNDYyZjFiMDRhYzNkZWEzYTNhOWQyYzljMjRhMDE4M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ZjMyZTFlYjU4MWUzZDJmMzZjNmEwMTQ5ZGE2M2IyZTk4YjcyMjZhNzFkMGY0ZmYyNzNmOTIxZjg2YWI1YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0YWY2Y2NjMTMxNDExYmRjZWMyYThmNzU1ZDgxOGIyYTJkNjM0NGFlNTQ1MGI5MjE1ZWNkNjhjZDBjOWE2NmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6a7d9d5b8854609bd977cf849609336",
+      "statement": "Development requires npm run typecheck && npm run build before any commit, a semver version bump (package.json plus regenerated src/_version.ts via npm run version, same commit) for every code change, and cache-clearing plus restart to observe TUI changes.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L7-L45",
+          "version": "repo-lines-v1:sha256:d12c1a2f9c9f3e099256082e16bc9963b136195ed3c035e9e4f680075e79db15:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhOGJiMDI5NDYzODM0NzY1OGEyNGI0YmQ5ZGFjMjRmMzI2NDBhZTU0ODNiODkzMDcxZTVmNmQyYjBkMmIyZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MWE0ZjlmYTQ5ZjY4ODBiMWQyMTU0OTVlNTg1NzE1ODRlNjFkNjdmMTcxMjkyZDM2Y2Q1MzY2MjlmZDMwMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzMDBkYzNlY2JlMmU0OTAyOTVkNDQ2NjlmNGMxYjg5YjBiNTQwOWM4NDc2YzNmNGI1OWYwN2QwZTA2Y2ZhMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMWJjNWJjNGEyMzdmNTc4ZTZhZjRhNDE1ZDA2NDdmOTkxMGIwM2IzNjRlMWUyN2MxZjFkYmFhNzQzZDAzYmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04bbacdd0a0041969915c4d634bb077f",
+      "statement": "Configuration is optional and fully defaulted via ~/.config/opencode/status-bar.jsonc.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L62-L108",
+          "version": "repo-lines-v1:sha256:ba7c3c03ceeafb39c2deab45516ddd56d97f5b34acb48c080a26ca1b4070f515:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMDA4YjE3Y2ViNjM0ZmI2YTkwM2Q4MDZkNzM3NTU1MjAwMDE3OTRkYTRlYjA1MjEzNWU4ZWRjMTBiOTllNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.6.0",
+    "at": "2026-09-28T11:14:57.805Z"
+  }
+}

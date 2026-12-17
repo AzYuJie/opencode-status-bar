@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/build-and-distribution.md": {
+      "pageVersion": "sha256:dba6f67fcd3fa3b86a4b0d09612344c856b11aa6c0d1629c5acd6a05ca27df53",
+      "completedBy": "opencode",
+      "completedRunId": "5fa233cc-5153-442c-9176-0ff44bf57208",
+      "gitHead": "f19383bde8dcd0051460e346cbbdf638adcfd2cb",
+      "sourceFingerprint": "sha256:92e62cf98105e23d176fe58bcc85c301607b6ad92691d762f371d759fce8d60c"
+    },
+    "/openwiki/architecture/plugin-architecture.md": {
+      "pageVersion": "sha256:a58a3bdee368cdb3baa1026cbdf91e7821bed0bbb99a18bc728cfbfd4d3fe0cc",
+      "completedBy": "opencode",
+      "completedRunId": "5fa233cc-5153-442c-9176-0ff44bf57208",
+      "gitHead": "f19383bde8dcd0051460e346cbbdf638adcfd2cb",
+      "sourceFingerprint": "sha256:92e62cf98105e23d176fe58bcc85c301607b6ad92691d762f371d759fce8d60c"
+    },
+    "/openwiki/features/balance-providers.md": {
+      "pageVersion": "sha256:2416868b4ef5147d559ecd6f5be880cd80d7877d3140f62e09affef39247eb02",
+      "completedBy": "opencode",
+      "completedRunId": "5fa233cc-5153-442c-9176-0ff44bf57208",
+      "gitHead": "f19383bde8dcd0051460e346cbbdf638adcfd2cb",
+      "sourceFingerprint": "sha256:92e62cf98105e23d176fe58bcc85c301607b6ad92691d762f371d759fce8d60c"
+    },
+    "/openwiki/features/cache-statistics.md": {
+      "pageVersion": "sha256:05a96ce9e9ec663b4d4ea69f09616f01e361291828867f9a52beb3b3602097d2",
+      "completedBy": "opencode",
+      "completedRunId": "5fa233cc-5153-442c-9176-0ff44bf57208",
+      "gitHead": "f19383bde8dcd0051460e346cbbdf638adcfd2cb",
+      "sourceFingerprint": "sha256:92e62cf98105e23d176fe58bcc85c301607b6ad92691d762f371d759fce8d60c"
+    },
+    "/openwiki/features/status-panel.md": {
+      "pageVersion": "sha256:9695ac795173c4920de0b5ff97f99e76c8f3336ab801bd471b105bbaab08abfe",
+      "completedBy": "opencode",
+      "completedRunId": "5fa233cc-5153-442c-9176-0ff44bf57208",
+      "gitHead": "f19383bde8dcd0051460e346cbbdf638adcfd2cb",
+      "sourceFingerprint": "sha256:92e62cf98105e23d176fe58bcc85c301607b6ad92691d762f371d759fce8d60c"
+    },
+    "/openwiki/features/subagent-monitoring.md": {
+      "pageVersion": "sha256:ee7b87e259770e6ad74bb3498dc3beb7c8096606c95b582dc01930c319dabd6d",
+      "completedBy": "opencode",
+      "completedRunId": "5fa233cc-5153-442c-9176-0ff44bf57208",
+      "gitHead": "f19383bde8dcd0051460e346cbbdf638adcfd2cb",
+      "sourceFingerprint": "sha256:92e62cf98105e23d176fe58bcc85c301607b6ad92691d762f371d759fce8d60c"
+    },
+    "/openwiki/features/usage-statistics.md": {
+      "pageVersion": "sha256:7ea6d9a4bffd4f28f8f1745e7104e5f86a510a01aecfe27a3265e07160745196",
+      "completedBy": "opencode",
+      "completedRunId": "5fa233cc-5153-442c-9176-0ff44bf57208",
+      "gitHead": "f19383bde8dcd0051460e346cbbdf638adcfd2cb",
+      "sourceFingerprint": "sha256:92e62cf98105e23d176fe58bcc85c301607b6ad92691d762f371d759fce8d60c"
+    },
+    "/openwiki/operations/testing-and-debug.md": {
+      "pageVersion": "sha256:a008ca96761014aaed52faee54d4aea5dc3bf2480763003f64db7681e013c879",
+      "completedBy": "opencode",
+      "completedRunId": "5fa233cc-5153-442c-9176-0ff44bf57208",
+      "gitHead": "f19383bde8dcd0051460e346cbbdf638adcfd2cb",
+      "sourceFingerprint": "sha256:92e62cf98105e23d176fe58bcc85c301607b6ad92691d762f371d759fce8d60c"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:fa153f70fe321f013d8616d130ef1d8559943ca8412831e5d246ef7b97d15468",
+      "completedBy": "opencode",
+      "completedRunId": "5fa233cc-5153-442c-9176-0ff44bf57208",
+      "gitHead": "f19383bde8dcd0051460e346cbbdf638adcfd2cb",
+      "sourceFingerprint": "sha256:92e62cf98105e23d176fe58bcc85c301607b6ad92691d762f371d759fce8d60c"
+    },
+    "/openwiki/reference/configuration.md": {
+      "pageVersion": "sha256:0f84117d9565e1d1ad73002dcba8763e898c6d9629a78a3f81b73ee1f2486613",
+      "completedBy": "opencode",
+      "completedRunId": "5fa233cc-5153-442c-9176-0ff44bf57208",
+      "gitHead": "f19383bde8dcd0051460e346cbbdf638adcfd2cb",
+      "sourceFingerprint": "sha256:92e62cf98105e23d176fe58bcc85c301607b6ad92691d762f371d759fce8d60c"
+    }
+  }
+}

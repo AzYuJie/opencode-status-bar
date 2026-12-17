@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:05a96ce9e9ec663b4d4ea69f09616f01e361291828867f9a52beb3b3602097d2",
+  "claims": [
+    {
+      "id": "claim_81a9b7b7cc324a6c94d58b91b993e3d7",
+      "statement": "The cache hit rate uses the industry total-hit-rate formula cacheRead / (input + cacheRead + cacheWrite), deliberately including cache writes in the denominator because they are real billed input traffic; messages with a zero denominator yield no hit-rate sample.",
+      "evidence": [
+        {
+          "resource": "repo://src/cache.ts#L1-L7",
+          "version": "repo-lines-v1:sha256:1b2c6260b4020ce70fa007f27d762491638e4236b58e21e719dbe83ea78bdecd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZiYTJiNTk5NjczMmU3MTM5MGQzZTBjYzViOWJmZGZlNThhZTNkNmQzODNjZWFhMzI3NGIzNzU5NjU1ZGViZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZiYTJiNTk5NjczMmU3MTM5MGQzZTBjYzViOWJmZGZlNThhZTNkNmQzODNjZWFhMzI3NGIzNzU5NjU1ZGViZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc0NjgwNTQ3OGM0NWQ1ZDVkYjRkZWI4NjdmNjE0ZGQ0ODc5MDQ0Yjc2YzQyODZjOTZkOTYyZWIzZGE4NjUwMyJ9"
+        },
+        {
+          "resource": "repo://src/cache.ts#L42-L47",
+          "version": "repo-lines-v1:sha256:98a923f0a0fa1f8e90b1c3512a765d52ab033fb1bc5cd76a531a04c1f4f2eb08:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRiMmQ5YWU0YzZmOTcyNzVlZmUyNmU4ZTFlMDRjYzZkM2M1YzdlNTdmMThiNzFmYjJiOWVjNjNkM2I2YzE3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk3MzMyZGM2ZDk5MGM0ODBjZDA3N2Y4YzkzMWUzOGEyOTAyNDFiM2RhOGEwZDk5NjczNWZlYTZiMDdiNGM1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTNhOTAxZDAxMDJhMDlmMjU5NDU3YTYxNmJkMTZmYTQ3Yjk2NGI5YjY1NTQ0ZjZkYzZhMWZhOWUwZTVhNDFjMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_12b515640f0b44d7abbb7814b4ab757e",
+      "statement": "collectCacheStats prefers the session-level token aggregate (database-level, immune to sync-layer truncation) and falls back to summing assistant messages' token fields only when the aggregate is all zeros; the message walk always collects per-message metrics regardless.",
+      "evidence": [
+        {
+          "resource": "repo://src/cache.ts#L49-L89",
+          "version": "repo-lines-v1:sha256:43ab9970b08695f1826e87824f1c865acaa288a7315ec269353ee38fd8465ee8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NzQxMjlhNzUzMjdjMzM1Nzg3YzhkNzljY2E2OWRiNjljZDZkNzJjZWMwYTc5M2E5ZTBmYzVjNmU0NWQ3MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiZGRiYWRlMzIzZTQ3ZGJjYTM3M2UwMzFiNzI4NGFlNjY2NTViZWU5NzVlZTFkOTIxY2EwMGNmOGU3OTJmN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNzM3MWUxM2ZlNGQwNDVjMmViYzJlMTYwMjM4ZWExNDVhOWY3Nzc2MDk1NzAxOGJlZTQzODUzZGU1Mjc0NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2YmVhMjc1MjMwMmRiOWUzYTVhMmJkNWM3NzNkYzYyYjI1ZTk4YTJiNjUzODVhZWYyOTQ5NzBhZWI5YTRhNTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d914177944546e8a23e8e8fbb3e2243",
+      "statement": "Any host access failure, missing data, or missing sessionID returns an EMPTY stats object with hasData false — the panel renders '--' and the feature cannot crash the host.",
+      "evidence": [
+        {
+          "resource": "repo://src/cache.ts#L134-L136",
+          "version": "repo-lines-v1:sha256:f2e99b3024cbb1ca70650c9a460f3d3b2ebdbe3ce7f6f53c03a868fc821bf6dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM4MjFkNGEzZDQ4NzRjMTUxNjczMjgxOWE2MmEyOThiNGM5NTU3YmI2NDM1NDFiNDE3M2M4NTE1NWRlZjliZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQ3YmIzNjRlNWQzN2M3ZjQ5NTY0NTMwNTY5MjI1ZDU4OWFmN2Y2MTM0MzI5MThmYTBhMmM1MDVlMDZhN2MzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNmMTMyYTQ1OGIxOGQxYTE4YWIyZWY0ODUzZGM3ZTk0YTY4ZDhlODNlMjEyYjg0OTdkMzIxNzQ0OTYyZjZiNiJ9"
+        },
+        {
+          "resource": "repo://src/cache.ts#L36-L36",
+          "version": "repo-lines-v1:sha256:446cd51f47e3e75b468d1d0ae639574614e1d38da8c1a62583a5cf026a3ceba8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ2Y2Q1MWY0N2UzZTc1YjQ2OGQxZDBhZTYzOTU3NDYxNGUxZDM4ZGE4YzFhNjI1ODNhNWNmMDI2YTNjZWJhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ2Y2Q1MWY0N2UzZTc1YjQ2OGQxZDBhZTYzOTU3NDYxNGUxZDM4ZGE4YzFhNjI1ODNhNWNmMDI2YTNjZWJhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTAzMGJkNmYzMzdiYTUxYzFiYjQ1ODQyNjZlYTIyOTk2ZDE5MTk5MzNkNDM4MzZlYmNlNTI1NTU0NTAyNjE4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWM5NjNkMzFjMzdhZTY5YTUxYmQ4ZjhiNGZiNGU3YjY2YTQzNWUyZjY0MTg3ZTU0YTBhZGRlYmNjZGMwYWE4MCJ9"
+        },
+        {
+          "resource": "repo://src/cache.ts#L49-L50",
+          "version": "repo-lines-v1:sha256:d5c9fea97bc8d209048d155409c605a4eaae3be49829e4cb5de7e933568c74b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk3NDEyOWE3NTMyN2MzMzU3ODdjOGQ3OWNjYTY5ZGI2OWNkNmQ3MmNlYzBhNzkzYTllMGZjNWM2ZTQ1ZDcxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ1MTZkYjcwOTNiM2IyMzFhMWJkMmVhYTZhNzQyYjg2YTkzZTdmYTVmNmQ4ZDk5NGY3MTkwODYyNWQ2ZWQxYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA3MzcxZTEzZmU0ZDA0NWMyZWJjMmUxNjAyMzhlYTE0NWE5Zjc3NzYwOTU3MDE4YmVlNDM4NTNkZTUyNzQ0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJlYzIyY2Q5ZWI2ZDlkNmY2NGM1ZTdhODllYmNiMTUxNTc5MjY1NGUwNmYwZTY5MTUyNTdmMmRhYWI0NDkzNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aeee37648de8470ba6685b23e2f63d3b",
+      "statement": "The dialog-only metrics are lastHitRate (last valid assistant message), trend (last minus previous with a 0.5 percentage-point deadzone mapping to undefined), stepCount (assistant message count as approximate steps), and lastCost.",
+      "evidence": [
+        {
+          "resource": "repo://src/cache.ts#L60-L97",
+          "version": "repo-lines-v1:sha256:e654b04b1d739decbe78911a7f627817a5a9e5dbf50a318653c54b3ad8685525:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjOWU1YmY5YmE0MDAxODYyYTkyYjc3OGZlNWE2MzhiODYyN2Y1MzMxYjQ4OGU3OTM4MjgyODgwOTA2ODlkMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmNGQ5ZTQ0YmQ2N2I0MGM1NGRkOTgxNTAyZWZlY2NiOTg0MWQwMDcyN2U3MGU1MTc4MTg5MWU4MjgyYmUzZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwODljMWNlYTc3NDY0YzE5MTk1YjVjMWI2NmFhZWU2ZWRlMDZjNWFiNmQ1NjY1OTE3MTA4MDIzMzMwNzAyNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_338ec4da7ed84ca697198d9b16eb50ae",
+      "statement": "Cost saving is estimated as cacheRead × (inputPrice − cacheReadPrice) / 1M using pricing looked up from ctx.data.location.model.list() for the session's provider/model (non-tiered cost entry preferred), and is zero when pricing is unavailable or cache-read is not cheaper.",
+      "evidence": [
+        {
+          "resource": "repo://src/cache.ts#L98-L133",
+          "version": "repo-lines-v1:sha256:6a2777b8c4302be81e250f9b1db9fc2eb4c9b48f52fb0f49467588234c35a6c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMzE4NGMzNmFhNjQyNGZhNjJmNWZjYzYzMWEyNjExZjVhOTQwNWVlMmE1YTQzOWRjMmQ5OTYyMDY2NWY0NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0ZTc2ZjVhMTE0NmI3MmI1NTEzODU4YzY4YTlhMThiZTBhMTA2N2UzNGM1NmI4ODNiNWM1NjI4ODJmZTc3YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyZTk5YjMwMjRjYmIxY2E3MDY1MGM5YTQ2MGYzZDNiMmViZGJlM2NlN2Y2ZjUzYzAzYTg2OGZjODIxYmY2ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8847873c04a494db8bcfb79f5d244df",
+      "statement": "Dialog hit-rate color grading is ≥85 green, ≥70 yellow, below red — the same grading the usage dialog applies to its cache-hit metric.",
+      "evidence": [
+        {
+          "resource": "repo://src/dialogs.tsx#L644-L645",
+          "version": "repo-lines-v1:sha256:be84b0720a35824c469c7e20ad9c87290c9952e53007725df69352c2f24e93e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI3ODY0N2JjN2UyZjEyZDgyYjVlY2QwZGQxZDU1NDhkYjg2MjBmMmMyNDgzODE3NmM0YjEwZGI3MmRhMzIyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU5ZDY0OTYxZTVhMjJkZmNjYTZiY2UyY2UwODhiNjUwZTE1ZTY1MzZjZTczMmQ3ODJhMjhlY2IzZmIwM2RmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2FjOWJhYjZlNzJkNDk5MDFhMjQ1NDVhN2NjMzdjZTlmYzFkODgzYjZlODY2ZGE4YzliMzcwMGQyYjcwMDk2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2FjZjA0ODkyYjEwNmNmYTYwOTM2ODdlNWVlZDliNWZjMDc0NDZkODY4ODU4MmJiMjcxZjQ2ZWUzZjkzM2VkNiJ9"
+        },
+        {
+          "resource": "repo://src/dialogs.tsx#L97-L98",
+          "version": "repo-lines-v1:sha256:233f761820d6f36043ed9d96627d51f2a23bb7c96dfcbef3600ebb729b69a3a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODllYWJkOWI0MDAzMTAwMDAyNGViMGRlN2JmOTk2ZTQ1NTk3MThkMDc1ODViNTVhM2EzOGI1OGNlMTc5ZTJiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU5ZDY0OTYxZTVhMjJkZmNjYTZiY2UyY2UwODhiNjUwZTE1ZTY1MzZjZTczMmQ3ODJhMjhlY2IzZmIwM2RmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRhYThkMzc1MjRlOTQ3ZTE4N2EyMTRiYjFiZmIyYjNlMzEyYTljNDdiYTIyOWVkYWE1OTI2ZThhMjZhMTM5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY2YjllMzI1ZTNlMDQ2Y2E5ZTJjN2FjODViYjE1YzgyYzYzZGEyOWRlMWExZmVjYzkyYzdkM2UzMGY5NjJmNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7721a2caa6dc47c8ba36935de8029b9a",
+      "statement": "fmtCost applies precision grading (≥$1 → 2 decimals, ≥$0.01 → 3, smaller → 4) so sub-cent amounts stay visible, and fmtTokens abbreviates to k/M with usage.ts adding a G tier for 30-day totals.",
+      "evidence": [
+        {
+          "resource": "repo://src/cache.ts#L139-L151",
+          "version": "repo-lines-v1:sha256:c8508989de9665b3c8536984d38704d6cab1f2ca410613a31ed8b164557509d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZTQwZDJhOTExMzJjZjI1NDczYzM5MzAyYzVjYWYzMjYyNmQ2ZGI0Yjk3MWNjZWVlY2YzYjdhMjFmNGM3ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/usage.ts#L326-L329",
+          "version": "repo-lines-v1:sha256:57018daec6920fea3176d8a6faeb31462e8f3edd229dbdbbb8cd5c809fa93365:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YyYTIyMDBlZDg4NjE5NmJjOWI4MjAzZThhOTNlMzY4ZTZhMDU4MTI5NTkzMTUxZGRkMzg5NWUxN2M4MjIwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmYzOTJlMmE5ZTdkNjNkMDg4ODIzNmZmNWNiMzY0Yjk0ZDJiY2RkZGE0NzdjYzc3YmM5YjFiNzM1NzY5MzNhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca203723cd8f438da08ecca293b47ca2",
+      "statement": "Cache stats are recomputed only on host events session.step.ended, session.usage.updated, and session.idle via a tick-signal memo — there is no polling timer behind the hit-rate display.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L620-L624",
+          "version": "repo-lines-v1:sha256:e5782f0028667f3e2ca1a9dda672990b472d87e89d7c9fd190fb624dc1f3baee:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmN2IwMjQ0ZjU5ZGM5ODk1NTA3MGMyY2I4YzI1YzdlZjgwZjZhM2Y5NzE0ZDdlMzllODA0N2E1MDhkYzYyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2VjYzgzYTM4YjZiNTY5NzUxZDhhM2NjM2I3MWQ4NDA1ZTJiMWY4OGM5MjAwYmJlMWViNTY4MzBkYjk1MGU3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA2OTU4Mzg2ZDE3NzExNzM2OWVhMTFiOTQzZjliNzU4MTU3MGI4YTk3ZjA5MGU1YzE0YTQ0ZjU3YzgzY2FlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM4ZjUwZWUyOTZlNTc1NDM3ZDA1YWQwZGJlMGRkMjRmNjA1NzAzMGFhMjNiMWViZGFmZmNhYjNhMWU4MmYyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_35956c7a4d034fa8a9cc4aea12e1cb9c",
+      "statement": "The usage statistics dialog reuses the same hit-rate formula as the cache feature, keeping the two cache numbers consistent across the UI.",
+      "evidence": [
+        {
+          "resource": "repo://src/usage.ts#L263-L271",
+          "version": "repo-lines-v1:sha256:0fcb3372e374d518e035ccbb32e0c6769395ef00b32e0eba41ac36c83f4988c2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA4YTkzYjMxZmFhMDQ1YmYyMmM2MjE1ZWYxMmY3ZTE1YmU3ODAxMDZhMmM0OTZiZjE1YThmNjJiZGRkMjNkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ2ZDIyM2RhZTMwYzBhZTQzNGZmNTEzZjBlYjBhZTdkNzRkNGQyOGFjOWNiMzE3M2U5MjM5Mzk1MTg1MGRjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZhYTU5YWI2YjhjOGY2YzM2ODBmMWJmNGVlMGNiNzc5ZTZmMmExZjE2MmY2MWU3YzU1MGI1NDA5Yjc1N2IwYyJ9"
+        },
+        {
+          "resource": "repo://src/usage.ts#L55-L55",
+          "version": "repo-lines-v1:sha256:aff6e96aea02e535a8a9fbed2952f8bffba2dd3304038ac8b6bb76ead26d7426:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZmNmU5NmFlYTAyZTUzNWE4YTlmYmVkMjk1MmY4YmZmYmEyZGQzMzA0MDM4YWM4YjZiYjc2ZWFkMjZkNzQyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZmNmU5NmFlYTAyZTUzNWE4YTlmYmVkMjk1MmY4YmZmYmEyZGQzMzA0MDM4YWM4YjZiYjc2ZWFkMjZkNzQyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNmMzgyYWQ0MmFkZWNiNTU1MmNhNWRiMGQ5YWM0MTA1YTRlMDY2MDIwMWI5YTExZjFiOGQ3YjNkN2JhOGJjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQyZjU5YzBhYzY3MmRiNGQ4OTVlZDk0ZWM5NTQ2YTZmMTFiNWJhMGE0YjA0MzJlOTIzNjY0YjkyYjNmM2I5NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.6.0",
+    "at": "2026-09-28T11:14:57.805Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2416868b4ef5147d559ecd6f5be880cd80d7877d3140f62e09affef39247eb02",
+  "claims": [
+    {
+      "id": "claim_b6d7a3d4ba014ed8a28fa8284c730bfe",
+      "statement": "There is no built-in provider list: every provider row comes from a user-authored balances[] entry whose script field is a JS expression evaluated into a { request, extractor } object.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L128-L155",
+          "version": "repo-lines-v1:sha256:8e7086c3eb2c48253d8728919c1aea5818a406d369ff02f7f52d936a21979197:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNjI3ZGRmZjU3NzMwODE4ZmNjYzY2ODdkOTlmNzkwNjVlZjg2ZDU5MmUwYTRhZTc3ZmEyNjUwNDQyNzkyM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmN2QyNDRkNGUyZjFjYmQ4YWFlNGY1NWFkNmE2NWQwZmRmYTg2NWU2YjJjZTZkNDkxNjllMmYwZmUxMDJmNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ZDY0YjZmYjg3NWUyNDFiZWEyYjQ2MTQ4ZTY4YWZkZGFkM2UzZDRhNzkyZDgwOWFiOGVlMzA2ODY3OTIxOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiOWQ1MjgwMGM5NWMxYTRiYmNlNThjNDVjZWFiNzUwNGJiMTE0YTMwOWExOTI2NThjNmE5NTkxMTIwN2M1ZjYifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L263-L295",
+          "version": "repo-lines-v1:sha256:4d4969fadd2935cebb623faad03630c55150f8d1f39caeb420403276132dc4bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3OTM4MGVhNTYzMDBkMWVjYWE2NTk1YzQxZTEwZWRjZTYxN2IxZDMzYThjNmEzZTcyMjI5ZTM0NGFjNWY3NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0M2YzZjQ1M2Q0ZDc4MjEyNTVkZGJkNWU5MWNkZTA1NzliNzM3NGEyZWM3NTdlMjdmNTg4ZDMyNTI5ZDgzOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwODk2NmZiZDBiMTQ5YTE4NjQwNDdmY2U3YjAwNTFjNjQ4MTAxZTkxNmE4ZGJmYjNiNDk0NTE3M2QyZmM3NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28973a1cd4c74be3b9637574b4cae252",
+      "statement": "executeBalanceScript evaluates the script with the Function constructor (chosen over eval for scope cleanliness), rejects configs missing request or extractor, substitutes ${VAR} templates in all request string values (missing vars become empty strings), aborts fetches after 15 seconds, and throws on non-2xx responses so error bodies never reach the extractor.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L374-L411",
+          "version": "repo-lines-v1:sha256:380987316bf2a63ec70c839b5d75b03aa8bcbfc4a2395e5a64d56c361d376945:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkODc0MmM5ZGNmODI3MjAzMGQwNjFlMTM2YzEzMDFlYTA4NjQyNDgwYmM0OTQyYTUxZjFjNzRkZDFiYjU1OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwOTZjNTQ5MWE2ZjAwMjkzNWIyYTVjY2MxYWZjNzEwNjMxMGQ4N2JkODNlZWMyYzE2MzM0ZjMwMTcxMGVkZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d131afd7392642e58e9af240d11ebdd6",
+      "statement": "The extractor return protocol has three shapes: a plain string (displayed as-is, always success-colored, no health grading), a structured { text, usage, resetIn } single-window object, and a { text, windows[] } multi-window object that takes precedence over flat usage when present.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L157-L198",
+          "version": "repo-lines-v1:sha256:bc9e5bb63b99f6c7ad07c5d879b189f20327a8a14c06beebba38977af0e1fb3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxOGVkZDdjMjc2OWRmZTI4ODY5N2E0NWMyN2U4MjQ3ZTlmNDk1Nzc1NmJhYWRjNTZjM2YxNjAyNzQ1Yjg4NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2YjZjOTI2YmJiYzdjYzZjYTJkYjdiZjhkYzQ2NGQ2MjllNzJkOThmNGMzNjhhYjA1MDlkYzIxNzU4YTRkZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNjE0ZjdlMzg0OGMyZGVlOTY4YTgwZWQwYWYzOGExMGEzNWMwMzZjYzY5MjM4MzgzZjY5ZWJhYmVhOTA4NGYifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L275-L343",
+          "version": "repo-lines-v1:sha256:3a03674a627046de692f2ee3ab11dd1df34fc2ddaae42b9d71ee2fba13771393:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4ODJmYmQyYzNlOTU4NDgxYzJlNzg4ZTAxMDgwYzg1MjZhOTZkN2FhYTYwMDg4YjM5YjcxOTE2OWY4ZWFlNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZjFlOGEyMTNhMDEzMjUzNTE5MmEwOWMyMzE3NTRjZGRjYjRmODg1YjgxYTk0NDYzNjI2NTg1N2YxNDBlY2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_164e0bfff7844ab28b3f1c7aa64162ee",
+      "statement": "Health grading takes the maximum usage across all windows against configured thresholds (defaults 0.7 warn, 0.9 alert), and the displayed countdown is the nearest reset across windows, dynamically recomputed from the fetch-time anchor against the current clock.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L249-L257",
+          "version": "repo-lines-v1:sha256:d47cbe54d1e3dd11188810e7f2ae4e9ad7d046d92b16740af85133d1a3b0682c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkyOTgzNmFhMDhlMzkzOWM1YmFlMjc3MzNjOWVhZTJhZGYxMDA2MzE1NTE4NjFjZGRiYWY5ZTJlYmQ5ZTFkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNmZmQ0ZjdjOTAxODI5MjA2NTJiMDhlNGRjZDNlYjVjMjJhNzQzNjE1Njg2ZGQyOTcyM2EzNWVmYjk2NGRjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjg5ZWIzYzQxYmY4NTU5NDQ2NDNmYzFiYWRiZjU3MGQyNGJkZjM5ZGU0ZGNkMTAzMzQ3N2MyNGUxNzY0ZTFkZCJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L308-L314",
+          "version": "repo-lines-v1:sha256:957f3a95f75b33b261e247c4feed8ea75399b1bb02b818c6f7a0b0f4bcf68df1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdhMmZjOTZjNzBjNDUwMzk4NDkxZmI3NDQ4MmVlMDIwNjEyZGI1OWY5OGExNmJkOTYzNTI4MmY3YzIwMmNmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2EyNmI1YjhmMjNiOWFlMzk5OTQ4NmM0Y2FmNDFkZWIyNjAxMmMzNWQ3OTM2NzliYTUyZDNkYzU0Mjc4NjgxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWQ3ZDNiMWU5MGJkYTcwOWE4ZGJhYjQwNmRhZWMyNzBiMzJhOTZiN2U5ZGFhZDc4NjZkMzJkYmY1ZDk2NTFmYSJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L843-L888",
+          "version": "repo-lines-v1:sha256:89b331aadba1489ecc72b3702e4e0441c612a745bb3eb8b0296efabc63540485:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZjljM2U3ZTY3NmQ5YjZhYTAwMTRiOGYwYWU5MDU4YzlkOTc2YTY3OTZlNDg1NWJhZmJjZGJhMzdiOWU5ZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNDMxMGRkNzNmZDhlYmM1MDU2NjczMjgyOGQwMGQxNWZkYzhmZDRmZGI0ODliZjU5ZGIwMTM4NGNlZWZjYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzZWM0YjAzMTY2MWI4NGI3ZWIwZjFlZWI5ODU3ODY3OGE4NjE5ZTVjYWQ2ZmExZDFkZmIwMGY3YjM3OGNhYTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10797b91a559494b8d06fb1702dda98f",
+      "statement": "Balance refreshes are event-driven, never polled: one immediate refresh on mount, a 1.5s trailing-edge debounced refresh after session.idle (once per completed reply, not during streaming), plus row-level manual refresh on click with spinner feedback.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L535-L556",
+          "version": "repo-lines-v1:sha256:7bd123bb4ba962891450c8e604e8d6cef7884521438533852f4067f701093f94:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMmRmNjZhNWQyNGU5Yjc0NmQ1OGQ0ODY3MTJmMDRlMzU5YzljMjg0NTk0OGE5MjNkNTY0MTA0YmIwNDFmYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyYmM2NWMxZjlkNGE4ZTBmYTc5NzNiMzA2NjEyYzJkMTExYTQyM2U0M2VjNTI0ZWNkNDkwMTMxZDI1MzI1MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZDE3N2FmNGI4YjU4YjA2YjZlZWVjM2I5MmI4OGQ2YjYwMDllZTdkNzNhNjY1NWZjYTM4YWE4ZTBjMzA4NTQifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L627-L636",
+          "version": "repo-lines-v1:sha256:2fddbd77e203dc7eab074797d0afd87be3443aa11e2f6d6e6da2174728e511f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMzA3ODk3YWM2MmQzYTU2NDA1YWQ4YTk3NmIwMzc5ZTcyMmEzMWRjMzY2NmRhMDI5ODc5Mzc2MDE2NjVhZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2Q0MTNmZjIyMjkyYzBhYWIxMDRlZmVhMWVkZDU5NmUzYTFkNjFiNjMwYzE3YTA2ZmU0ZDcxNGY5OTk0NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzYWRkYTM1MjkwYjMyZDNlMjA4NmE5YjQ5ZmU0NjE1ZGVlY2VhZmYxNzY4NGZhZmQ1MmEzYjliZDJmNmFkYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkNzY2NTZjYWM3YWRkZjNkMWQyMzg3NmM5YjA3Nzc4ZGMyZmM5YWQxZDE1Y2YyMGY3Y2QwNTM5ZjNhOGQ3ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_294a57f2672a44bc9729350ebafcdf6e",
+      "statement": "All providers are queried concurrently via Promise.all under a module-level refreshing reentrancy guard.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L544-L556",
+          "version": "repo-lines-v1:sha256:5c02ed99ad546fe5e5ee9022a6591ba22aec3f4922b375c6a6a2bd7f1b896a2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxYWQwMjhiMGVlZjIxNTFmOTUwZjA3YTIzYjNiMWY1YjUxYTQxZjdmNmYyN2FhZWUwOWU3Zjc2MzgwYjIzNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmODQ5MGY0Mjk4YmQwYWUyNmY2NjRiZGZiMWU1ZTc5MzkzNzNmZDljYzgxZmZhM2VjYTk5OWY5ZDZhMGQ1MDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZDE3N2FmNGI4YjU4YjA2YjZlZWVjM2I5MmI4OGQ2YjYwMDllZTdkNzNhNjY1NWZjYTM4YWE4ZTBjMzA4NTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8fc3b474c39d479c98e9f7dde80b3375",
+      "statement": "On failure a provider row retains its last successful value; only when no previous value exists does it show the 限额满 error state, remaining clickable for retry — rows never flicker to error on transient failures.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L273-L280",
+          "version": "repo-lines-v1:sha256:c18aab5fa49aecaa8769f94ef1b7a71c97e8a659d2983ab0af46fc44c99605ea:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU4ZGI1NGJjMjA0N2M4MDNiMzQyMzczNmJmOWU5NDdlYTllODU0NGI2NGVlM2Q5Yzk0YmZkYzZhNGE4ZWM4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJlOGI3ZGI4ZGFhMjU4NWI3M2MyYjU5Mzc5YzU3MzFhMjI2MGZjZDdjMzI1NzhiYTczM2E3M2NmMmQ5MzJiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUwNzNhZWExODcwZDNhYzExNTNiZDE4YzM2NWI2MGFkMTMyY2Q0ZTkwY2M1NDJiM2I1ZjNiMTc0YzUxMDcxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjhmNGNkNWEwOWRkYzAwN2U3ZTY3OWJiYjBhNmVkMzU0NWEyNzUzMzI3Y2NkMjYxMDNjMmFiNzVlMGQ4MGQxNyJ9"
+        },
+        {
+          "resource": "repo://src/index.tsx#L519-L532",
+          "version": "repo-lines-v1:sha256:128c7fd647dbf36197f1838c21256ab22dcff0a92518462c3d3a43de739fb039:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MTBlZmU2M2U3OGQ5MDZmNzhmOGRiMjkxNTJjZDkxOTBiZDdhZGJjMjZkOWE3MDEyMjZiY2I5YWU0ODBiMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxYmVjYTE2NzhhODRkMDYzMmQ3NzQyOWRjZTU0ODIyMjEyNzExNjQ1NmNlZjQxZDE3M2JjYjRmNGJiYjg0ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiNWE5YWU3MmY2YTZjOTcxMGM5YzUxZTkwZDNkY2NhZTE0M2ZmZWE1ZjhiZTBhZmQ5Y2QzOWM0ZWJjMzhlNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1002f78a60d34a85814f3d8af33962ab",
+      "statement": "readBalanceConfig strips // line comments before JSON.parse, keeps only entries with string provider and script fields, and returns an empty list on any parse failure so the panel omits balance rows instead of crashing; failures are logged to /tmp/opencode-status-bar-debug.log.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L345-L372",
+          "version": "repo-lines-v1:sha256:c6e75d11f3c6a4484a27b9d1c947de9f69ebee98af5f6526b19f585fec2d71b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjYzQ2NDNmODAxZjQ5NDIyMTE5MTAzZTczZGIwNWM1MTkzODRhZTkxMjJiYTdhNzUzZjI4ZTAzOTQ3Zjg3OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1ZDgxZjkzNDU5MjRhMTkwZmFiNmZiODAxNjE5YjA1NTQ1NWQzMDkwN2JiMmU0MDJmYTViMzQzYTgxNjc1ZGYifQ"
+        },
+        {
+          "resource": "repo://src/index.tsx#L526-L528",
+          "version": "repo-lines-v1:sha256:12a279b313438df7d04c253f53cb0837a5f42bedbc7677f9aa1513a89da4c326:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFhOWI1NmM2YzgyNjZhYTE0NTM2YjIyN2ZmZGRhNDk3YzMwNTg0N2UxZTRkZDE0YzFiMTBkNDEwMzBkNTQ0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY5ZDczODYwYjgwYjQ2ODI5NDRmMDA4ZTA4ZWRkNzE1ZTdmMmY1YjM3ZDMxM2E4ZmVhYzdmMDk5N2Y4OTczZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ2OWY0MGQzZTgzNjVlYjEzNDI2NmI0MDhlZmNkMmZjNTU0NDhhMjBhZTg0OGQ3YTE3YTU2Yjk0NGRhNDQ4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzc3YTg5ZTU1MmVlYTc1YTZkODQ4OGRlYjcyOTU5NGQyMDM3NTE3NmU4OGFkZWIxMTRhN2I1OTBkOTJlOTE0NyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.6.0",
+    "at": "2026-09-28T11:14:57.805Z"
+  }
+}

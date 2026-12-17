@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7ea6d9a4bffd4f28f8f1745e7104e5f86a510a01aecfe27a3265e07160745196",
+  "claims": [
+    {
+      "id": "claim_2fdb35cd17604d99ab6028e72a6ae65f",
+      "statement": "Usage statistics aggregate token consumption across all historical sessions and models by querying opencode's local SQLite database read-only at query time, mirroring cc-switch's extraction semantics but requiring none of its sync-watermark/dedup machinery because the plugin runs in-process.",
+      "evidence": [
+        {
+          "resource": "repo://src/usage.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:1812b8c9fa4efb896f632e61f0c18a6fd3e26b7d6316c40a0d13791df6e6a370:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NTU3NDA2YjAxNjlhNzJmOTgxZGZlOWJkNzE0NDYxZDg0OGUyODk5NDllOGVhYTk5NjFkMTAxNTA0N2QzZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_def2be5c168b4caa9729693977d8c79b",
+      "statement": "SQLite engine adaptation is probed once: bun:sqlite first (option name readonly, all lowercase) then node:sqlite DatabaseSync (option name readOnly, camelCase), with the require loader trying global require (bun exposes it under ESM) before createRequire; absence of both yields the engine-missing status.",
+      "evidence": [
+        {
+          "resource": "repo://src/usage.ts#L295-L299",
+          "version": "repo-lines-v1:sha256:1e5eff42dcf682f8ac53a72cb9cc556bdfdac5baf9d040cded4e58d14e1dca67:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJmZWMxZTZkNjFhMmE1ZWVjZGM0MDQ4MzgzOGZjZDlmMmI4MGVkZjEwNDIxYjA2MTk4NGE3ZDdhNTlhY2I4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTRjMWI5YTcwOTE1NDFhMDllNmQ4OTRkYTAyMDBjMWU2ZmYwYWQ0ZjA3YTRhMjdmYTliZWEzYTA5Mzk5OWZkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQwYTgwNTc4MzIxNzRiZDM4ZTQ2ZGViOGFkYTllMmUwMTg3YjMxMzQ3ODZlMWJjZTViNDJiNWEzYjk0NjI2MCJ9"
+        },
+        {
+          "resource": "repo://src/usage.ts#L79-L138",
+          "version": "repo-lines-v1:sha256:ae57ce7e783fcd73c732f2fd647b2aebae87717c00e9a4588877da186440b182:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyOGM2OWVhNzJiMjgzODQyZWQwYzliY2U3OTgzZTNlZjQ1MWM1NGYyNjljNWI0NzNiY2FlYjgyNjk4ODkzMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMmJmNDgwMjU1M2ZmYmU2ZTNjZDlhOTgxYTdkY2Y0MjM2ODE1NzZlNTNlNzY1MDBjMTgxN2U4MmZlZDMzMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhMGE1MDRmNmU1YjUwOGM3MGUwOTEwNWNiZTM5ZThlNGZmZmVhYTAxNGFkYzcyYjMxODY1Y2Q3N2FmYjdiZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aecb45a4d78d4c7489ae18df76d72497",
+      "statement": "The database path resolves by priority chain: explicit usage.dbPath config, then the OPENCODE_DB env var (absolute or relative to the data dir), then XDG_DATA_HOME/opencode, then ~/.local/share/opencode/opencode.db.",
+      "evidence": [
+        {
+          "resource": "repo://src/usage.ts#L140-L161",
+          "version": "repo-lines-v1:sha256:a54d135c794e3c0d48bb564a27b81fc4ac4f66cc7a115fa67830aa4e3f6c5c86:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MDAzMmZkZGViNzBmMTg0NjBlM2JiZGEyMDRmYjg3ZmVkMmU4ZTQ1N2FkZGFkOGFmZDc2NTA1NGY2NGRhODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhNGZlMjIzYzlkMGNmZDIxMjY2ZjBiNDhmYTFkNzFkNmNiYTI1NzljMGE3OTU5NDExN2I0OWFhODZkMWVkZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_56d7a1e9e7164b29995028dcb36644db",
+      "statement": "The aggregation SQL counts only assistant messages that are completed (time.completed present) with a nonzero token sum, grouped by modelID; reasoning tokens fold into output; in-flight messages are excluded so half-written rows never skew statistics.",
+      "evidence": [
+        {
+          "resource": "repo://src/usage.ts#L205-L229",
+          "version": "repo-lines-v1:sha256:281ff633dd011cf2146acbe5774daba3cd8f557b3aa9041263f2fdfb82138b9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YzlkOWMxYzJlNDVhNmVhNjVlZTRmOGZjNWM0MzVkOTc1NTIwMmUzNWZlODkyMzM0NGNkMzMyNzFmMWE1YTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0YWE5NGY5YjE0OWNhMzViZGI1YTgxZjk4OWEyNDcwZThhMDE2NGRjZTIxYThjM2NmZjY4YTBjYTIyMjk4OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljOTYzZDMxYzM3YWU2OWE1MWJkOGY4YjRmYjRlN2I2NmE0MzVlMmY2NDE4N2U1NGEwYWRkZWJjY2RjMGFhODAifQ"
+        },
+        {
+          "resource": "repo://src/usage.ts#L236-L252",
+          "version": "repo-lines-v1:sha256:2770b8272f39cc897f52d8be0fdd9412e0633bf3b0a4993b66ab96b965727b2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NzU5ZTc5M2Q4NDNkNTMyZjBjY2EwODU4YzEzN2I1ZWM1N2I0M2JjMzZlNDYxNDA4ZDdiMzY4YzcxM2E4MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYjU3NzdhY2IxNmJhN2Q1OGQ3NWMwZDRhMDhkMDBlMDU5OWI3ZmIxOGQ1MGMzMjAyZjBjMzkzN2YxMzZmN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxZTU2MjA2MWIyZjcyMmNhNmMzY2U4ZmFkNTY1MDA0NjIyOGY3Y2E3NWE0NzQ4YzE2MWExYTk5YmY2OTdjZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMWY0MDc3NzljZjA1ZDM1NjEzMGRjMzdiNTI1ZmVhYjEzOWE2ZGIyODFkYTk5NGVkYTY3ZjVhN2JkNTBmMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e525460b3de48fb92de74f964a23f62",
+      "statement": "The usage hit rate uses the same formula as the cache feature — read / (input + read + write) — keeping the two views consistent.",
+      "evidence": [
+        {
+          "resource": "repo://src/usage.ts#L263-L271",
+          "version": "repo-lines-v1:sha256:0fcb3372e374d518e035ccbb32e0c6769395ef00b32e0eba41ac36c83f4988c2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA4YTkzYjMxZmFhMDQ1YmYyMmM2MjE1ZWYxMmY3ZTE1YmU3ODAxMDZhMmM0OTZiZjE1YThmNjJiZGRkMjNkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ2ZDIyM2RhZTMwYzBhZTQzNGZmNTEzZjBlYjBhZTdkNzRkNGQyOGFjOWNiMzE3M2U5MjM5Mzk1MTg1MGRjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZhYTU5YWI2YjhjOGY2YzM2ODBmMWJmNGVlMGNiNzc5ZTZmMmExZjE2MmY2MWU3YzU1MGI1NDA5Yjc1N2IwYyJ9"
+        },
+        {
+          "resource": "repo://src/usage.ts#L55-L55",
+          "version": "repo-lines-v1:sha256:aff6e96aea02e535a8a9fbed2952f8bffba2dd3304038ac8b6bb76ead26d7426:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZmNmU5NmFlYTAyZTUzNWE4YTlmYmVkMjk1MmY4YmZmYmEyZGQzMzA0MDM4YWM4YjZiYjc2ZWFkMjZkNzQyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZmNmU5NmFlYTAyZTUzNWE4YTlmYmVkMjk1MmY4YmZmYmEyZGQzMzA0MDM4YWM4YjZiYjc2ZWFkMjZkNzQyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNmMzgyYWQ0MmFkZWNiNTU1MmNhNWRiMGQ5YWM0MTA1YTRlMDY2MDIwMWI5YTExZjFiOGQ3YjNkN2JhOGJjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQyZjU5YzBhYzY3MmRiNGQ4OTVlZDk0ZWM5NTQ2YTZmMTFiNWJhMGE0YjA0MzJlOTIzNjY0YjkyYjNmM2I5NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_93ae0e45c9924dd2b4020d749124adb1",
+      "statement": "Time windows are today (local-midnight anchored) and rolling 7d/30d; the window's sinceMs participates in the cache key.",
+      "evidence": [
+        {
+          "resource": "repo://src/usage.ts#L23-L76",
+          "version": "repo-lines-v1:sha256:095485d4bebd7286522900aa25f85614163be66a437134b094912b982efcdb02:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MmU5YjY3OTdmMDczYmY2MGZlNTVkYmZmYjAwMTAwYmUxOWNlNGNhNzU1ZmFkN2RiNWQzYmNjMzBiNGZjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmY2NmOTVmZjM0M2Y2MDA4OWZmZTI0Mjg4ZTYwZDg2MmI2YmYyOTA4M2E0NTg2ZDBhNDUxNzc2MjA3MzU2ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZDdhMmU2N2U5OGY2NWY5OTdkOWViMzA3ODU0NDA1ZTA4YWNjYmI4NzM1MGExNGVhZmIyYWNmY2JjNjNmNDEifQ"
+        },
+        {
+          "resource": "repo://src/usage.ts#L300-L304",
+          "version": "repo-lines-v1:sha256:513049df3d7edc96e11ebb644c3e12e86e149d776d498fd0aef2d2ac1155d61c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFlYTQyN2U4NzNhM2VmMmVhYmUzZTFmN2U2NGY1N2YxYmI0YmNhZWI1YzUzNzdhN2QwZDhiYTBhNmM0NmI5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTgyNmE5NDk5NzEyYmQxNzk0MjRlNTgxZmNiN2MyM2U4Y2EyYjE2ODRkNTBjNDliYzRlZDk4ZmMyMGRlYzJkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWI5MzcxY2U2NjljMjI0YzFiNmVmNTc2ZThiYTFkZWU4ODFjOWJlNzkyNzAwZjQ0YjRmOWRkYjQ4ODY1MWQyNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2a125c900a545a38c8ff5f6e435c88d",
+      "statement": "The per-window result cache is keyed by dbPath plus the max mtime of the db and its -wal file — watching the WAL is required because WAL-mode commits land there first — so unchanged data never touches SQLite.",
+      "evidence": [
+        {
+          "resource": "repo://src/usage.ts#L186-L204",
+          "version": "repo-lines-v1:sha256:eacb7a3dc7aabe6510838311cb5e85ca26e51e31b63befaf8d84dc53db3449eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OTNhMDg1OWMwMzRmYmUyMjZmOTYyMWMxMDkwY2UxZjIwOWQ3ZDUwNjg2ZTk1YWM2YmE1Nzc5OTVhMTA4NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjY2FmZTgzZTQ4OTRmYmEyNTc0OGU5Mjc1MWVlZGE1NjVlYzUyZjQxMjkwNDRhMWIwMDYxZmE1MTAzNGYzYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiMTNjMzY4YTQ0OGEwNTY5NTRlZmRmMmRkMTMyNTUwZDU5NDY1ZTdkMzQxMTgyNjdhY2Y5YzgyNThmYTNkYzcifQ"
+        },
+        {
+          "resource": "repo://src/usage.ts#L4-L6",
+          "version": "repo-lines-v1:sha256:dde5f61e901bfc904542a8d0b291e1ab9a207addf40e02a72353a13eb7968559:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJiZDlmYjg5ODEyNDFhNjYyZTJhZGE4MzBhNmU2MTNlYjcxMWQwOTQ2NmQ0ODA3ODZmMWNkYTVhMDY2YWFkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhhZmUyMzc3ZDliM2ZmZDc3YTk4NDI0ZGExNGIzNTcwMGUzZmEyODFmZDA0ODJmNmY3MTY4YWI2NzYxNjk2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTMxZjhkOTVkZDA4NTM2NTE0MDRmYjhmMTYyNzlmZjE0NDNkMzZlYjY5ZDViYzc3MzZhYjU2MDQ5N2UxNWRhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQ4ZWMyNjg2NGFkYjY4MDhjYjBiNjJhMjBmMWQ1N2VjZDc0NzY5ZDdiNWVkZjg1MTc2MjdhYjNmMzk4Y2NhNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_34e436040c074e76a5520b38801cd55f",
+      "statement": "Connections are a per-path lazy singleton; failed queries drop the connection and retry once on a fresh handle before returning query-error, self-healing stale or bad connections.",
+      "evidence": [
+        {
+          "resource": "repo://src/usage.ts#L165-L186",
+          "version": "repo-lines-v1:sha256:f7f687da407f4d89bc333d6302da1c9735b657da9923089a6a88e39050ad77f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNGZlMjIzYzlkMGNmZDIxMjY2ZjBiNDhmYTFkNzFkNmNiYTI1NzljMGE3OTU5NDExN2I0OWFhODZkMWVkZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5NTUzOGJhNzAxMGNmNTJiMmUyMGU3Y2E2MjQ4MDdmNmQxOWQzY2U0YWRmYThmOTM0ZjhjMTg4YmViN2JlZTgifQ"
+        },
+        {
+          "resource": "repo://src/usage.ts#L306-L322",
+          "version": "repo-lines-v1:sha256:1f7a40af54e54d849dbfbccb70e0a02ae4ff6572c078d6c94d14d273cd766b31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MDM3ZTMxZjRiNDdhM2U5NDAzNDAzNGEyODc2Y2I1ZDI1NzQ5MzQzNmJkMmNlN2Y5YjFjNzUxODU0MzNiNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYjVlYzg4ZGQ3MjBkOTM2Y2Y3YTJlMTRlNGU3ZDE0YWEyNjIyN2M4MDFjMGVmMTk4NDUwMzc0M2JiZDRmM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1NDFjZWQ5NjY3ZmI3MzBiNWNkYTVjNGQ5YzVkNDA5NDA5ZWNkMDNkYjEwNWI5NWQ2Mjc4YWM2YTZiNmFiYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmMzkyZTJhOWU3ZDYzZDA4ODgyMzZmZjVjYjM2NGI5NGQyYmNkZGRhNDc3Y2M3N2JjOWIxYjczNTc2OTMzYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0620be6849d40d5a2df4a0c7a4c4512",
+      "statement": "collectUsageStats never throws: every outcome maps to one of five statuses (ok, empty, engine-missing, db-missing, query-error), with error shapes carrying zeroed totals so the panel shows '--' and the dialog shows the resolved path, remediation hints, and click-to-retry on query errors.",
+      "evidence": [
+        {
+          "resource": "repo://src/dialogs.tsx#L681-L734",
+          "version": "repo-lines-v1:sha256:20e9b5e992b0f2b79e1dff7743f2e6f342975371f5ace41b47573bf5974dc850:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1OTU0NTJmODg4MTdhYmNhODY3MmM0NGU3NzNiMWJlN2RkOTFlZDI4M2E4N2FjNDhiZGU3MDFjYzY2MDM3NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MjBkNjYxODhlOWMzYzdmOWMxZGEwN2U2ODVlZDVjNDM1YjQwYmQyNmU0OTY4MjgxODc0ZjRhZDhlYjdkNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhYTU3MzQ4MDk0ODE3NTZmZjJmYzM2Y2M4ZmU0OTc4MjhlZDRjYjU0OWZhODEzNGQzM2Y0ZWQ0OWRjMDQ0N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlZDI5NTU5NWI0Y2U3NGFiYjUxZTJiOTMwNGQxYmQxMDQ5NWIzZDQ2ODA5MjZkNjljN2Q4ODIwOWIyNGYwMWYifQ"
+        },
+        {
+          "resource": "repo://src/usage.ts#L274-L323",
+          "version": "repo-lines-v1:sha256:a8b4cfb5d13d8e057587fe4fe5bf78d8600a0ac93c580cc245f2569dcad65895:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjZjYzJjMDNkN2NjYmY3MjczYmZiMDlhM2ZjZTYzMGU2Mjk3ZDE0MWQ4NzcyNzJkYWJhMTVjMGUwODc5NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxN2FkZGEzOTc5MzIzMzEyN2MzMjllNGIzZjQzZjdmNjBkM2IzZTIxNTE1NzJiMmYxZWZmMjkwNzRhNDkxNjAifQ"
+        },
+        {
+          "resource": "repo://src/usage.ts#L47-L58",
+          "version": "repo-lines-v1:sha256:1ffdd524a05d14558c7b8778e23eea867fe8156a216813b701a64757709dd78f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YWFmMmNhMjUxYzA3ZGZkMWY2NWExZjIyZTRmNmI0YzU1ZDJlODQ2ZDMzOTRkOWIwZWJkN2I4ZGMyZDRiNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0YTBkNGVlYjk3MmU1MzM0ZTQyZGExNTdkZTA4NDM2YWNiMWU1N2Y5MzU4ZTM5NzIwNjcxYjE3YTFlZGQ5YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMTNmOWI1NDM2NmU4MTMyNmNiOWJhNmFkNGVlY2UyNTRmYjQwZjdiNDk0YjlkZjEyNjlhMzVkMDJiMmQzMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f419bbf5d584668a260c458427b5022",
+      "statement": "The UsageDialog owns its window state (default today) and calls collectUsageStats itself; its v2 layout uses native flex primitives with zero ASCII padding so CJK width drift cannot break rows, and shows a Top-10 model table plus an aggregated other-models row.",
+      "evidence": [
+        {
+          "resource": "repo://src/dialogs.tsx#L570-L586",
+          "version": "repo-lines-v1:sha256:cb7b9b2b07ff8b9dc2d893462725365a576a9b9ee62a3ccb6f313cb4255c721f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NzFmZDczZjFlNTE5ZDU1Y2E4N2QxMTk1Y2RhZmIwY2JmOWRmMzQzOTQ5YTQxY2ViYjY3ZmIwN2FjMWZkNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NTkzNmY4NDZkM2E5OTM4YjQ1N2Y5NWFkNTg2NWIyZTMxN2YyMDA4NGQyZjFlMGMyNTI1MWU5NzkzMmY5MWYifQ"
+        },
+        {
+          "resource": "repo://src/dialogs.tsx#L645-L660",
+          "version": "repo-lines-v1:sha256:c251eee6bdfefe6aa47f6d381dced0da996529ccdc8da68afd0540a88a854964:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlOWQ2NDk2MWU1YTIyZGZjY2E2YmNlMmNlMDg4YjY1MGUxNWU2NTM2Y2U3MzJkNzgyYTI4ZWNiM2ZiMDNkZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzUyNTg5YzM0ZDNjNjA2ODU5MzFiNmVjYzRkNTA5OTFhN2M1NmM4ZmJhMjg5NDExNDY1NzY5MDI3MmNhYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzOGU5ZGM0ODdmYTVkN2E5MmNkYjdiZGZmNjc5YmZhNzk1ODk2NWUwYWFjMGJkY2QyNGIyNGQ4ZTM5YjYyZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNGJiZWUzYmYzZDMwZWYwMTkzN2YwZDJiYTU4YTlkMjY1ZWNjODAzNjU1Mzg4ZGY3MWU4YzVjODU3YmY0NDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d405aef67b224a30bb3c13ba93e7646b",
+      "statement": "The panel entry row displays the today window's total tokens recomputed on the usage tick, with fmtUsageTokens adding a G tier because 30-day totals can exceed one billion.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.tsx#L492-L496",
+          "version": "repo-lines-v1:sha256:3aefa18b6afd74f82e9c0910c0d9a4d4c0056099aed78f467084aeb2e1e3ff5c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU2Yjg4Y2YzYjM2NTQ3MjFhMjg1MWE5NGNjMmExMTgzM2Y3M2EyZmEyZWE0MWQ1ODg2NTQ4MzIzZGNiYmUzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIzNTI1ODljMzRkM2M2MDY4NTkzMWI2ZWNjNGQ1MDk5MWE3YzU2YzhmYmEyODk0MTE0NjU3NjkwMjcyY2FjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZkYzc1Y2M4MDNiZjI5OTg3YmZmZTRmMzA5MDkxYzNiMmFhNTE3Y2E2MjNkYjJkZDllNmZjOTBiNTdjOTFlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU2OGY2N2EwMGM5MjY4ZjUxZWQwZTdiYjBlZjVkMDE3NjQzODgyM2VlZmRlNWExYTU4ZjA0OTAwMmJmYWZlYyJ9"
+        },
+        {
+          "resource": "repo://src/usage.ts#L325-L329",
+          "version": "repo-lines-v1:sha256:f533f7bd932e7e22e99f43b8b718820f5961ca76c1d0b8dbf6f216b73c09fcba:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRiZDU2ZjlhNTFkNDk4YTFiMDYxYmFlOWI5NGY2ZWNlYzJjMTAxZjdmMGQyMGZmNGUzZTJiOGZmZjljM2RkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjM1ZjdhZTUxMDU0MTkyZGFkODZjOTY0ZGUwM2UyZTRmYjRhZjQwMWMzMDM5MjhhZjJmZDMzNWJlMmE1YjkzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.6.0",
+    "at": "2026-09-28T11:14:57.805Z"
+  }
+}
