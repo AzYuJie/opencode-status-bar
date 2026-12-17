@@ -2,11 +2,11 @@
 // 缓存命中率统计（移植自 opencode-visual-cache，弹窗增强版）
 // 口径：hitRate = cacheRead / (input + cacheRead + cacheWrite)（业界总命中率，
 // 分母含缓存写）。总量优先取 Session 聚合字段（数据库级，不受 sync 层截断），
-// 旧版 SDK 无聚合字段时降级为 assistant 消息遍历累加。
+// 聚合值为 0 时降级为 assistant 消息遍历累加。
 // 弹窗指标：会话/单消息双命中率、趋势 delta、步数、成本与模型单价。
 // ---------------------------------------------------------------------------
 
-import type { TuiPluginApi } from "@opencode-ai/plugin/tui"
+import type { Context } from "@opencode/plugin/tui/plugin"
 
 export interface ModelPricing {
   in: number // $ / Mtok
@@ -46,22 +46,16 @@ function hitOf(t: { input?: number; output?: number; cache?: { read?: number; wr
   return (num(t.cache?.read) / denom) * 100
 }
 
-export function collectCacheStats(api: TuiPluginApi, sessionID?: string): CacheStats {
+export function collectCacheStats(ctx: Context, sessionID?: string): CacheStats {
   if (!sessionID) return EMPTY
   try {
-    const session = api.state.session.get(sessionID) as
-      | {
-          tokens?: { input?: number; output?: number; cache?: { read?: number; write?: number } }
-          cost?: number
-          model?: { providerID?: string; id?: string }
-        }
-      | undefined
+    const session = ctx.data.session.get(sessionID)
 
     let input = num(session?.tokens?.input)
     let read = num(session?.tokens?.cache?.read)
     let write = num(session?.tokens?.cache?.write)
     let output = num(session?.tokens?.output)
-    const fallback = session?.tokens == null
+    const fallback = input + read + write + output === 0
 
     // 消息遍历：fallback 时累加总量；同时收集单消息指标（last/trend/steps/lastCost）
     let stepCount = 0
@@ -69,16 +63,13 @@ export function collectCacheStats(api: TuiPluginApi, sessionID?: string): CacheS
     let prevHit: number | undefined
     let lastCost: number | undefined
     if (fallback) input = read = write = output = 0
-    const msgs = api.state.session.messages(sessionID) as unknown as Array<{
-      role?: string
-      cost?: number
-      tokens?: { input?: number; output?: number; cache?: { read?: number; write?: number } }
-    }>
-    for (const msg of msgs ?? []) {
-      if (msg?.role !== "assistant") continue
+    const msgs = ctx.data.session.message.list(sessionID) ?? []
+    for (const msg of msgs) {
+      if (msg?.type !== "assistant") continue
+      const t = (msg as { tokens?: { input?: number; output?: number; cache?: { read?: number; write?: number } } }).tokens
+      const cost = (msg as { cost?: number }).cost
       stepCount++
-      if (typeof msg.cost === "number") lastCost = msg.cost
-      const t = msg.tokens
+      if (typeof cost === "number") lastCost = cost
       if (!t) continue
       if (fallback) {
         input += num(t.input)
@@ -110,12 +101,9 @@ export function collectCacheStats(api: TuiPluginApi, sessionID?: string): CacheS
     const pid = session?.model?.providerID
     const mid = session?.model?.id
     if (pid && mid) {
-      for (const provider of api.state.provider as unknown as Array<{
-        id?: string
-        models?: Record<string, { cost?: { input?: number; cache?: { read?: number; write?: number } } }>
-      }>) {
-        if (provider?.id !== pid) continue
-        const cost = provider.models?.[mid]?.cost
+      for (const model of ctx.data.location.model.list() ?? []) {
+        if (model?.providerID !== pid || model?.id !== mid) continue
+        const cost = model.cost?.find((c) => !c.tier) ?? model.cost?.[0]
         if (cost) {
           pricing = { in: num(cost.input), read: num(cost.cache?.read), write: num(cost.cache?.write) }
           if (pricing.in > pricing.read && read > 0) {

@@ -1,22 +1,22 @@
 // ---------------------------------------------------------------------------
 // 子代理调用监控（移植自 opencode-subagent-magazine，含三层兜底修复版）
-// 主检测：message.part.updated 中 subtask part + task/delegate 类 ToolPart
-// 兜底①scan+merge：插件加载/会话切换时从消息 parts 重建条目（事件错过不丢数据）
-// 兜底②500ms 轮询：running 条目的 tokens/model/todo 实时刷新 + reconcile 自愈
+// 主检测：session.message.content.updated 事件中的 task/delegate 类 ToolContent
+// 兜底①scan+merge：插件加载/会话切换时从消息 content 重建条目（事件错过不丢数据）
+// 兜底②500ms 轮询：running 条目的 tokens/model 实时刷新 + reconcile 自愈
 // 兜底③僵尸回收：无 sessionId / 子会话已不存在的 running 超 30min 强制终态
 // ── 持久化（跨视图切换 / 组件重建 / 重启存活）──
 // 层1 globalEntryCache：模块级内存缓存，按所属会话分桶，组件卸载不清
-// 层2 KV（api.kv）：磁盘持久化，Record<sid, { ts, entries }>
+// 层2 storage.store（宿主插件存储）：磁盘持久化，Record<sid, { ts, entries }>
 //   · 事件驱动变更才落盘：running→终态迁移立即 flush，常规变更 200ms debounce
 //   · scan 重建不落盘（启发式状态不持久化，重启后重新评估）
 //   · TTL 默认 3 天（config subagent.ttlDays，0 = 永久），会话访问自动续期
-// 事件路由：按 part.sessionID 精确归属到派生会话的桶（后台任务跨视图更新）
-// child sessionID 取自 ToolState.metadata（ToolPart.sessionID 是父会话）
+// 事件路由：按事件 data.sessionID 精确归属到派生会话的桶（后台任务跨视图更新）
+// child sessionID 取自 ToolContent.state.metadata（running 态即可出现）
 // 状态机：running →（子会话 idle → done）/（子会话 error → error）
 // debug 埋点：/tmp/opencode-status-bar-debug.log（[subagent] 前缀）
 // ---------------------------------------------------------------------------
 
-import type { TuiPluginApi } from "@opencode-ai/plugin/tui"
+import type { Context } from "@opencode/plugin/tui/plugin"
 import { untrack } from "solid-js"
 import { appendFileSync } from "node:fs"
 
@@ -35,23 +35,28 @@ export interface SubEntry {
   startedAt: number
   endedAt?: number
   model?: string
-  todoDone?: number
-  todoTotal?: number
 }
 
-/** 会派生子代理的内置工具名（与 magazine 同源） */
-const SUBAGENT_TOOLS = new Set(["task", "delegate", "call_omo_agent"])
+/** 会派生子代理的内置工具名 */
+const SUBAGENT_TOOLS = new Set(["task", "subagent", "delegate", "call_omo_agent"])
 
 // ── 层1 模块级缓存：跨 tracker 实例（组件卸载/重建）存活，按所属会话分桶 ──
 // 注意：不属于任何 tracker 实例，dispose 不清除
 const globalEntryCache = new Map<string, Map<string, SubEntry>>()
 
-// ── 层2 KV 持久化（key 与 index.tsx 的 KV_PREFIX 保持一致）──
-const KV_SESSION_KEY = "status_bar.subagent.sessions"
-
-interface SessionRecord {
+// ── 层2 持久化（storage store 形状）──
+export interface SessionRecord {
   ts: number // 最后访问时间（TTL 续期依据）
   entries: SubEntry[]
+}
+
+export interface SubagentStore {
+  sessions: Record<string, SessionRecord>
+}
+
+export interface SubagentPersistence {
+  data: SubagentStore
+  mutate: (mutation: (draft: SubagentStore) => void) => Promise<void>
 }
 
 const DEBUG_LOG = "/tmp/opencode-status-bar-debug.log"
@@ -70,20 +75,26 @@ function oneLine(s: string): string {
   return s.replace(/\s+/g, " ").trim()
 }
 
-interface MsgTokens {
-  input?: number
-  output?: number
-  cache?: { read?: number; write?: number }
+/** 消息 content 中的工具项（结构化视图，兼容事件与消息遍历两种来源） */
+interface ToolContentLike {
+  type: "tool"
+  id: string
+  name: string
+  state?: {
+    status?: string
+    input?: unknown
+    metadata?: Record<string, unknown>
+  }
 }
 
 /** 子会话 token 明细（总量 + in/out 拆分，供详情展示） */
 function readChildTokenDetail(
-  api: TuiPluginApi,
+  ctx: Context,
   sid?: string,
 ): { total: number; input: number; output: number } | undefined {
   if (!sid) return undefined
   try {
-    const t = (api.state.session.get(sid) as { tokens?: MsgTokens } | undefined)?.tokens
+    const t = ctx.data.session.get(sid)?.tokens
     if (!t) return undefined
     const input = t.input ?? 0
     const output = t.output ?? 0
@@ -94,65 +105,55 @@ function readChildTokenDetail(
   }
 }
 
-function readChildTokens(api: TuiPluginApi, sid?: string): number | undefined {
-  return readChildTokenDetail(api, sid)?.total
+function readChildTokens(ctx: Context, sid?: string): number | undefined {
+  return readChildTokenDetail(ctx, sid)?.total
 }
 
-function readChildModel(api: TuiPluginApi, sid?: string): string | undefined {
+function readChildModel(ctx: Context, sid?: string): string | undefined {
   if (!sid) return undefined
   try {
-    const msgs = api.state.session.messages(sid) as unknown as Array<{ role?: string; modelID?: string }>
-    for (let i = (msgs?.length ?? 0) - 1; i >= 0; i--) {
+    const msgs = ctx.data.session.message.list(sid) ?? []
+    for (let i = msgs.length - 1; i >= 0; i--) {
       const m = msgs[i]
-      if (m?.role !== "assistant") continue
-      return m.modelID ? String(m.modelID) : undefined
+      if (m?.type !== "assistant") continue
+      const model = (m as { model?: { id?: string } }).model
+      return model?.id ? String(model.id) : undefined
     }
   } catch {}
   return undefined
 }
 
-function readChildTodo(api: TuiPluginApi, sid?: string): { done: number; total: number } | undefined {
-  if (!sid) return undefined
-  try {
-    const todos = api.state.session.todo(sid) as unknown as Array<{ status?: string }> | undefined
-    if (!todos || todos.length === 0) return undefined
-    return { done: todos.filter((t) => t.status === "completed").length, total: todos.length }
-  } catch {
-    return undefined
-  }
-}
-
 /** 子会话是否已结束（reconcile 兜底依据） */
-function isSessionIdle(api: TuiPluginApi, sid: string): boolean {
+function isSessionIdle(ctx: Context, sid: string): boolean {
   try {
-    return String((api.state.session.status(sid) as { type?: string } | undefined)?.type ?? "") === "idle"
+    return ctx.data.session.status(sid) === "idle"
   } catch {
     return false
   }
 }
 
 /** 会话是否可查（KV 恢复条目的子会话可能已不存在，如重启/跨项目） */
-function sessionExists(api: TuiPluginApi, sid: string): boolean {
+function sessionExists(ctx: Context, sid: string): boolean {
   try {
-    return api.state.session.get(sid) !== undefined
+    return ctx.data.session.get(sid) !== undefined
   } catch {
     return false
   }
 }
 
 /** 会话的 agent 名（settle 兜底匹配依据） */
-function sessionAgentOf(api: TuiPluginApi, sid: string): string | undefined {
+function sessionAgentOf(ctx: Context, sid: string): string | undefined {
   try {
-    return (api.state.session.get(sid) as { agent?: string } | undefined)?.agent
+    return ctx.data.session.get(sid)?.agent
   } catch {
     return undefined
   }
 }
 
 /** 会话的父会话 ID（跨视图路由依据：子代理事件归属到派生它的会话） */
-function parentOf(api: TuiPluginApi, sid: string): string | undefined {
+function parentOf(ctx: Context, sid: string): string | undefined {
   try {
-    return (api.state.session.get(sid) as { parentID?: string } | undefined)?.parentID
+    return ctx.data.session.get(sid)?.parentID
   } catch {
     return undefined
   }
@@ -161,21 +162,21 @@ function parentOf(api: TuiPluginApi, sid: string): string | undefined {
 export interface SubagentTracker {
   /** 当前面条目快照（running 优先，其余按启动时间倒序） */
   entries: () => SubEntry[]
-  /**
-   * 从指定会话的消息历史重建条目（事件错过兜底；初始/切会话时调用）。
-   * forcePreload：强制重新预载持久化条目（重启后 kv/state ready 时重跑用——
-   * 此时 sessionID 未变，默认「会话切换才预载」的条件不会触发，KV 数据进不来）
-   */
-  scan: (sessionID?: string, opts?: { forcePreload?: boolean }) => void
+  /** 从指定会话的消息历史重建条目（事件错过兜底；初始/切会话时调用） */
+  scan: (sessionID?: string) => void
   /** 条目变化订阅（面板据此触发重渲），返回退订函数 */
   onChange: (fn: () => void) => () => void
   dispose: () => void
 }
 
-export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: number }): SubagentTracker {
+export function createSubagentTracker(
+  ctx: Context,
+  persistence: SubagentPersistence,
+  opts?: { ttlDays?: number },
+): SubagentTracker {
   const ttlDays = opts?.ttlDays ?? 3
   const TTL_MS = ttlDays > 0 ? ttlDays * 24 * 60 * 60_000 : 0
-  dbg(`tracker created (kv.ready=${String((api.kv as { ready?: boolean })?.ready)} state.ready=${String((api.state as { ready?: boolean })?.ready)})`)
+  dbg("tracker created")
 
   // 当前视图的桶及其归属会话；切换会话时整体换引用（各会话状态独立，不互相污染）
   let currentSid: string | undefined
@@ -183,18 +184,19 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
   const listeners = new Set<() => void>()
   const notify = () => listeners.forEach((l) => l())
 
-  // ── 层2 KV 持久化 ──
+  // ── 层2 持久化 ──
   const loadAll = (): Record<string, SessionRecord> => {
     try {
-      const parsed = JSON.parse(String(api.kv.get(KV_SESSION_KEY, "{}")))
-      return parsed && typeof parsed === "object" ? (parsed as Record<string, SessionRecord>) : {}
+      return persistence.data.sessions ?? {}
     } catch {
       return {}
     }
   }
   const saveAll = (data: Record<string, SessionRecord>): void => {
     try {
-      api.kv.set(KV_SESSION_KEY, JSON.stringify(data))
+      void persistence.mutate((d) => {
+        d.sessions = data
+      })
     } catch {}
   }
   const loadFromKV = (sid: string): Map<string, SubEntry> => {
@@ -227,7 +229,7 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
   // TTL 清理（tracker 创建时执行一次；0 = 永久跳过）
   if (TTL_MS > 0) {
     try {
-      const data = loadAll()
+      const data = { ...loadAll() }
       const cutoff = Date.now() - TTL_MS
       let changed = false
       for (const sid of Object.keys(data)) {
@@ -239,14 +241,13 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
       if (changed) saveAll(data)
     } catch {}
   }
-  // kv 已就绪（热重载场景）时立即预载最近会话；未就绪（重启）由兜底④自愈补做
   bootstrapLatest()
 
   let persistTimer: ReturnType<typeof setTimeout> | undefined
   const flushSid = (sid: string, list: Map<string, SubEntry>): void => {
     if (!sid) return
     try {
-      const data = loadAll()
+      const data = { ...loadAll() }
       data[sid] = { ts: Date.now(), entries: [...list.values()] }
       saveAll(data)
     } catch {}
@@ -280,14 +281,21 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
           : Date.now()
         : prev?.endedAt),
     model: e.model ?? prev?.model,
-    todoDone: e.todoDone ?? prev?.todoDone,
-    todoTotal: e.todoTotal ?? prev?.todoTotal,
   })
+
+  /** 条目浅比较（轮询重放相同 content 时短路，避免无效重渲与落盘） */
+  function sameEntry(a: SubEntry, b: SubEntry): boolean {
+    return a.agent === b.agent && a.title === b.title && a.prompt === b.prompt &&
+      a.status === b.status && a.sessionId === b.sessionId &&
+      a.tokens === b.tokens && a.tokensIn === b.tokensIn && a.tokensOut === b.tokensOut &&
+      a.startedAt === b.startedAt && a.endedAt === b.endedAt && a.model === b.model
+  }
 
   /** upsert 到当前视图桶；persist=false 用于 scan 重建（启发式状态不落盘） */
   function upsert(e: Partial<SubEntry> & { id: string }, pOpts?: { persist?: boolean }): void {
     const prev = entries.get(e.id)
     const next = mergeEntry(prev, e)
+    if (prev && sameEntry(prev, next)) return
     entries.set(e.id, next)
     if (!currentSid) {
       notify() // 归属会话未定（mount 前的早期事件）：仅进内存，待首次 scan 归位
@@ -318,12 +326,12 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
     flushSid(ownerSid, bucket)
   }
 
-  // ── part 解析（事件与 scan 共用）──
-  // ownerSid：part 所属会话（事件取 part.sessionID 精确路由；scan 为扫描目标会话）
-  // 返回值：是否为子代理相关 part（供 scan 统计）
-  function parsePart(part: Record<string, unknown>, opts: { source: "event" | "scan"; ownerSid: string }): boolean {
+  // ── ToolContent 解析（事件与 scan 共用）──
+  // ownerSid：content 所属会话（事件取 data.sessionID 精确路由；scan 为扫描目标会话）
+  // 返回值：是否为子代理相关 content（供 scan 统计）；poll 来源不写 debug 日志（500ms 高频）
+  function parseToolContent(c: ToolContentLike, opts: { source: "event" | "scan" | "poll"; ownerSid: string }): boolean {
     const routed = Boolean(opts.ownerSid) && opts.ownerSid !== currentSid
-    const persist = opts.source === "event" // scan 重建不落盘：启发式状态不持久化，重启后重新评估
+    const persist = opts.source !== "scan" // scan 重建不落盘：启发式状态不持久化，重启后重新评估
     // 路由目标桶：非当前视图时从 cache ?? KV 取（后台会话的桶）
     const bucket = routed ? (globalEntryCache.get(opts.ownerSid) ?? loadFromKV(opts.ownerSid)) : entries
     const put = (e: Partial<SubEntry> & { id: string }): void => {
@@ -331,79 +339,57 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
       else upsert(e, { persist })
     }
 
-    // SubtaskPart（原生子任务派发，只在 spawn 时出现 → 无条件建 running）
-    if (part.type === "subtask") {
-      if (!part.id) return true
-      const id = `sub:${String(part.id)}`
-      // 终态保护：scan 重放历史 / 迟到事件不得把 done/error 条目拉回 running
-      const prevSub = bucket.get(id)
-      if (prevSub && prevSub.status !== "running") return true
-      const prompt = oneLine(String(part.prompt ?? ""))
-      put({
-        id,
-        agent: String(part.agent ?? "?"),
-        title: truncate(String(part.description || prompt), 40),
-        prompt: prompt || undefined,
-        sessionId: part.sessionID !== undefined ? String(part.sessionID) : undefined,
-        status: "running",
-        model: (part.model as { modelID?: string } | undefined)?.modelID
-          ? String((part.model as { modelID?: string }).modelID)
-          : undefined,
-      })
-      dbg(`part[${opts.source}] type=subtask id=${String(part.id).slice(-12)} agent=${String(part.agent ?? "?")} action=upsert routed=${routed}`)
-      return true
-    }
-
-    // ToolPart（task / delegate / call_omo_agent）
-    if (part.type !== "tool") return false
-    const tool = String(part.tool ?? "")
+    const tool = String(c.name ?? "")
     if (!SUBAGENT_TOOLS.has(tool)) return false
 
-    const st = part.state as Record<string, unknown> | undefined
+    const st = c.state as { status?: string; input?: unknown; metadata?: Record<string, unknown> } | undefined
     const rawStatus = String(st?.status ?? "")
     const input = st?.input as Record<string, unknown> | undefined
     const meta = st?.metadata as Record<string, unknown> | undefined
     // child sessionID：state-level metadata 注入（running 态即可出现）
+    // V2 key 为 sessionID（大写 D）；V1 为 session_id / sessionId，按序兼容
     const subSid =
-      meta?.session_id !== undefined ? String(meta.session_id)
+      meta?.sessionID !== undefined ? String(meta.sessionID)
+        : meta?.session_id !== undefined ? String(meta.session_id)
         : meta?.sessionId !== undefined ? String(meta.sessionId)
         : undefined
-    const id = `tool:${String(part.id ?? "")}`
-    dbg(`part[${opts.source}] type=tool tool=${tool} status=${rawStatus || "(empty)"} id=${String(part.id ?? "").slice(-12)} sid=${subSid ? subSid.slice(-8) : "-"} routed=${routed}`)
+    const id = `tool:${String(c.id ?? "")}`
+    if (opts.source !== "poll") dbg(`content[${opts.source}] tool=${tool} status=${rawStatus || "(empty)"} id=${String(c.id ?? "").slice(-12)} sid=${subSid ? subSid.slice(-8) : "-"} routed=${routed}`)
 
-    // pending/空：状态未知。事件流等待下一次 update；scan 时仅做超时收敛
-    // （不做消息级 token 启发式：一条 assistant 消息含多个 parts，消息有消耗不代表该 task 已完成，
-    //   活跃任务会被误判；漏事件的终态收敛由轮询 reconcile 覆盖）
-    if (rawStatus === "pending" || rawStatus === "") {
+    // streaming：输入流式传输中，状态未知。事件流等待下一次 update；scan 时仅做超时收敛
+    if (rawStatus === "streaming" || rawStatus === "") {
       if (opts.source !== "scan") return true
       const existing = bucket.get(id)
       if (existing?.status === "running" && Date.now() - existing.startedAt > STALE_MS) {
         put({ id, status: "done", endedAt: Date.now() })
-        dbg(`scan heuristic: ${id.slice(-16)} pending stale >${STALE_MS / 60_000}min → done`)
+        dbg(`scan heuristic: ${id.slice(-16)} streaming stale >${STALE_MS / 60_000}min → done`)
       }
       return true
     }
 
     // error：工具调用失败（子代理未派生）。只更新已存在条目，绝不新建
     if (rawStatus === "error") {
-      if (!part.id) return true
+      if (!c.id) return true
       if (bucket.has(id)) put({ id, status: "error" })
       return true
     }
 
     let status: SubStatus = rawStatus === "completed" ? "done" : "running"
-    // 后台任务：工具完成 ≠ 代理完成——metadata 确认有子会话则保持 running
-    if (status === "done" && (input?.run_in_background === true || input?.background === true)) {
-      if (meta?.session_id !== undefined || meta?.sessionId !== undefined) status = "running"
+    // 子代理真实状态快照（V2 metadata.status）优先：后台派生时工具立即 completed
+    // 但子代理仍在跑；快照明确给出 running/completed 时以快照为准
+    const childStatus = String(meta?.status ?? "")
+    if (childStatus === "running") {
+      status = "running"
+    } else if (childStatus === "completed") {
+      status = "done"
+    } else if (status === "done" && (input?.run_in_background === true || input?.background === true)) {
+      // 后台任务：工具完成 ≠ 代理完成——metadata 确认有子会话则保持 running
+      if (subSid !== undefined) status = "running"
     }
 
-    const agent = String((part as Record<string, unknown>).subagent_type ?? input?.subagent_type ?? input?.category ?? tool)
-    const prompt = String(input?.prompt ?? (part as Record<string, unknown>).description ?? "")
-    const desc = input?.description !== undefined ? String(input.description) : ""
-    const title = truncate(desc || oneLine(prompt), 40)
-    const model = (meta as Record<string, unknown> | undefined)?.model as { modelID?: string } | undefined
-      ? String(((meta as Record<string, unknown>).model as { modelID?: string }).modelID)
-      : undefined
+    const agent = String(input?.subagent_type ?? input?.category ?? tool)
+    const prompt = String(input?.prompt ?? input?.description ?? "")
+    const title = truncate(input?.description !== undefined ? String(input.description) : oneLine(prompt), 40)
 
     put({
       id,
@@ -412,60 +398,55 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
       prompt: oneLine(prompt) || undefined,
       sessionId: subSid,
       status,
-      model,
-      tokens: status === "running" ? readChildTokens(api, subSid) : undefined,
+      // 终态同步取 tokens/model：idle 事件错过的场景下由轮询补齐
+      tokens: readChildTokens(ctx, subSid),
+      model: status === "running" ? undefined : readChildModel(ctx, subSid),
     })
     return true
   }
 
-  // ── 兜底① scan+merge：遍历会话消息 parts 重建条目 ──
-  // untrack：隔离对 api.state.* 的读取，确保外层 createEffect 只依赖 sessionID
+  // ── 兜底① scan+merge：遍历会话消息 content 重建条目 ──
+  // untrack：隔离对 ctx.data.* 的读取，确保外层 createEffect 只依赖 sessionID
   // 会话切换时先预载该会话的持久化条目（cache 优先，KV 兜底），startedAt/终态保真
-  function scan(sessionID?: string, opts?: { forcePreload?: boolean }): void {
+  function switchBucket(sessionID: string): void {
+    currentSid = sessionID
+    entries = new Map(globalEntryCache.get(sessionID) ?? loadFromKV(sessionID))
+    // TTL 续期：有历史条目时刷新该会话访问时间
+    try {
+      const data = loadAll()
+      if (data[sessionID]?.entries?.length) {
+        saveAll({ ...data, [sessionID]: { ...data[sessionID], ts: Date.now() } })
+      }
+    } catch {}
+    notify()
+    dbg(`switch sid=${sessionID.slice(-8)} preload entries=${entries.size}`)
+  }
+
+  /** 遍历会话消息 content 解析条目（轮询与 scan 共用；source=scan 时写 debug 日志） */
+  function scanMessages(sessionID: string, source: "scan" | "poll" = "poll"): void {
+    try {
+      const msgs = ctx.data.session.message.list(sessionID) ?? []
+      let found = 0
+      for (const msg of msgs) {
+        if (msg?.type !== "assistant") continue
+        const content = (msg as { content?: unknown[] }).content
+        for (const raw of content ?? []) {
+          const c = raw as ToolContentLike
+          if (c?.type !== "tool") continue
+          if (parseToolContent(c, { source, ownerSid: sessionID })) found++
+        }
+      }
+      if (source === "scan") dbg(`scan sid=${sessionID.slice(-8)} messages=${msgs.length} subParts=${found} entries=${entries.size}`)
+    } catch (e) {
+      dbg(`scan error sid=${sessionID.slice(-8)}: ${e}`)
+    }
+  }
+
+  function scan(sessionID?: string): void {
     if (!sessionID) return
     untrack(() => {
-      if (opts?.forcePreload || sessionID !== currentSid) {
-        currentSid = sessionID
-        if (opts?.forcePreload) {
-          // ready 重扫：KV 为权威历史源；cache 可能只是窗口期事件写入的残缺桶
-          // （早期 scan 在 kv ready 前执行时，upsert 会把空桶提升进 cache），
-          // 故按 id 合并、cache 条目优先（保留更新的运行时状态），防止 KV 历史被残缺 cache 遮蔽
-          const merged = new Map(loadFromKV(sessionID))
-          for (const [id, e] of globalEntryCache.get(sessionID) ?? []) merged.set(id, e)
-          entries = merged
-        } else {
-          entries = new Map(globalEntryCache.get(sessionID) ?? loadFromKV(sessionID))
-        }
-        // TTL 续期：有历史条目时刷新该会话访问时间
-        try {
-          const data = loadAll()
-          if (data[sessionID]?.entries?.length) {
-            data[sessionID].ts = Date.now()
-            saveAll(data)
-          }
-        } catch {}
-        notify()
-        dbg(`switch sid=${sessionID.slice(-8)} force=${opts?.forcePreload ?? false} preload entries=${entries.size}`)
-      }
-      try {
-        const msgs = api.state.session.messages(sessionID) as unknown as Array<{ id?: string }>
-        let found = 0
-        for (const msg of msgs ?? []) {
-          if (!msg?.id) continue
-          let parts: Array<Record<string, unknown>> | undefined
-          try {
-            parts = api.state.part(String(msg.id)) as unknown as Array<Record<string, unknown>>
-          } catch {
-            continue
-          }
-          for (const part of parts ?? []) {
-            if (parsePart(part, { source: "scan", ownerSid: sessionID })) found++
-          }
-        }
-        dbg(`scan sid=${sessionID.slice(-8)} messages=${msgs?.length ?? 0} subParts=${found} entries=${entries.size}`)
-      } catch (e) {
-        dbg(`scan error sid=${sessionID.slice(-8)}: ${e}`)
-      }
+      if (sessionID !== currentSid) switchBucket(sessionID)
+      scanMessages(sessionID, "scan")
     })
   }
 
@@ -475,7 +456,7 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
   function pickSettleTargets(list: Map<string, SubEntry>, targetSid: string): SubEntry[] {
     const exact = [...list.values()].filter((e) => e.sessionId === targetSid && e.status === "running")
     if (exact.length > 0) return exact
-    const sAgent = sessionAgentOf(api, targetSid)
+    const sAgent = sessionAgentOf(ctx, targetSid)
     const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9-]/g, "")
     let best: SubEntry | undefined
     if (sAgent) {
@@ -500,8 +481,7 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
   function onSessionEnd(sid: string, status: SubStatus): void {
     setTimeout(() => {
       const settleOne = (e: SubEntry): Partial<SubEntry> & { id: string } => {
-        const todo = readChildTodo(api, sid)
-        const detail = readChildTokenDetail(api, sid)
+        const detail = readChildTokenDetail(ctx, sid)
         return {
           id: e.id,
           status,
@@ -509,9 +489,7 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
           tokens: detail?.total,
           tokensIn: detail?.input,
           tokensOut: detail?.output,
-          model: e.model ?? readChildModel(api, sid),
-          todoDone: todo?.done,
-          todoTotal: todo?.total,
+          model: e.model ?? readChildModel(ctx, sid),
           endedAt: Date.now(),
         }
       }
@@ -525,7 +503,7 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
       if (targets.length > 0) notify()
 
       // B. 跨视图：子代理派生自其他会话（后台任务）时，在其所属桶内同样收敛并落盘
-      const ownerSid = parentOf(api, sid)
+      const ownerSid = parentOf(ctx, sid)
       if (ownerSid && ownerSid !== currentSid) {
         try {
           const bucket = globalEntryCache.get(ownerSid) ?? loadFromKV(ownerSid)
@@ -541,34 +519,31 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
     }, 150)
   }
 
-  // ── 兜底② 轮询：running 条目实时刷新 + reconcile 自愈 + ③僵尸回收 ──
+  // ── 兜底② 轮询：消息扫描（发现+刷新）+ reconcile 自愈 + ③僵尸回收 ──
+  // V2 实时事件流无 part 级推送（session.message.content.updated 仅在持久化总线），
+  // 新条目发现与 running 数据刷新统一由本轮询驱动（data 层为宿主内存缓存，遍历开销低）
   const POLL_MS = 500
   const STALE_MS = 30 * 60_000
   // ── 兜底④ 启动自愈（前 30s，每 2s 一次）：重启/热重载时序竞态下 effect 可能漏扫
-  // （实证：插件热重载风暴后新实例无 scan，内存空而 KV 有数据，面板 item 消失）——
   // ④a 无归属会话（home 视图期间重建）→ bootstrap 预载最近会话桶；
-  // ④b scan 过但预载落空（kv ready 前的窗口期）→ KV 就绪后 force 重预载。30s 后停止
+  // ④b scan 过但预载落空 → force 重预载。30s 后停止
   let healTicks = 0
   const pollTimer = setInterval(() => {
     try {
+      if (currentSid) scanMessages(currentSid)
       if (healTicks < 60 && ++healTicks % 4 === 0) {
         if (!currentSid) {
           bootstrapLatest()
-        } else if (entries.size === 0) {
-          try {
-            if (api.kv.ready && (loadAll()[currentSid]?.entries?.length ?? 0) > 0) {
-              dbg(`self-heal: sid=${currentSid.slice(-8)} empty in-memory but KV has data → force preload`)
-              scan(currentSid, { forcePreload: true })
-            }
-          } catch {}
+        } else if (entries.size === 0 && (loadAll()[currentSid]?.entries?.length ?? 0) > 0) {
+          dbg(`self-heal: sid=${currentSid.slice(-8)} empty in-memory but KV has data → force preload`)
+          scan(currentSid)
         }
       }
       let changed = false
       for (const e of entries.values()) {
         if (e.status !== "running") continue
         // ③ 僵尸回收：无 sessionId，或子会话已不存在（KV 恢复场景）且超时 → 强制收敛
-        // （正常任务 metadata 很快写入；state sync 未就绪时查不到会话，有 30min 保护不会误杀）
-        if (!e.sessionId || !sessionExists(api, e.sessionId)) {
+        if (!e.sessionId || !sessionExists(ctx, e.sessionId)) {
           if (Date.now() - e.startedAt > STALE_MS) {
             upsert({ id: e.id, status: "done", endedAt: Date.now() })
             changed = true
@@ -578,31 +553,29 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
         }
         const sid = e.sessionId
         // reconcile：子会话实际已 idle 但 idle 事件丢失 → 补终态
-        if (isSessionIdle(api, sid)) {
-          const detail = readChildTokenDetail(api, sid)
+        if (isSessionIdle(ctx, sid)) {
+          const detail = readChildTokenDetail(ctx, sid)
           upsert({
             id: e.id,
             status: "done",
             tokens: detail?.total,
             tokensIn: detail?.input,
             tokensOut: detail?.output,
-            model: e.model ?? readChildModel(api, sid),
+            model: e.model ?? readChildModel(ctx, sid),
             endedAt: Date.now(),
           })
           changed = true
           dbg(`reconcile: ${e.id.slice(-16)} sid=${sid.slice(-8)} idle → done`)
           continue
         }
-        // 数据刷新：tokens / todo / model
-        const detail = readChildTokenDetail(api, sid)
-        const todo = readChildTodo(api, sid)
-        const model = e.model ?? readChildModel(api, sid)
+        // 数据刷新：tokens / model
+        const detail = readChildTokenDetail(ctx, sid)
+        const model = e.model ?? readChildModel(ctx, sid)
         if (
           (detail !== undefined && detail.total !== e.tokens) ||
-          (todo && (todo.done !== e.todoDone || todo.total !== e.todoTotal)) ||
           (model && model !== e.model)
         ) {
-          upsert({ id: e.id, tokens: detail?.total, tokensIn: detail?.input, tokensOut: detail?.output, model, todoDone: todo?.done, todoTotal: todo?.total })
+          upsert({ id: e.id, tokens: detail?.total, tokensIn: detail?.input, tokensOut: detail?.output, model })
           changed = true
         }
       }
@@ -610,20 +583,18 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
     } catch {}
   }, POLL_MS)
 
-  // 事件路由：part.sessionID = 派生该子代理的会话（Part 类型自带字段，SDK 确认）。
-  // 后台任务的事件精确归属到其会话的桶，不污染当前视图；取不到时落当前视图兜底
-  const offPart = api.event.on("message.part.updated", (e: { properties?: { part?: Record<string, unknown> } }) => {
-    const part = (e.properties as Record<string, unknown> | undefined)?.part as Record<string, unknown> | undefined
-    if (!part) return
-    const ownerSid = String(part.sessionID ?? currentSid ?? "")
-    parsePart(part, { source: "event", ownerSid })
-  })
-  const offIdle = api.event.on("session.idle", (e: { properties?: { sessionID?: string } }) => {
-    const sid = String(e.properties?.sessionID ?? "")
+  // 事件路由：终态收敛（子会话 idle/error）。发现与刷新由轮询驱动（V2 实时流无 part 级推送）；
+  // 后台任务的事件精确归属到其会话的桶，不污染当前视图
+  const offIdle = ctx.data.on("session.idle", (e) => {
+    const sid = String(e.data?.sessionID ?? "")
     if (sid) onSessionEnd(sid, "done")
   })
-  const offErr = api.event.on("session.error", (e: { properties?: { sessionID?: string } }) => {
-    const sid = String(e.properties?.sessionID ?? "")
+  const offFail = ctx.data.on("session.execution.failed", (e) => {
+    const sid = String(e.data?.sessionID ?? "")
+    if (sid) onSessionEnd(sid, "error")
+  })
+  const offIntr = ctx.data.on("session.execution.interrupted", (e) => {
+    const sid = String(e.data?.sessionID ?? "")
     if (sid) onSessionEnd(sid, "error")
   })
 
@@ -645,7 +616,7 @@ export function createSubagentTracker(api: TuiPluginApi, opts?: { ttlDays?: numb
       if (currentSid) flushSid(currentSid, entries)
       clearTimeout(persistTimer)
       clearInterval(pollTimer)
-      offPart(); offIdle(); offErr()
+      offIdle(); offFail(); offIntr()
       listeners.clear()
     },
   }

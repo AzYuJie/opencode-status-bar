@@ -1,10 +1,6 @@
-import type { Plugin, PluginModule } from "@opencode-ai/plugin"
+import { Plugin } from "@opencode/plugin"
 
-const server: Plugin = async () => ({})
-
-const mod: PluginModule = {
+export default Plugin.define({
   id: "opencode-status-bar",
-  server,
-}
-
-export default mod
+  setup() {},
+})

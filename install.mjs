@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 
 /**
- * opencode-status-bar 安装脚本
+ * opencode-status-bar 安装脚本（OpenCode V2）
  *
- * 配置 ~/.config/opencode/tui.jsonc（或 tui.json）加载 TUI 侧边栏插件。
- * 同时将插件添加到 opencode.jsonc 以保持向前兼容。
+ * TUI 插件写入 ~/.config/opencode/tui.jsonc 的 plugin 数组
+ * （opencode 2.x 的 TUI 宿主仍从此文件读取插件列表）；
+ * server 端插件同步写入 opencode.jsonc 的 plugins。
  */
 
 import { readFile, writeFile, mkdir, access } from "node:fs/promises"
 import { constants } from "node:fs"
 import { homedir, platform } from "node:os"
-import { join, dirname } from "node:path"
+import { join } from "node:path"
 
 const PLUGIN_SPEC = "opencode-status-bar"
 
@@ -36,12 +37,23 @@ function formatJSONC(obj) {
   return JSON.stringify(obj, null, 2) + "\n"
 }
 
-function mergePlugin(existing, spec) {
-  const plugins = existing.plugin ?? []
-  if (plugins.some((p) => (typeof p === "string" ? p : p[0]) === spec)) {
+/** plugin 数组（tui.json）：字符串或 [spec, options]，按 spec 判重 */
+function mergePlugin(cfg, spec) {
+  const plugins = Array.isArray(cfg.plugin) ? cfg.plugin : []
+  if (plugins.some((p) => (typeof p === "string" ? p : p?.[0]) === spec)) {
     return false
   }
-  existing.plugin = [...plugins, spec]
+  cfg.plugin = [...plugins, spec]
+  return true
+}
+
+/** plugins 数组（opencode.json）：字符串或 { package }，按 spec 判重 */
+function mergePlugins(cfg, spec) {
+  const plugins = Array.isArray(cfg.plugins) ? cfg.plugins : []
+  if (plugins.some((p) => (typeof p === "string" ? p : p?.package) === spec)) {
+    return false
+  }
+  cfg.plugins = [...plugins, spec]
   return true
 }
 
@@ -49,13 +61,13 @@ async function main() {
   const dir = configDir()
   await mkdir(dir, { recursive: true })
 
-  // ---- tui.jsonc / tui.json ----
+  // ---- tui.jsonc / tui.json（TUI 插件）----
   const tuiPathJsonc = join(dir, "tui.jsonc")
   const tuiPathJson = join(dir, "tui.json")
-  let tuiPath = await exists(tuiPathJsonc) ? tuiPathJsonc : await exists(tuiPathJson) ? tuiPathJson : tuiPathJsonc
   let tuiChanged = false
 
-  if (await exists(tuiPath)) {
+  if (await exists(tuiPathJsonc) || await exists(tuiPathJson)) {
+    const tuiPath = (await exists(tuiPathJsonc)) ? tuiPathJsonc : tuiPathJson
     const cfg = await readJSONC(tuiPath)
     tuiChanged = mergePlugin(cfg, PLUGIN_SPEC)
     if (tuiChanged) {
@@ -66,20 +78,20 @@ async function main() {
     }
   } else {
     const cfg = { $schema: "https://opencode.ai/tui.json", plugin: [PLUGIN_SPEC] }
-    await writeFile(tuiPath, formatJSONC(cfg))
-    console.log(`[opencode-status-bar] Created ${tuiPath}`)
+    await writeFile(tuiPathJsonc, formatJSONC(cfg))
+    console.log(`[opencode-status-bar] Created ${tuiPathJsonc}`)
     tuiChanged = true
   }
 
-  // ---- opencode.jsonc (forward compat) ----
+  // ---- opencode.jsonc（server 端插件注册，文件已存在时才追加）----
   const ocPath = join(dir, "opencode.jsonc")
   const ocPathJson = join(dir, "opencode.json")
-  let ocPath2 = await exists(ocPath) ? ocPath : await exists(ocPathJson) ? ocPathJson : null
-  if (ocPath2) {
-    const cfg = await readJSONC(ocPath2)
-    if (mergePlugin(cfg, PLUGIN_SPEC)) {
-      await writeFile(ocPath2, formatJSONC(cfg))
-      console.log(`[opencode-status-bar] Also added to ${ocPath2}`)
+  const ocExisting = (await exists(ocPath)) ? ocPath : (await exists(ocPathJson)) ? ocPathJson : null
+  if (ocExisting) {
+    const cfg = await readJSONC(ocExisting)
+    if (mergePlugins(cfg, PLUGIN_SPEC)) {
+      await writeFile(ocExisting, formatJSONC(cfg))
+      console.log(`[opencode-status-bar] Also added to ${ocExisting}`)
     }
   }
 

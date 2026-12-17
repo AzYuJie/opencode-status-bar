@@ -1,14 +1,9 @@
 /** @jsxImportSource @opentui/solid */
 
 import type { JSX } from "@opentui/solid"
-import type {
-  TuiPlugin,
-  TuiPluginApi,
-  TuiSlotContext,
-  TuiSlotPlugin,
-  TuiPluginModule,
-  TuiThemeCurrent,
-} from "@opencode-ai/plugin/tui"
+import { Plugin } from "@opencode/plugin/tui"
+import type { Context } from "@opencode/plugin/tui/plugin"
+import type { ResolvedTheme } from "@opencode/theme/tui"
 import { createMemo, createSignal, createEffect, onMount, onCleanup, Show, For } from "solid-js"
 import { execSync } from "node:child_process"
 import { readFileSync, readdirSync, writeFileSync, appendFileSync } from "node:fs"
@@ -17,8 +12,8 @@ import { PLUGIN_VERSION } from "./_version"
 import { readStatusBarConfig, type StatusBarConfig } from "./config"
 import { collectCacheStats, fmtTokens, type CacheStats } from "./cache"
 import { collectUsageStats, fmtUsageTokens, type UsageStats } from "./usage"
-import { createSubagentTracker, type SubEntry, type SubagentTracker } from "./subagent"
-import { CacheDialog, SubagentDialog, UsageDialog } from "./dialogs"
+import { createSubagentTracker, type SubEntry, type SubagentTracker, type SubagentStore } from "./subagent"
+import { CacheDialog, SubagentDialog, UsageDialog, copyText } from "./dialogs"
 
 // ---------------------------------------------------------------------------
 // 平台检测与全局声明
@@ -55,7 +50,7 @@ function visualWidth(s: string): number {
 }
 
 // ---------------------------------------------------------------------------
-// 颜色处理（从主题色自适应，自动降低饱和度）
+// 颜色处理（从主题 token 自适应，自动降低饱和度）
 // ---------------------------------------------------------------------------
 
 function rgb(raw: unknown): { r: number; g: number; b: number } | null {
@@ -122,6 +117,23 @@ const FALLBACK = {
   accent:  "#7AA2F7",
 } as const
 
+/** 主题 token → 面板色板（RGBA 自动降饱和，保持与 opencode 原生面板视觉一致） */
+function paletteOf(theme: ResolvedTheme) {
+  const sat = (k: unknown, fb: string) => desaturateTo(k, MAX_SAT, fb)
+  return {
+    primary: sat(theme.hue.interactive[500], FALLBACK.primary),
+    text:    sat(theme.text.base,            FALLBACK.text),
+    muted:   sat(theme.text.muted,           FALLBACK.muted),
+    success: sat(theme.text.feedback.success.base, FALLBACK.success),
+    warning: sat(theme.text.feedback.warning.base, FALLBACK.warning),
+    error:   sat(theme.text.feedback.error.base,   FALLBACK.error),
+    border:  sat(theme.border.base,          FALLBACK.border),
+    accent:  sat(theme.hue.accent[500],      FALLBACK.accent),
+  }
+}
+
+type Palette = ReturnType<typeof paletteOf>
+
 // ---------------------------------------------------------------------------
 // 语言检测
 // ---------------------------------------------------------------------------
@@ -136,8 +148,8 @@ const LANG_ZH = DEBUG_LANG
     })()
 
 const T = LANG_ZH
-  ? { title: "状态", retry: "失败 · 点击重试", reset: "已重置", week: "日一二三四五六" }
-  : { title: "Status", retry: "Failed \u00b7 click to retry", reset: "reset", week: "SuMoTuWeThFrSa" }
+  ? { title: "状态", retry: "失败 · 点击重试", reset: "已重置", week: "日一二三四五六", copy: "[复制]", copied: "[已复制]", copyFail: "[复制失败]" }
+  : { title: "Status", retry: "Failed \u00b7 click to retry", reset: "reset", week: "SuMoTuWeThFrSa", copy: "[copy]", copied: "[copied]", copyFail: "[failed]" }
 
 // ---------------------------------------------------------------------------
 // 电池读取（跨平台）
@@ -404,44 +416,41 @@ async function executeBalanceScript(script: string): Promise<Omit<BalanceState, 
 
 const MIN_PANEL_WIDTH = 20
 const DEFAULT_PANEL_WIDTH = 26
-const KV_PREFIX = "status_bar"
+const PANEL_STORE_KEY = "panel"
+
+interface PanelStore {
+  open: boolean
+}
 
 // ---------------------------------------------------------------------------
 // 侧边栏面板组件
 // ---------------------------------------------------------------------------
 function StatusBarPanel(props: {
-  theme: TuiThemeCurrent
-  api: TuiPluginApi
+  ctx: Context
+  panel: PanelStore
+  mutatePanel: (mutation: (draft: PanelStore) => void) => Promise<void>
+  sub: SubagentStore
+  mutateSub: (mutation: (draft: SubagentStore) => void) => Promise<void>
 }): JSX.Element {
+  const ctx = props.ctx
   const cfg = readStatusBarConfig(STATUS_BAR_CONFIG_PATH)
   const [nowTick, setNowTick] = createSignal(Date.now())
   const [battery, setBattery] = createSignal<BatteryInfo>({ percent: null, charging: false })
   const [balances, setBalances] = createSignal<BalanceState[]>([])
   const [panelWidth, setPanelWidth] = createSignal(DEFAULT_PANEL_WIDTH)
-  const [open, setOpen] = createSignal(true)
   const [alertPhase, setAlertPhase] = createSignal(0)
   const [chargePhase, setChargePhase] = createSignal(0)
   const [clockPhase, setClockPhase] = createSignal(0)
   const [cacheTick, setCacheTick] = createSignal(0)
   const [sgTick, setSgTick] = createSignal(0)
   const [usageTick, setUsageTick] = createSignal(0)
+  const [copyState, setCopyState] = createSignal<"idle" | "ok" | "fail">("idle")
+  let copyResetTimer: ReturnType<typeof setTimeout> | undefined
+  onCleanup(() => clearTimeout(copyResetTimer))
   let boxEl: any
 
-  // ── 主题色（自动降低饱和度，保持与 opencode 原生面板视觉一致）──
-  const pal = createMemo(() => {
-    const t = props.theme as Record<string, unknown>
-    const sat = (k: string, fb: string) => desaturateTo(t[k], MAX_SAT, fb)
-    return {
-      primary: sat("primary",   FALLBACK.primary),
-      text:    sat("text",      FALLBACK.text),
-      muted:   sat("textMuted", FALLBACK.muted),
-      success: sat("success",   FALLBACK.success),
-      warning: sat("warning",   FALLBACK.warning),
-      error:   sat("error",     FALLBACK.error),
-      border:  sat("border",    FALLBACK.border),
-      accent:  sat("accent",    FALLBACK.accent),
-    }
-  })
+  // ── 主题色 ──
+  const pal = createMemo(() => paletteOf(ctx.theme))
 
   // ── 电量颜色编码 ──
   const batteryColor = createMemo(() => {
@@ -475,13 +484,22 @@ function StatusBarPanel(props: {
 
   // ── 当前会话与缓存统计 ──
   const currentSessionID = createMemo(() => {
-    const r = props.api.route.current
-    return r.name === "session" ? (r.params as { sessionID?: string }).sessionID : undefined
+    const r = ctx.ui.router.current()
+    return r.type === "session" ? r.sessionID : undefined
   })
   const cacheStats = createMemo(() => {
     cacheTick()
-    return collectCacheStats(props.api, currentSessionID())
+    return collectCacheStats(ctx, currentSessionID())
   })
+
+  /** 复制当前会话 ID（标题行按钮；结果短暂反馈 1.2s） */
+  function copySessionID() {
+    const sid = currentSessionID()
+    if (!sid) return
+    setCopyState(copyText(sid) ? "ok" : "fail")
+    if (copyResetTimer) clearTimeout(copyResetTimer)
+    copyResetTimer = setTimeout(() => setCopyState("idle"), 1200)
+  }
 
   // ── 当日用量摘要（入口行展示 today 窗口总量；数据层自带 mtime 缓存兜底）──
   const todayUsage = createMemo(() => {
@@ -489,20 +507,20 @@ function StatusBarPanel(props: {
     return collectUsageStats("today", { dbPath: cfg.usage.dbPath })
   })
 
-  // ── 子代理追踪（KV 持久化 + 模块级缓存：记录跨视图切换/组件重建/重启存活）──
-  const tracker: SubagentTracker = createSubagentTracker(props.api, { ttlDays: cfg.subagent.ttlDays })
+  // ── 子代理追踪（宿主插件存储持久化 + 模块级缓存：记录跨视图切换/组件重建/重启存活）──
+  const tracker: SubagentTracker = createSubagentTracker(
+    ctx,
+    { data: props.sub, mutate: props.mutateSub },
+    { ttlDays: cfg.subagent.ttlDays },
+  )
   const subEntries = createMemo(() => {
     sgTick()
     return tracker.entries()
   })
   const runningSubs = createMemo(() => subEntries().filter((e) => e.status === "running").length)
   // 兜底①：初始/会话切换时从消息历史重建条目（事件错过的子代理不丢）
-  // ready 门槛：重启后 kv（持久化条目）与 state（消息 parts）均异步就绪——
-  // adapters 的 ready getter 直通宿主 signal，翻转时本 effect 自动重跑重扫；
-  // 窗口期内跳过（此时 scan 只会白跑：KV 读到空、messages 为空）
   createEffect(() => {
-    if (!props.api.kv.ready || !props.api.state.ready) return
-    tracker.scan(currentSessionID(), { forcePreload: true })
+    tracker.scan(currentSessionID())
   })
 
   // ── 余额查询（事件驱动：每轮回复完成后刷新；启动时立即查一次）──
@@ -549,22 +567,22 @@ function StatusBarPanel(props: {
     }
   }
 
-  // ── 弹窗（宿主 dialog.replace 已自带全屏遮罩与居中容器，内容直接裸放；传 accessor 保持响应式）──
+  // ── 弹窗（宿主 dialog.show 已自带全屏遮罩与居中容器，内容直接裸放；传 accessor 保持响应式）──
   function openCacheDialog() {
-    props.api.ui.dialog.replace(() => (
+    ctx.ui.dialog.show(() => (
       <CacheDialog stats={() => cacheStats()} pal={pal()} />
     ))
   }
   function openSubagentDialog() {
-    props.api.ui.dialog.replace(() => (
-      <SubagentDialog api={props.api} entries={() => subEntries()} pal={pal()} />
+    ctx.ui.dialog.show(() => (
+      <SubagentDialog entries={() => subEntries()} pal={pal()} />
     ))
-    // 设计稿定稿 v2：xlarge 116 列（模型名 26 列全展示，标题 42 列）。
-    // 注意：宿主 replace() 会把 size 重置回 medium，setSize 必须在其后调用
-    try { props.api.ui.dialog.setSize("xlarge") } catch {}
+    // xlarge 116 列（模型名 26 列全展示，标题 42 列）。
+    // 注意：宿主 show() 会把 size 重置回 medium，set 必须在其后调用
+    try { ctx.ui.dialog.set({ size: "xlarge" }) } catch {}
   }
   function openUsageDialog() {
-    props.api.ui.dialog.replace(() => (
+    ctx.ui.dialog.show(() => (
       <UsageDialog dbPath={cfg.usage.dbPath} pal={pal()} />
     ))
   }
@@ -582,11 +600,6 @@ function StatusBarPanel(props: {
 
   onMount(() => {
     setPanelWidth(DEFAULT_PANEL_WIDTH)
-
-    // 恢复折叠状态
-    try {
-      setOpen(Boolean(props.api.kv.get(`${KV_PREFIX}.open`, true)))
-    } catch {}
 
     // 测量面板宽度
     if (boxEl && typeof boxEl.width === "number" && boxEl.width > 0) {
@@ -616,16 +629,16 @@ function StatusBarPanel(props: {
       ? setInterval(() => setClockPhase((p) => (p === 0 ? 1 : 0)), cfg.animations.clock.intervalMs)
       : undefined
 
-    // 缓存统计：消息/回合事件驱动重算
+    // 缓存统计：回合/用量事件驱动重算
     const bumpCache = () => setCacheTick((x) => x + 1)
-    const offMsg = props.api.event.on("message.updated", bumpCache)
-    const offPart = props.api.event.on("message.part.updated", bumpCache)
-    const offCacheIdle = props.api.event.on("session.idle", bumpCache)
+    const offStep = ctx.data.on("session.step.ended", bumpCache)
+    const offUsage = ctx.data.on("session.usage.updated", bumpCache)
+    const offCacheIdle = ctx.data.on("session.idle", bumpCache)
 
     // 余额 + 用量：首次立即查询；session.idle 尾沿防抖刷新（流式期间不触发）
     if (balanceConfigs.length > 0) refreshBalances()
     let idleDebounce: ReturnType<typeof setTimeout> | undefined
-    const offIdle = props.api.event.on("session.idle", () => {
+    const offIdle = ctx.data.on("session.idle", () => {
       clearTimeout(idleDebounce)
       idleDebounce = setTimeout(() => {
         if (balanceConfigs.length > 0) refreshBalances()
@@ -643,7 +656,7 @@ function StatusBarPanel(props: {
       if (alertTimer) clearInterval(alertTimer)
       if (chargeTimer) clearInterval(chargeTimer)
       if (clockTimer) clearInterval(clockTimer)
-      offMsg(); offPart(); offCacheIdle(); offSg()
+      offStep(); offUsage(); offCacheIdle(); offSg()
       tracker.dispose()
     })
   })
@@ -652,9 +665,8 @@ function StatusBarPanel(props: {
     h === "alert" ? pal().error : h === "warn" ? pal().warning : pal().success
 
   const toggleOpen = () => {
-    const n = !open()
-    try { props.api.kv.set(`${KV_PREFIX}.open`, n) } catch {}
-    setOpen(n)
+    const n = !props.panel.open
+    try { void props.mutatePanel((d) => { d.open = n }) } catch {}
   }
 
   return (
@@ -663,7 +675,7 @@ function StatusBarPanel(props: {
       setPanelWidth((prev) => (prev === w ? prev : w))
     }}>
       {/* 两态互斥渲染：展开态（标题行三分区 + 明细）/ 折叠态（仅摘要单行），修复折叠态双时间双箭头 */}
-      <Show when={open()} fallback={
+      <Show when={props.panel.open} fallback={
         /* ── 折叠态：健康星座 + 关键指标摘要（点击展开）── */
         <text onMouseUp={toggleOpen}>
           <span style={{ fg: pal().muted }}>{"\u25b6 "}</span>
@@ -689,6 +701,15 @@ function StatusBarPanel(props: {
             <span style={{ fg: clockPhase() === 0 ? pal().text : pal().muted }}>:</span>
             <span style={{ fg: pal().text }}><b>{clockParts().mm}</b></span>
           </text>
+          {/* ── 会话 ID 复制按钮（时间后、电量前）── */}
+          <Show when={currentSessionID()}>
+            <text flexShrink={0} onMouseUp={copySessionID}>
+              <span style={{ fg: pal().muted }}>{" "}</span>
+              <span style={{ fg: copyState() === "ok" ? pal().success : copyState() === "fail" ? pal().error : pal().accent }}>
+                {copyState() === "ok" ? T.copied : copyState() === "fail" ? T.copyFail : T.copy}
+              </span>
+            </text>
+          </Show>
           <Show when={cfg.sections.battery || cfg.sections.cache}>
             <box flexGrow={1} />
             <Show when={cfg.sections.battery}>
@@ -809,7 +830,7 @@ const NAME_MAX = 14
 
 function BalanceRow(props: {
   bal: BalanceState
-  pal: { primary: string; text: string; muted: string; success: string; warning: string; error: string; accent: string; border: string }
+  pal: Palette
   panelWidth: number
   cfg: StatusBarConfig
   alertPhase: number
@@ -913,27 +934,20 @@ function valueColorOf(h: "ok" | "warn" | "alert", b: BalanceState, pal: { succes
   return (b.usage !== undefined || b.windows?.length) ? healthColorOf(h, pal) : pal.success
 }
 
-
-function createSidebarSlot(api: TuiPluginApi): TuiSlotPlugin {
-  return {
-    order: 90,
-    slots: {
-      sidebar_content(ctx: TuiSlotContext): JSX.Element {
-        return <StatusBarPanel theme={ctx.theme.current} api={api} />
-      },
-    },
-  }
-}
-
-const tui: TuiPlugin = async (api: TuiPluginApi) => {
-  // 调试日志 — 写文件确认插件被加载
-  try { appendFileSync("/tmp/opencode-status-bar-debug.log", `[${new Date().toISOString()}] TUI plugin loaded\n`) } catch {}
-  api.slots.register(createSidebarSlot(api))
-}
-
-const mod: TuiPluginModule & { id: string } = {
+const tui = Plugin.define({
   id: "opencode-status-bar",
-  tui,
-}
+  setup(ctx) {
+    // 调试日志 — 写文件确认插件被加载
+    try { appendFileSync("/tmp/opencode-status-bar-debug.log", `[${new Date().toISOString()}] TUI plugin loaded\n`) } catch {}
 
-export default mod
+    const [panel, mutatePanel] = ctx.storage.store<PanelStore>(PANEL_STORE_KEY, { initial: { open: true } })
+    const [sub, mutateSub] = ctx.storage.store<SubagentStore>("subagent", { initial: { sessions: {} } })
+
+    return ctx.ui.slot({
+      append: "sidebar.content",
+      render: () => <StatusBarPanel ctx={ctx} panel={panel} mutatePanel={mutatePanel} sub={sub} mutateSub={mutateSub} />,
+    })
+  },
+})
+
+export default tui

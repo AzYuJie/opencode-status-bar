@@ -35,7 +35,7 @@
 opencode plugin opencode-status-bar
 ```
 
-或手动在 `~/.config/opencode/tui.jsonc` 中添加：
+或手动在 `~/.config/opencode/tui.jsonc` 中添加（本地开发可写插件目录的绝对路径）：
 
 ```jsonc
 {
@@ -99,7 +99,7 @@ mv ~/.cache/opencode/packages/opencode-status-bar@latest ~/.Trash/
 
   // ── 子代理监控 ──
   "subagent": {
-    "ttlDays": 3      // 记录保留天数（0 = 永久）；记录持久化到 KV，
+    "ttlDays": 3      // 记录保留天数（0 = 永久）；记录持久化到插件存储，
                       // 跨视图切换 / 插件重载 / 重启均存活，访问会话自动续期
   },
 

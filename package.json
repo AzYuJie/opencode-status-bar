@@ -1,24 +1,23 @@
 {
   "name": "opencode-status-bar",
-  "version": "0.7.0",
+  "version": "2.1.0",
   "description": "OpenCode TUI plugin — displays current time (HH:mm) and battery level in the sidebar",
   "type": "module",
   "types": "dist/index.d.ts",
   "exports": {
-    "./server": {
+    ".": {
       "import": "./dist/server.js",
       "types": "./dist/server.d.ts"
     },
     "./tui": {
       "import": "./dist/tui.js",
-      "config": {
-        "enabled": true
-      }
+      "types": "./dist/tui.d.ts"
     }
   },
   "files": [
     "dist",
     "src",
+    "tui.js",
     "install.mjs",
     "README.md"
   ],
@@ -49,15 +48,16 @@
   "author": "AzYuJie",
   "license": "MIT",
   "peerDependencies": {
-    "@opencode-ai/plugin": ">=1.14.0",
-    "@opencode-ai/sdk": ">=1.14.0",
-    "@opentui/core": ">=0.2.0",
-    "@opentui/solid": ">=0.2.0",
+    "@opencode/client": ">=2.0.0",
+    "@opencode/plugin": ">=2.0.0",
+    "@opentui/core": ">=0.5.8",
+    "@opentui/solid": ">=0.5.8",
     "solid-js": ">=1.9.0"
   },
   "devDependencies": {
-    "@opencode-ai/plugin": "^1.14.50",
-    "@opencode-ai/sdk": "^1.14.50",
+    "@opencode/client": "^2.0.18",
+    "@opencode/plugin": "^2.0.18",
+    "@opencode/theme": "^2.0.18",
     "@opentui/core": "^0.5.9",
     "@opentui/solid": "^0.5.9",
     "@types/node": "^22.0.0",
