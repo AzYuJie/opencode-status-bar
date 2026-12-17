@@ -164,10 +164,11 @@ function defaultDataDir(): string {
 // 连接单例 + mtime 复合缓存
 // ---------------------------------------------------------------------------
 
-let conn: { db: SqliteConn; path: string } | undefined
+let conn: { db: SqliteConn; path: string; tables?: Set<string> } | undefined
 
-function getConnection(path: string): SqliteConn {
-  if (conn && conn.path === path) return conn.db
+/** 打开（或复用）指定库的连接条目；换路径时关闭旧连接 */
+function getConnectionEntry(path: string): { db: SqliteConn; path: string; tables?: Set<string> } {
+  if (conn && conn.path === path) return conn
   if (conn) {
     try { conn.db.close() } catch {}
   }
@@ -175,7 +176,7 @@ function getConnection(path: string): SqliteConn {
   if (!open) throw new Error("no sqlite engine")
   const db = open(path)
   conn = { db, path }
-  return db
+  return conn
 }
 
 function dropConnection(): void {
@@ -206,20 +207,22 @@ const cache = new Map<UsageWindow, CacheEntry>()
 // ---------------------------------------------------------------------------
 // SQL：db 内完成聚合，只回传模型级行（≤ 数十行）
 // 过滤口径（对齐 cc-switch）：assistant + 已完成（time.completed 存在）+ 非全零
+// 双表探测：V1 消息在 message 表；V2 迁到 session_message 表（model 字段
+// 从顶层 modelID 变为 model.id，tokens 路径不变）。各查存在的表，结果并集
 // ---------------------------------------------------------------------------
 
-const AGG_SQL = `
+const AGG_BODY = (table: string, modelExpr: string, roleExpr: string) => `
   SELECT
-    COALESCE(json_extract(data, '$.modelID'), 'unknown') AS model,
+    COALESCE(${modelExpr}, 'unknown') AS model,
     COUNT(*) AS requests,
     SUM(COALESCE(json_extract(data, '$.tokens.input'), 0))     AS tin,
     SUM(COALESCE(json_extract(data, '$.tokens.output'), 0))    AS tout,
     SUM(COALESCE(json_extract(data, '$.tokens.reasoning'), 0)) AS treason,
     SUM(COALESCE(json_extract(data, '$.tokens.cache.read'), 0))  AS cread,
     SUM(COALESCE(json_extract(data, '$.tokens.cache.write'), 0)) AS cwrite
-  FROM message
+  FROM ${table}
   WHERE time_created > ?
-    AND json_extract(data, '$.role') = 'assistant'
+    AND ${roleExpr} = 'assistant'
     AND json_extract(data, '$.time.completed') IS NOT NULL
     AND ( COALESCE(json_extract(data, '$.tokens.input'), 0)
         + COALESCE(json_extract(data, '$.tokens.output'), 0)
@@ -227,6 +230,27 @@ const AGG_SQL = `
         + COALESCE(json_extract(data, '$.tokens.cache.read'), 0)
         + COALESCE(json_extract(data, '$.tokens.cache.write'), 0) ) > 0
   GROUP BY model`
+
+const AGG_SQL_V1 = AGG_BODY("message", "json_extract(data, '$.modelID')", "json_extract(data, '$.role')")
+const AGG_SQL_V2 = AGG_BODY(
+  "session_message",
+  "COALESCE(json_extract(data, '$.model.id'), json_extract(data, '$.modelID'))",
+  "type",
+)
+
+/** 表存在性探测（结果挂在连接上：换库重探，同连接只查一次） */
+function probeTables(c: { db: SqliteConn; tables?: Set<string> }): Set<string> {
+  if (c.tables) return c.tables
+  const names = new Set<string>()
+  try {
+    const rows = c.db
+      .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
+      .all() as Array<{ name?: unknown }>
+    for (const r of rows) if (typeof r.name === "string") names.add(r.name)
+  } catch {}
+  c.tables = names
+  return names
+}
 
 function num(v: unknown): number {
   return typeof v === "number" && Number.isFinite(v) ? v : 0
@@ -306,8 +330,33 @@ export function collectUsageStats(win: UsageWindow, opts?: { dbPath?: string }):
   // 查询失败丢弃连接重试一次（自愈：坏连接/旧句柄不sticky）
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const db = getConnection(dbPath)
-      const raw = db.prepare(AGG_SQL).all(sinceMs)
+      const c = getConnectionEntry(dbPath)
+      const tables = probeTables(c)
+      // V1/V2 表各自聚合后再合并（跨代同名模型行在 buildStats 前先行求和）
+      const raw: unknown[] = []
+      const parts: Array<Array<Record<string, unknown>>> = []
+      if (tables.has("session_message")) parts.push(c.db.prepare(AGG_SQL_V2).all(sinceMs) as Array<Record<string, unknown>>)
+      if (tables.has("message")) parts.push(c.db.prepare(AGG_SQL_V1).all(sinceMs) as Array<Record<string, unknown>>)
+      if (parts.length === 2) {
+        // 同模型跨代行合并为单行，避免明细表重复展示
+        const merged = new Map<string, Record<string, unknown>>()
+        for (const rows of parts) {
+          for (const r of rows) {
+            const key = String(r.model)
+            const prev = merged.get(key)
+            if (!prev) {
+              merged.set(key, { ...r })
+            } else {
+              for (const f of ["requests", "tin", "tout", "treason", "cread", "cwrite"]) {
+                prev[f] = num(prev[f]) + num(r[f])
+              }
+            }
+          }
+        }
+        raw.push(...merged.values())
+      } else {
+        raw.push(...(parts[0] ?? []))
+      }
       const stats = buildStats(win, sinceMs, raw)
       cache.set(win, { key, stats })
       return stats
